@@ -4,10 +4,8 @@ title: About
 description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Universiteit Amsterdam, studies probability, network science and the reliability of critical infrastructure.
 ---
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ site.url | jsonify }},"image":{{ '/assets/images/robbert-portrait.webp' | absolute_url | jsonify }},"email":{{ site.author.email | jsonify }},"jobTitle":"PhD candidate in Mathematics","affiliation":{"@type":"Organization","name":"Vrije Universiteit Amsterdam","department":{"@type":"Organization","name":"Department of Mathematics"}},"knowsAbout":["Probability theory","Network science","Applied statistics","Markov chains","Stochastic processes","Random walks","Infrastructure reliability","Opinion dynamics"],"sameAs":[{{ site.author.university_profile | jsonify }},"https://orcid.org/{{ site.author.orcid }}","https://github.com/{{ site.author.github }}","https://linkedin.com/in/{{ site.author.linkedin }}","https://scholar.google.com/citations?user={{ site.author.google_scholar }}"]}
+{"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ site.url | jsonify }},"image":{{ '/assets/images/robbert-portrait.webp' | absolute_url | jsonify }},"email":{{ site.author.email | jsonify }},"jobTitle":"PhD candidate in Mathematics","affiliation":{"@type":"Organization","name":"Vrije Universiteit Amsterdam","department":{"@type":"Organization","name":"Department of Mathematics"}},"knowsAbout":["Probability theory","Network science","Applied statistics","Markov chains","Stochastic processes","Random walks","Infrastructure reliability","Complex networks","Kemeny constant"],"sameAs":[{{ site.author.university_profile | jsonify }},"https://orcid.org/{{ site.author.orcid }}","https://github.com/{{ site.author.github }}","https://linkedin.com/in/{{ site.author.linkedin }}","https://scholar.google.com/citations?user={{ site.author.google_scholar }}"]}
 </script>
-{% assign preprints = site.data.publications | where_exp: 'entry', "entry.venue contains 'preprint'" %}
-{% assign lead = preprints.first %}
 <section class="profile-stage" aria-labelledby="name">
   <div class="profile-spread">
     <div class="profile-identity">
@@ -22,7 +20,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
       </div>
     </div>
     <div class="profile-intro">
-      <p class="intro-copy">I study how extreme weather affects power grids, using probability theory, network science and applied statistics to understand failures across a network.</p>
+      <p class="intro-copy">I use applied probability to study the reliability of complex networks, from power grids hit by extreme weather to random walks on weighted graphs.</p>
       <div class="profile-actions">
         <a class="button" href="#research">Explore research</a>
         <a class="button button-secondary" href="{{ '/cv/' | relative_url }}">Academic CV</a>
@@ -37,24 +35,14 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
       </div>
     </div>
   </div>
-  {% if lead %}{% assign p = lead %}
-    <section class="preprint-note" aria-labelledby="lead-title">
-      <p class="meta note-meta"><span>Latest preprint</span><span>{{ p.year }}</span></p>
-      <div>
-        <h2 id="lead-title"><a href="{{ p.url | escape }}">{{ p.title | escape }}</a></h2>
-        <p class="authors">{{ p.authors | escape }}</p>
-        {% include paper-links.html primary_url=p.url %}
-      </div>
-    </section>
-  {% endif %}
 </section>
 <section class="section" id="research" tabindex="-1" aria-labelledby="research-title">
   <div class="split research-intro">
     <div class="prose">
-      <h2 id="research-title">How extreme weather affects power grids</h2>
-      <p>How likely is it that several parts of a power grid fail during the same storm? Wind, floods and heatwaves affect whole regions, exposing nearby components to similar stresses.</p>
-      <p>I compare Ising models, Bayesian hierarchical models, autologistic regression and independent failure models to see how assumptions about shared weather exposure change estimates of network reliability.</p>
-      <p>This work is part of the Vidi project <a href="https://doi.org/10.61686/GOOEL09973">Power Network Optimization in the Age of Climate Extremes</a>. My supervisors are <a href="https://alessandrozocca.github.io/">Alessandro Zocca</a> and <a href="https://fmeulen.github.io/">Frank van der Meulen</a>.</p>
+      <h2 id="research-title">Applied probability on complex networks</h2>
+      <p>My research sits at the intersection of applied probability and complex networks. I use stochastic models to understand how networks behave when their components are exposed to uncertainty.</p>
+      <p>Reliability connects my two main projects. For power grids, the question is how likely several components are to fail together when extreme weather hits a whole region. For weighted Markovian graphs, it is how uncertain travel costs, for example in a traffic network under disruption, change how quickly a random walk reaches its destination.</p>
+      <p>My supervisors are <a href="https://alessandrozocca.github.io/">Alessandro Zocca</a> and <a href="https://fmeulen.github.io/">Frank van der Meulen</a>.</p>
     </div>
     <figure class="research-figure">
       <img src="{{ '/assets/images/network-study.svg' | relative_url }}" width="400" height="216"
@@ -62,39 +50,26 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
       <figcaption>A network exposed to the same weather system</figcaption>
     </figure>
   </div>
-  <ul class="directions">
-    <li id="random-walks">
-      <h3>Random walks &amp; Markov chains</h3>
-      <p>I study how edge weights change hitting times, Kemeny constants and network optimization.</p>
-      <a href="https://arxiv.org/abs/2603.26414">Traversal costs preprint</a>
-    </li>
-    <li id="infrastructure">
-      <h3>Infrastructure reliability</h3>
-      <p>I study ways to distinguish dependence within a network from correlations driven by shared weather.</p>
-      <a href="{{ '/NetSci_Presentation_fin.pdf' | relative_url }}">NetSci slides (PDF)</a>
-    </li>
-    <li id="opinion-dynamics">
-      <h3>Opinion dynamics</h3>
-      <p>I explore connections between quasi-stationary distributions and the DeGroot and Friedkin–Johnsen opinion models.</p>
-      <a href="{{ '/cv/#education' | relative_url }}">Thesis background</a>
-    </li>
-  </ul>
+  <article class="split research-project" id="power-grids" aria-labelledby="power-grids-title">
+    <h3 id="power-grids-title">Extreme weather and power grids</h3>
+    <div class="prose">
+      <p>How likely is it that several parts of a power grid fail during the same storm? Wind, floods and heatwaves affect whole regions, exposing nearby components to similar stresses.</p>
+      <p>I compare Ising models, Bayesian hierarchical models, autologistic regression and independent failure models to see how assumptions about shared weather exposure change estimates of network reliability. Using covariate-dependent Ising models with spike-and-slab priors, I also distinguish dependence within the network from correlations driven by shared weather.</p>
+      <p>This work is part of the Vidi project <a href="https://doi.org/10.61686/GOOEL09973">Power Network Optimization in the Age of Climate Extremes</a>.</p>
+      <div class="paper-links"><a href="{{ '/NetSci_Presentation_fin.pdf' | relative_url }}">NetSci slides (PDF)</a></div>
+    </div>
+  </article>
+  <article class="split research-project" id="random-walks" aria-labelledby="random-walks-title">
+    <h3 id="random-walks-title">Random walks on weighted Markovian graphs</h3>
+    <div class="prose">
+      <p>In a standard random walk every step counts the same, but moving along an edge often takes time or carries a cost, which can itself be random. Weighted Markovian graphs separate the dynamics of the walk from these edge traversal costs.</p>
+      <p>With Thao Le, Bernd Heidergott, Ines Lindner and Alessandro Zocca, I derived the mean and variance of weighted first passage times and Kemeny constants, with applications to surveillance patrol policies and traffic networks under disruption. A companion paper studies multiplicative instead of additive path weights, which give connectivity and ranking measures for signal dispersion, infection spread and financial networks.</p>
+      <div class="paper-links"><a href="https://doi.org/10.48550/arXiv.2603.26414">Random walks with traversal costs</a><a href="https://doi.org/10.48550/arXiv.2610.21474">Multiplicative path weights</a></div>
+    </div>
+  </article>
 </section>
-{% assign other_papers = site.data.publications | where_exp: 'entry', 'entry.title != lead.title' %}
-{% if other_papers.size > 0 %}<section class="section">
-<div class="heading-row">
-<h2>Selected publications</h2><a href="{{ '/publications/' | relative_url }}">View all publications</a>
-</div>
-<ul class="pub-list">{% for p in other_papers limit:3 %}{% include paper.html %}{% endfor %}</ul>
-</section>{% endif %}
 <section class="section">
 <div class="heading-row">
-<h2>News &amp; talks</h2><a href="{{ '/news/' | relative_url }}">All updates</a>
+<h2>Latest news</h2><a href="{{ '/news/' | relative_url }}">All updates</a>
 </div>
 {% assign activity = site.data.news | sort: 'date' | reverse %}{% for item in activity limit:3 %}{% include activity.html compact=true %}{% endfor %}</section>
-<section class="contact split" id="contact" tabindex="-1" aria-labelledby="contact-title">
-<h2 id="contact-title">Get in touch</h2>
-<div><a class="email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-<div class="profiles">{% if site.author.university_profile and site.author.university_profile != '' %}<a href="{{ site.author.university_profile }}">VU profile</a>{% endif %}{% if site.author.google_scholar and site.author.google_scholar != '' %}<a href="https://scholar.google.com/citations?user={{ site.author.google_scholar }}">Google Scholar</a>{% endif %}{% if site.author.orcid and site.author.orcid != '' %}<a href="https://orcid.org/{{ site.author.orcid }}">ORCID</a>{% endif %}{% if site.author.github and site.author.github != '' %}<a href="https://github.com/{{ site.author.github }}">GitHub</a>{% endif %}{% if site.author.linkedin and site.author.linkedin != '' %}<a href="https://linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>{% endif %}</div>
-</div>
-</section>
