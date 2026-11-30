@@ -150,8 +150,7 @@ button { cursor: pointer; }
   height: auto;
 }
 .intro-copy { max-width: 48ch; color: var(--muted); }
-.profile-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.35rem; }
-.profile-links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .45rem; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: .9rem; }
 .profile-links a {
   display: inline-flex;
   align-items: center;
@@ -326,9 +325,7 @@ button { cursor: pointer; }
   .institutional { margin-top: .4rem; font-size: .88rem; line-height: 1.35; }
   .profile-portrait { --portrait-outline-gap: .4rem; width: min(86%, 9rem); margin-top: .75rem; }
   .intro-copy { font-size: .98rem; line-height: 1.5; }
-  .profile-actions { margin-top: 1rem; }
-  .profile-actions .button { padding-inline: clamp(.8rem, 3.5vw, 1.35rem); }
-  .profile-links { margin-top: .25rem; }
+  .profile-links { margin-top: .5rem; }
   .page-intro { grid-template-columns: minmax(0, 1fr); }
   .paper-links a { min-height: 2.75rem; }
   .split, .cv-grid, .archive-year { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
