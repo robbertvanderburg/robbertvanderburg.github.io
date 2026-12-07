@@ -13,10 +13,10 @@
     First-Passage Times'
   year: 2026
   authors: Robbert van der Burg, B. Heidergott, Thao P. Le, Alessandro Zocca
-  venue: arXiv preprint
-  doi: ''
+  venue: arXiv.org
+  doi: 10.48550/arXiv.2610.21474
   arxiv: '2610.21474'
-  url: https://arxiv.org/abs/2610.21474
+  url: https://doi.org/10.48550/arXiv.2610.21474
   oaPdf: https://arxiv.org/pdf/2610.21474
 - title: 'Random Walks with Traversal Costs: Variance-Aware Performance Analysis and
     Network Optimization'
