@@ -5,15 +5,6 @@
   color: #fff9f3;
   background: #37232b;
 }
-.profile-cover::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    linear-gradient(95deg, rgba(43, 21, 32, .94), rgba(61, 30, 43, .76) 44%, rgba(58, 34, 41, .32)),
-    url('../images/utrecht-power-lines.webp') center 47% / cover no-repeat;
-}
 .profile-spread {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
@@ -31,12 +22,6 @@
 .name-line, .name-line > span { display: block; }
 .name-line { perspective: 9em; }
 .family-name { color: #f0cbd0; font-style: italic; }
-.cover-network {
-  position: absolute; width: 135%; height: 100%; left: -17.5%; bottom: 0;
-  pointer-events: none; color: #f6bfcc; stroke: currentColor;
-}
-.network-branches { opacity: .46; stroke-width: 1.25; }
-.network-nodes { fill: #563542; stroke-width: 1.6; }
 .role { margin-top: clamp(1.35rem, 3vw, 2.4rem); font-size: clamp(1.1rem, 1.7vw, 1.45rem); font-weight: 550; line-height: 1.25; }
 .institutional { margin-top: .35rem; color: #e4d3d5; }
 .profile-portrait { position: relative; }
@@ -192,11 +177,6 @@
       animation-range: entry 5% cover 40%;
     }
     .intro-copy em + em { animation-range: entry 40% cover 58%; }
-    .profile-cover::before {
-      animation: cover-pan linear both;
-      animation-timeline: --profile;
-      animation-range: exit 0% exit 100%;
-    }
   }
 }
 @keyframes given-name-settle {
@@ -217,7 +197,6 @@
   to { clip-path: inset(0); opacity: 1; }
 }
 @keyframes portrait-arrive { from { transform: scale(1.045) translateY(.35rem); } }
-@keyframes cover-pan { to { transform: translateY(3%) scale(1.07); } }
 @keyframes cover-type-depart { to { transform: translateY(-12%); } }
 @keyframes project-reveal { from { opacity: .68; } }
 
@@ -256,7 +235,7 @@
 }
 @media print {
   .profile-cover { background: white; color: black; }
-  .profile-cover::before, .profile-portrait, .project-picker { display: none; }
+  .profile-portrait, .project-picker { display: none; }
   .family-name, .institutional { color: inherit; }
   .profile-spread, .profile-intro { display: block; min-height: 0; }
   .profile-identity { padding-block: 1rem; }

@@ -83,7 +83,7 @@ The original site at commit `0592a04` paired Source Serif 4, DM Sans and JetBrai
 
 ## Colors
 
-Warm paper fills the page. Thin rules divide records, while the research figure has a lightly tinted surface. Wine identifies links, controls and dates. The photographic cover uses warm white and pale rose lettering in both themes. The dark theme uses charcoal paper and rose accents. Field outlines use the stronger line token. The lighter line is for editorial separation.
+Warm paper fills the page. Thin rules divide records, while the research figure has a lightly tinted surface. Wine identifies links, controls and dates. The portrait cover uses warm white and pale rose lettering in both themes. The dark theme uses charcoal paper and rose accents. Field outlines use the stronger line token. The lighter line is for editorial separation.
 
 ## Typography
 
@@ -91,7 +91,7 @@ Source Serif 4 sets the name, page titles, homepage introduction and academic ti
 
 ## Layout
 
-A centered 80rem container, including its fluid gutters, anchors the masthead, main content and footer. Section spacing ranges from 2.8rem to 5rem. The photographic cover extends to the viewport edges. It pairs Robbert’s name, role and affiliation with his portrait against the Utrecht transmission lines. His introduction and professional profile links sit below the image.
+A centered 80rem container, including its fluid gutters, anchors the masthead, main content and footer. Section spacing ranges from 2.8rem to 5rem. The portrait cover extends to the viewport edges. It pairs Robbert’s name, role and affiliation with his portrait on a solid plum background. His introduction and professional profile links sit below the image.
 
 | Available space | Composition |
 | --- | --- |
@@ -108,5 +108,5 @@ The masthead becomes sticky only when the full menu fits and the viewport has su
 - **Profile and research figure.** Reserve space for the portrait before loading. Supply 160, 320, 512 and 760 pixel WebP sources. The hero loads with high priority. Each project can switch between its credited location photograph and an explanatory diagram. Direct fragment links select the relevant project.
 - **Bibliography.** Keep titles, author order, venue and available links tied to the source record. Emphasize the profile owner's complete name. Label preprint DOIs explicitly. A native citation disclosure contains selectable text and available export actions. Search announces the result count and offers a reset while filters are active.
 - **Navigation and controls.** Make the primary action a solid wine pill. Keep supporting actions underlined and important standalone controls at least 44 CSS px high. Mark the current destination with an underline. Use a two-pixel focus outline and preserve focus across changes in navigation layout.
-- **Motion and theme.** The portrait settles on entry. A small scroll-linked movement of the background and a short reveal when switching projects follow the reduced-motion preference. Menu and control feedback obey the reduced-motion preference. The theme follows the system until the reader chooses an override.
+- **Motion and theme.** The portrait settles on entry. A small scroll-linked movement of the name and a short reveal when switching projects follow the reduced-motion preference. Menu and control feedback obey the reduced-motion preference. The theme follows the system until the reader chooses an override.
 - **Academic CV.** Keep dates alongside their entries when space allows. Use the same content for the screen, the print stylesheet and the downloadable A4 PDF. The print version keeps academic entries together and suppresses navigation and controls.
