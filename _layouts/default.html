@@ -7,6 +7,7 @@
   <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preload" href="{{ '/assets/fonts/dm-sans-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/text-entrance.js' | relative_url }}"></script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
@@ -14,7 +15,6 @@
   {% include nav.html %}
   <main id="main" tabindex="-1" class="{% if page.url == '/' %}portfolio{% else %}wrap{% endif %}">{{ content }}</main>
   {% include footer.html %}
-  <script defer src="{{ '/assets/js/text-entrance.js' | relative_url }}"></script>
   {% if page.url == '/' %}<script defer src="{{ '/assets/js/research.js' | relative_url }}"></script>{% endif %}
   {% if page.url == '/publications/' %}<script defer src="{{ '/assets/js/publications.js' | relative_url }}"></script>{% endif %}
 </body>

@@ -9,12 +9,12 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
 <header class="profile-stage" aria-labelledby="name">
   <div class="profile-cover">
     <div class="wrap profile-spread">
-      <div class="profile-identity">
+      <div class="profile-identity" data-reveal>
         <h1 id="name"><span class="name-line">Robbert</span> <span class="name-line family-name">van der Burg</span></h1>
         <p class="role">PhD candidate in Mathematics</p>
         <p class="institutional">{{ site.author.affiliation }}</p>
       </div>
-      <div class="profile-portrait">
+      <div class="profile-portrait" data-reveal>
         <img src="{{ '/assets/images/robbert-cutout-ai.webp' | relative_url }}"
              srcset="{{ '/assets/images/robbert-cutout-160.webp' | relative_url }} 160w, {{ '/assets/images/robbert-cutout-small.webp' | relative_url }} 320w, {{ '/assets/images/robbert-cutout-512.webp' | relative_url }} 512w, {{ '/assets/images/robbert-cutout-ai.webp' | relative_url }} 760w"
              sizes="(max-width: 32em) 50vw, (max-width: 75em) 42vw, 30rem"
@@ -23,7 +23,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
     </div>
   </div>
   <div class="wrap">
-    <div class="profile-intro">
+    <div class="profile-intro" data-reveal>
       <p class="intro-copy">I use applied probability to study the reliability of complex networks, from <em>power grids hit by extreme weather</em> to <em>random walks on weighted graphs.</em></p>
       <div class="profile-links">
         {% if site.author.university_profile and site.author.university_profile != '' %}
@@ -44,8 +44,8 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
 </header>
 <section class="wrap research" id="research" tabindex="-1" aria-labelledby="research-title">
   <div class="research-intro">
-    <h2 id="research-title">Applied probability on complex networks</h2>
-    <div class="prose">
+    <h2 data-reveal id="research-title">Applied probability on complex networks</h2>
+    <div class="prose" data-reveal>
       <p>My research sits at the intersection of applied probability and complex networks. I use stochastic models to understand how networks behave when their components are exposed to uncertainty.</p>
       <details class="research-background">
         <summary>Research background and supervisors</summary>
@@ -59,7 +59,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
     <a id="walks-tab" href="#random-walks"><img src="{{ '/assets/images/badhoevedorp-interchange-thumb.webp' | relative_url }}" width="160" height="120" alt="">Random walks</a>
   </div>
   <section class="research-project" id="infrastructure" aria-labelledby="power-grids-title">
-    <div class="project-media">
+    <div class="project-media" data-reveal>
       <details class="project-model">
         <summary><span>View the storm footprint</span><span>Back to photograph</span></summary>
         <figure>
@@ -75,7 +75,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
         <figcaption>Utrecht, Netherlands <a href="https://commons.wikimedia.org/wiki/File:Powerlines_in_fog_in_Utrecht.jpg">Photo by Omegium</a></figcaption>
       </figure>
     </div>
-    <div class="prose">
+    <div class="prose" data-reveal>
       <h3 id="power-grids-title">Extreme weather and power grids</h3>
       <p>How likely is it that several parts of a power grid fail during the same storm? Wind, floods and heatwaves affect whole regions, exposing nearby components to similar stresses.</p>
       <p>I compare Ising models, Bayesian hierarchical models, autologistic regression and independent failure models to see how assumptions about shared weather exposure change estimates of network reliability. Using covariate-dependent Ising models with spike-and-slab priors, I also distinguish dependence within the network from correlations driven by shared weather.</p>
@@ -83,7 +83,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
     </div>
   </section>
   <section class="research-project" id="random-walks" aria-labelledby="random-walks-title">
-    <div class="project-media">
+    <div class="project-media" data-reveal>
       <details class="project-model">
         <summary><span>View a first-hit path</span><span>Back to photograph</span></summary>
         <figure>
@@ -99,7 +99,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
         <figcaption>Badhoevedorp, Netherlands <span><a href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_KnooppuntBadhoevedorpNov2018.jpg">Photo by Milliped (crop)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption>
       </figure>
     </div>
-    <div class="prose">
+    <div class="prose" data-reveal>
       <h3 id="random-walks-title">Random walks on weighted Markovian graphs</h3>
       <p>In a standard random walk every step counts the same, but moving along an edge often takes time or carries a cost, which can itself be random. Weighted Markovian graphs separate the dynamics of the walk from these edge traversal costs.</p>
       <p>With Thao Le, Bernd Heidergott, Ines Lindner and Alessandro Zocca, I derived the mean and variance of weighted first passage times and Kemeny constants, with applications to surveillance patrol policies and traffic networks under disruption. A companion paper studies multiplicative instead of additive path weights, which give connectivity and ranking measures for signal dispersion, infection spread and financial networks.</p>
@@ -111,7 +111,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
 {% if latest_news.size > 0 %}
 <section class="home-updates" aria-labelledby="latest-news">
   <div class="wrap">
-    <div class="heading-row">
+    <div class="heading-row" data-reveal>
       <h2 id="latest-news">Latest news</h2><a href="{{ '/news/' | relative_url }}">All updates</a>
     </div>
     {% for item in latest_news limit:3 %}{% include activity.html compact=true show_venue=true %}{% endfor %}
@@ -119,12 +119,12 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
 </section>
 {% endif %}
 <section class="wrap home-timeline" aria-labelledby="timeline-title">
-  <div class="heading-row">
+  <div class="heading-row" data-reveal>
     <h2 id="timeline-title">Academic timeline</h2><a href="{{ '/cv/' | relative_url }}">View academic CV</a>
   </div>
   <ol class="academic-timeline">
     {% for degree in site.data.education %}
-      <li>
+      <li data-reveal>
         <span class="meta">{{ degree.period | escape }}</span>
         <div>
           <h3>{{ degree.title | escape }}</h3>

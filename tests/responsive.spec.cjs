@@ -376,3 +376,35 @@ test('phone and tablet touch input opens menus, toggles themes and follows navig
     await touchPage.close();
   }
 });
+
+test('opening, scrolling and refreshing replay a stationary fade', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 720 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => {
+    window.fadeStarts = [];
+    document.addEventListener('animationstart', event => {
+      if (event.animationName === 'text-arrival') window.fadeStarts.push(event.target);
+    });
+  });
+  await page.goto('/');
+  const intro = page.locator('.profile-identity');
+  const last = page.locator('.academic-timeline li').last();
+  const starts = element => element.evaluate(el => window.fadeStarts.filter(target => target === el).length);
+  await expect.poll(() => starts(intro)).toBe(1);
+  await page.reload();
+  await expect.poll(() => starts(intro)).toBe(1);
+  await expect(last).toHaveCSS('opacity', '0');
+  await last.scrollIntoViewIfNeeded();
+  await expect.poll(() => starts(last)).toBe(1);
+  await expect(last).toHaveCSS('opacity', '1');
+  await intro.scrollIntoViewIfNeeded();
+  await last.scrollIntoViewIfNeeded();
+  expect(await starts(last)).toBe(1);
+  await page.reload();
+  await last.scrollIntoViewIfNeeded();
+  await expect.poll(() => starts(last)).toBe(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await expect(intro).toHaveCSS('opacity', '1');
+  expect(await starts(intro)).toBe(0);
+});

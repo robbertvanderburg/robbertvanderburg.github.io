@@ -253,7 +253,11 @@ button { cursor: pointer; }
   .cv-section article .meta { grid-row: 1 / span 2; padding-top: .25rem; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .text-entering:not(:focus-within) { animation: text-arrival 430ms var(--motion-arrive); }
+  .reveal-ready [data-reveal='']:not(:focus-within):not(:target) { opacity: 0; }
+  .reveal-ready [data-reveal='entering']:not(:focus-within):not(:target) {
+    animation: text-arrival 920ms cubic-bezier(.4, 0, .24, 1) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
   @view-transition { navigation: auto; }
   .masthead { view-transition-name: masthead; }
   ::view-transition-group(*) { animation-duration: 180ms; }
@@ -279,8 +283,8 @@ button { cursor: pointer; }
 }
 @keyframes page-in { from { opacity: 0; } }
 @keyframes text-arrival {
-  from { transform: translateY(.65rem); opacity: .88; }
-  to { transform: translateY(0); opacity: 1; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes empty-results {

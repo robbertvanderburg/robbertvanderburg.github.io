@@ -1,24 +1,23 @@
-// Text stays readable while loading and when scripting or motion is disabled.
+// Enable fades before the first paint. The unenhanced and print layouts are fully visible.
 (() => {
   if (!('IntersectionObserver' in window)) return;
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const segments = document.querySelectorAll([
-    '.profile-identity', '.intro-copy', '.research-intro > h2', '.research-intro > .prose',
-    '.research-project > .prose', '.heading-row > h2', '.academic-timeline li > div',
-    '.page-intro > h1', '.page-intro > p', '.record h3', '.paper-body', '.cv-section > article',
-  ].join(','));
+  if (!motion.matches) return;
 
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
-      if (motion.matches && !target.matches(':focus-within')) target.classList.add('text-entering');
+      if (motion.matches && !target.matches(':focus-within, :target')) target.dataset.reveal = 'entering';
+      else target.removeAttribute('data-reveal');
     }
+  }, { rootMargin: '0px 0px -28px 0px' });
+  document.documentElement.classList.add('reveal-ready');
+  document.addEventListener('DOMContentLoaded', () => {
+    for (const segment of document.querySelectorAll('[data-reveal]')) observer.observe(segment);
   });
-  for (const segment of segments) observer.observe(segment);
-
   function finish(event) {
-    if (event.animationName === 'text-arrival') event.target.classList.remove('text-entering');
+    if (event.animationName === 'text-arrival') event.target.removeAttribute('data-reveal');
   }
   document.addEventListener('animationend', finish);
   document.addEventListener('animationcancel', finish);

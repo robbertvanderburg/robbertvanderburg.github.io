@@ -1,6 +1,6 @@
 {% assign date_format = '%d %b %Y' %}
 {% if include.short_date %}{% assign date_format = '%d %b' %}{% endif %}
-<article class="record{% if include.compact %} record-compact{% endif %}" id="update-{{ item.date | date: '%Y-%m-%d' }}">
+<article data-reveal class="record{% if include.compact %} record-compact{% endif %}" id="update-{{ item.date | date: '%Y-%m-%d' }}">
   <header class="record-meta">
     <time class="meta year" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: date_format }}</time>
     {% if item.category %}<span>{{ item.category | escape }}</span>{% endif %}

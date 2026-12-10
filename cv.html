@@ -4,7 +4,7 @@ title: CV
 permalink: /cv/
 description: Academic CV of Robbert van der Burg, including education, doctoral research, teaching and presentations.
 ---
-<header class="page-intro cv-intro">
+<header class="page-intro cv-intro" data-reveal>
   <h1>Academic CV</h1>
   <div>
     <p><strong>{{ site.author.name }}</strong><br>{{ site.author.department }}, {{ site.author.affiliation }}<br>
@@ -35,9 +35,9 @@ description: Academic CV of Robbert van der Burg, including education, doctoral 
 </nav>
 <div>
 <section id="education" class="cv-section" tabindex="-1">
-<h2>Education</h2>
+<h2 data-reveal>Education</h2>
 {% for degree in site.data.education %}
-<article>
+<article data-reveal>
   <span class="meta">{{ degree.period }}</span>
   <h3>{{ degree.title | escape }}</h3>
   <p>{{ degree.institution | escape }}{% if degree.detail %}, {{ degree.detail | escape }}{% endif %}{% if degree.specialization %} · {{ degree.specialization | escape }}{% endif %}</p>
@@ -47,16 +47,16 @@ description: Academic CV of Robbert van der Burg, including education, doctoral 
 {% endfor %}
 </section>
 <section id="research" class="cv-section" tabindex="-1">
-<h2>Research</h2>
-<article><span class="meta">October 2025 – present</span>
+<h2 data-reveal>Research</h2>
+<article data-reveal><span class="meta">October 2025 – present</span>
 <h3>Weather-driven failures in infrastructure networks</h3>
 <p>My doctoral research with <a href="https://alessandrozocca.github.io/">Alessandro Zocca</a> and <a href="https://fmeulen.github.io/">Frank van der Meulen</a> studies how extreme weather affects interconnected infrastructure. Other projects concern Markov chain methods, edge-weighted random walks, network optimization and opinion dynamics.</p>
 <div class="paper-links"><a href="{{ '/#research' | relative_url }}">Research overview</a><a href="{{ '/publications/' | relative_url }}">Publications</a></div>
 </article>
 </section>
 <section id="teaching" class="cv-section" tabindex="-1">
-<h2>Teaching</h2>
-<article><span class="meta">2025 – 2026</span>
+<h2 data-reveal>Teaching</h2>
+<article data-reveal><span class="meta">2025 – 2026</span>
 <h3>Teaching assistant, Vrije Universiteit Amsterdam</h3>
 <ul>
 <li><a href="https://studiegids.vu.nl/en/courses/2025-2026/XM_0051">Mathematical Optimization</a>
@@ -69,14 +69,14 @@ description: Academic CV of Robbert van der Burg, including education, doctoral 
 </li>
 </ul>
 </article>
-<article><span class="meta">2023</span>
+<article data-reveal><span class="meta">2023</span>
 <h3>Teaching assistant, Leiden University</h3><a href="https://studiegids.universiteitleiden.nl/courses/111407/seminarium-presenteren-en-communiceren">Seminar Presenting and Communicating</a>
 </article>
 </section>
 <section id="talks" class="cv-section" tabindex="-1">
-<h2>Talks &amp; presentations</h2>
+<h2 data-reveal>Talks &amp; presentations</h2>
 {% assign talks = site.data.news | sort: 'date' | reverse %}
-{% for item in talks %}{% if item.slides %}<article><time class="meta" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%d %B %Y' }}</time>
+{% for item in talks %}{% if item.slides %}<article data-reveal><time class="meta" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%d %B %Y' }}</time>
 <h3>{{ item.title | escape }}</h3>
 <p>{{ item.venue | escape }}</p>
 <div class="paper-links"><a href="{{ item.slides | relative_url }}" download>Slides (PDF)<span class="sr-only"> for {{ item.title | escape }}</span></a></div>
