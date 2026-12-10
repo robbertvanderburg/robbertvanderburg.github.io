@@ -10,11 +10,20 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
   <div class="profile-cover">
     <div class="wrap profile-spread">
       <div class="profile-identity">
-        <h1 id="name">Robbert <span>van der Burg</span></h1>
+        <h1 id="name"><span class="name-line"><span>Robbert</span></span> <span class="name-line family-name"><span>van der Burg</span></span></h1>
         <p class="role">PhD candidate in Mathematics</p>
         <p class="institutional">{{ site.author.affiliation }}</p>
       </div>
       <div class="profile-portrait">
+        <svg class="cover-network" viewBox="0 0 640 440" fill="none" aria-hidden="true" focusable="false">
+          <path class="network-branches" d="M22 319 157 236 205 89 340 142 449 63 601 142 539 305 378 356 157 236 340 142M205 89 378 356 449 63M340 142 539 305"/>
+          <path class="network-signal" pathLength="100" d="M22 319 157 236 340 142 449 63 601 142"/>
+          <g class="network-nodes">
+            <circle cx="22" cy="319" r="4"/><circle cx="157" cy="236" r="5"/><circle cx="205" cy="89" r="4"/>
+            <circle cx="340" cy="142" r="6"/><circle cx="449" cy="63" r="5"/><circle cx="601" cy="142" r="4"/>
+            <circle cx="539" cy="305" r="4"/><circle cx="378" cy="356" r="4"/>
+          </g>
+        </svg>
         <img src="{{ '/assets/images/robbert-cutout-ai.webp' | relative_url }}"
              srcset="{{ '/assets/images/robbert-cutout-160.webp' | relative_url }} 160w, {{ '/assets/images/robbert-cutout-small.webp' | relative_url }} 320w, {{ '/assets/images/robbert-cutout-512.webp' | relative_url }} 512w, {{ '/assets/images/robbert-cutout-ai.webp' | relative_url }} 760w"
              sizes="(max-width: 32em) 50vw, (max-width: 75em) 42vw, 30rem"
@@ -24,7 +33,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
   </div>
   <div class="wrap">
     <div class="profile-intro">
-      <p class="intro-copy">I use applied probability to study the reliability of complex networks, from power grids hit by extreme weather to random walks on weighted graphs.</p>
+      <p class="intro-copy">I use applied probability to study the reliability of complex networks, from <em>power grids hit by extreme weather</em> to <em>random walks on weighted graphs.</em></p>
       <div class="profile-links">
         {% if site.author.university_profile and site.author.university_profile != '' %}
           <a href="{{ site.author.university_profile }}">VU</a>

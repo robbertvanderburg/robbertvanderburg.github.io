@@ -28,7 +28,16 @@
   font: 450 clamp(3.35rem, 7.7vw, 6rem)/.98 var(--serif);
   letter-spacing: -.04em;
 }
-.profile-identity h1 span { display: block; color: #f0cbd0; font-style: italic; }
+.name-line, .name-line > span { display: block; }
+.name-line { perspective: 9em; }
+.family-name { color: #f0cbd0; font-style: italic; }
+.cover-network {
+  position: absolute; width: 135%; height: 100%; left: -17.5%; bottom: 0;
+  pointer-events: none; color: #f6bfcc; stroke: currentColor;
+}
+.network-branches { opacity: .46; stroke-width: 1.25; }
+.network-nodes { fill: #563542; stroke-width: 1.6; }
+.network-signal { opacity: 0; stroke-width: 3; stroke-linecap: round; }
 .role { margin-top: clamp(1.35rem, 3vw, 2.4rem); font-size: clamp(1.1rem, 1.7vw, 1.45rem); font-weight: 550; line-height: 1.25; }
 .institutional { margin-top: .35rem; color: #e4d3d5; }
 .profile-portrait { position: relative; }
@@ -49,7 +58,13 @@
   padding-block: clamp(1.7rem, 3.3vw, 2.8rem);
   border-bottom: 1px solid var(--line);
 }
-.intro-copy { max-width: 46ch; font: 400 clamp(1.3rem, 2.15vw, 1.85rem)/1.4 var(--serif); letter-spacing: -.018em; }
+.intro-copy { max-width: 43ch; font: 400 clamp(1.5rem, 3.2vw, 2.75rem)/1.22 var(--serif); letter-spacing: -.025em; }
+.intro-copy em {
+  color: var(--wine);
+  background: linear-gradient(color-mix(in srgb, var(--wine) 12%, transparent), color-mix(in srgb, var(--wine) 12%, transparent)) left 90% / 100% .32em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .profile-links { display: flex; flex-wrap: wrap; justify-content: end; gap: 0 clamp(.85rem, 1.5vw, 1.4rem); }
 .profile-links a, .heading-row > a {
   display: inline-flex; align-items: center; min-height: 2.75rem;
@@ -142,14 +157,43 @@
 .academic-timeline p { max-width: 66ch; color: var(--muted); }
 .academic-timeline .timeline-institution { margin: .25rem 0; color: var(--ink); font-weight: 550; }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
+  .name-line { clip-path: inset(-.14em -.2em -.16em -.16em); }
+  .name-line > span {
+    transform-origin: left bottom;
+    animation: name-unfold .82s cubic-bezier(.19, 1, .22, 1) backwards;
+  }
+  .name-line:first-child > span { animation-name: given-name-settle; }
+  .family-name > span { animation-delay: .13s; }
+  .profile-identity .role, .profile-identity .institutional {
+    animation: affiliation-arrive .55s var(--motion-arrive) .23s backwards;
+  }
+  .profile-identity .institutional { animation-delay: .31s; }
+  .network-signal { animation: network-transmit 1.4s cubic-bezier(.3, 0, .35, 1) .18s; }
   .profile-portrait img { animation: portrait-arrive .65s var(--motion-arrive); }
-  .project-picker[role='tablist'] ~ .research-project:not([hidden]) .project-photo > img,
+  .project-picker[role='tablist'] ~ .research-project:not([hidden]) h3 {
+    animation: heading-resolve .52s var(--motion-arrive);
+  }
+  .project-picker[role='tablist'] ~ .research-project:not([hidden]) .project-photo > img {
+    animation: project-uncover .58s var(--motion-arrive);
+  }
   .project-model[open] .model-drawing {
     animation: project-reveal .24s var(--motion-arrive);
   }
   @supports (animation-timeline: view()) {
     .profile-cover { view-timeline-name: --profile; }
+    .profile-identity {
+      animation: cover-type-depart linear both;
+      animation-timeline: --profile;
+      animation-range: exit 0% exit 100%;
+    }
+    .profile-intro { view-timeline-name: --introduction; }
+    .intro-copy em {
+      animation: research-ink linear both;
+      animation-timeline: --introduction;
+      animation-range: entry 5% cover 40%;
+    }
+    .intro-copy em + em { animation-range: entry 40% cover 58%; }
     .profile-cover::before {
       animation: cover-pan linear both;
       animation-timeline: --profile;
@@ -157,8 +201,31 @@
     }
   }
 }
+@keyframes given-name-settle {
+  from { opacity: .8; transform: translateY(.12em) rotateX(-16deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes name-unfold {
+  from { opacity: .18; transform: translateY(85%) rotateX(-42deg) rotate(-2deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes affiliation-arrive { from { opacity: .25; transform: translateY(.6em); } }
+@keyframes network-transmit {
+  0% { opacity: 0; stroke-dasharray: 11 110; stroke-dashoffset: 13; }
+  12%, 84% { opacity: 1; }
+  100% { opacity: 0; stroke-dasharray: 11 110; stroke-dashoffset: -100; }
+}
+@keyframes research-ink {
+  from { color: var(--muted); background-size: 0% .32em; }
+  to { color: var(--wine); background-size: 100% .32em; }
+}
+@keyframes project-uncover {
+  from { clip-path: inset(0 12% 0 0); opacity: .7; }
+  to { clip-path: inset(0); opacity: 1; }
+}
 @keyframes portrait-arrive { from { transform: scale(1.045) translateY(.35rem); } }
 @keyframes cover-pan { to { transform: translateY(3%) scale(1.07); } }
+@keyframes cover-type-depart { to { transform: translateY(-12%); } }
 @keyframes project-reveal { from { opacity: .68; } }
 
 @container page (max-width: 52rem) {
@@ -197,7 +264,7 @@
 @media print {
   .profile-cover { background: white; color: black; }
   .profile-cover::before, .profile-portrait, .project-picker { display: none; }
-  .profile-identity h1 span, .institutional { color: inherit; }
+  .family-name, .institutional { color: inherit; }
   .profile-spread, .profile-intro { display: block; min-height: 0; }
   .profile-identity { padding-block: 1rem; }
   .research-project[hidden] { display: grid !important; }

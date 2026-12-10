@@ -252,7 +252,7 @@ button { cursor: pointer; }
   .cv-section article h3 { margin: 0; }
   .cv-section article .meta { grid-row: 1 / span 2; padding-top: .25rem; }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .masthead { view-transition-name: masthead; }
   ::view-transition-group(*) { animation-duration: 180ms; }
@@ -260,6 +260,7 @@ button { cursor: pointer; }
   ::view-transition-new(root) { animation: page-in 180ms var(--motion-arrive) both; }
   ::view-transition-old(masthead) { animation: none; opacity: 0; }
   ::view-transition-new(masthead) { animation: none; }
+  .page-intro h1 { animation: heading-resolve .52s var(--motion-arrive) backwards; }
   .theme-toggle .sun, .theme-toggle .moon {
     display: inline;
     transform-origin: 12px 12px;
@@ -277,6 +278,10 @@ button { cursor: pointer; }
   }
 }
 @keyframes page-in { from { opacity: 0; transform: translateY(3px); } }
+@keyframes heading-resolve {
+  from { clip-path: inset(0 0 70% 0); transform: translateY(.14em); }
+  to { clip-path: inset(-.2em); transform: none; }
+}
 @keyframes page-out { to { opacity: 0; } }
 @keyframes empty-results {
   from { opacity: .85; }
