@@ -14,6 +14,7 @@
   {% include nav.html %}
   <main id="main" tabindex="-1" class="{% if page.url == '/' %}portfolio{% else %}wrap{% endif %}">{{ content }}</main>
   {% include footer.html %}
+  <script defer src="{{ '/assets/js/text-entrance.js' | relative_url }}"></script>
   {% if page.url == '/' %}<script defer src="{{ '/assets/js/research.js' | relative_url }}"></script>{% endif %}
   {% if page.url == '/publications/' %}<script defer src="{{ '/assets/js/publications.js' | relative_url }}"></script>{% endif %}
 </body>
