@@ -377,7 +377,7 @@ test('phone and tablet touch input opens menus, toggles themes and follows navig
   }
 });
 
-test('opening, scrolling and refreshing replay a stationary fade', async ({ page }) => {
+test('the homepage opens immediately and later entries fade on scroll', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 720 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.addInitScript(() => {
@@ -390,9 +390,11 @@ test('opening, scrolling and refreshing replay a stationary fade', async ({ page
   const intro = page.locator('.profile-identity');
   const last = page.locator('.academic-timeline li').last();
   const starts = element => element.evaluate(el => window.fadeStarts.filter(target => target === el).length);
-  await expect.poll(() => starts(intro)).toBe(1);
+  await expect(intro).toHaveCSS('opacity', '1');
+  expect(await starts(intro)).toBe(0);
   await page.reload();
-  await expect.poll(() => starts(intro)).toBe(1);
+  await expect(intro).toHaveCSS('opacity', '1');
+  expect(await starts(intro)).toBe(0);
   await expect(last).toHaveCSS('opacity', '0');
   await last.scrollIntoViewIfNeeded();
   await expect.poll(() => starts(last)).toBe(1);
@@ -407,4 +409,27 @@ test('opening, scrolling and refreshing replay a stationary fade', async ({ page
   await page.reload();
   await expect(intro).toHaveCSS('opacity', '1');
   expect(await starts(intro)).toBe(0);
+});
+
+test('the name opens independently and the storm scene tracks scroll in both directions', async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.locator('.family-name > span')).toHaveCSS('animation-name', 'surname-unfold');
+  for (const selector of ['.role', '.institutional', '.profile-intro', '.profile-portrait']) {
+    await expect(page.locator(selector)).toHaveCSS('opacity', '1');
+  }
+  const story = page.locator('.storm-story');
+  const map = page.locator('.storm-map');
+  for (const [progress, opacity] of [[.15, 0], [.65, .49], [.98, 1], [.65, .49], [.15, 0]]) {
+    await story.evaluate((el, fraction) => {
+      const scene = el.querySelector('.storm-scene');
+      const top = parseFloat(getComputedStyle(scene).top);
+      scrollTo(0, scrollY + el.getBoundingClientRect().top - top + fraction * (el.offsetHeight - scene.offsetHeight));
+    }, progress);
+    await expect.poll(() => map.evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(opacity, 1);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(map).toHaveCSS('opacity', '1');
+  await expect(page.locator('.family-name > span')).toHaveCSS('animation-name', 'none');
 });

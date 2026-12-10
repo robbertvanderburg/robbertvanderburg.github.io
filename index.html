@@ -9,12 +9,12 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
 <header class="profile-stage" aria-labelledby="name">
   <div class="profile-cover">
     <div class="wrap profile-spread">
-      <div class="profile-identity" data-reveal>
-        <h1 id="name"><span class="name-line">Robbert</span> <span class="name-line family-name">van der Burg</span></h1>
+      <div class="profile-identity">
+        <h1 id="name"><span class="name-line"><span>Robbert</span></span> <span class="name-line family-name"><span>van der Burg</span></span></h1>
         <p class="role">PhD candidate in Mathematics</p>
         <p class="institutional">{{ site.author.affiliation }}</p>
       </div>
-      <div class="profile-portrait" data-reveal>
+      <div class="profile-portrait">
         <img src="{{ '/assets/images/robbert-cutout-ai.webp' | relative_url }}"
              srcset="{{ '/assets/images/robbert-cutout-160.webp' | relative_url }} 160w, {{ '/assets/images/robbert-cutout-small.webp' | relative_url }} 320w, {{ '/assets/images/robbert-cutout-512.webp' | relative_url }} 512w, {{ '/assets/images/robbert-cutout-ai.webp' | relative_url }} 760w"
              sizes="(max-width: 32em) 50vw, (max-width: 75em) 42vw, 30rem"
@@ -23,7 +23,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
     </div>
   </div>
   <div class="wrap">
-    <div class="profile-intro" data-reveal>
+    <div class="profile-intro">
       <p class="intro-copy">I use applied probability to study the reliability of complex networks, from <em>power grids hit by extreme weather</em> to <em>random walks on weighted graphs.</em></p>
       <div class="profile-links">
         {% if site.author.university_profile and site.author.university_profile != '' %}
@@ -42,6 +42,15 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
     </div>
   </div>
 </header>
+<section class="storm-story" aria-labelledby="storm-question">
+  <div class="storm-scene">
+    <div class="storm-landscape" aria-hidden="true"></div>
+    <div class="wrap storm-content">
+      <h2 id="storm-question"><span>How likely is it that</span> <span>several parts of a power grid</span> <span>fail during the same storm?</span></h2>
+      <img class="storm-map" src="{{ '/assets/images/network-study.svg' | relative_url }}" width="400" height="216" alt="A storm footprint covers several connected parts of a power grid.">
+    </div>
+  </div>
+</section>
 <section class="wrap research" id="research" tabindex="-1" aria-labelledby="research-title">
   <div class="research-intro">
     <h2 data-reveal id="research-title">Applied probability on complex networks</h2>
@@ -77,7 +86,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
     </div>
     <div class="prose" data-reveal>
       <h3 id="power-grids-title">Extreme weather and power grids</h3>
-      <p>How likely is it that several parts of a power grid fail during the same storm? Wind, floods and heatwaves affect whole regions, exposing nearby components to similar stresses.</p>
+      <p>Wind, floods and heatwaves affect whole regions, exposing nearby components to similar stresses.</p>
       <p>I compare Ising models, Bayesian hierarchical models, autologistic regression and independent failure models to see how assumptions about shared weather exposure change estimates of network reliability. Using covariate-dependent Ising models with spike-and-slab priors, I also distinguish dependence within the network from correlations driven by shared weather.</p>
       <p>This work is part of the Vidi project <a href="https://doi.org/10.61686/GOOEL09973">Power Network Optimization in the Age of Climate Extremes</a>.</p>
     </div>
