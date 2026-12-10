@@ -411,7 +411,7 @@ test('the homepage opens immediately and later entries fade on scroll', async ({
   expect(await starts(intro)).toBe(0);
 });
 
-test('the name opens independently and the storm scene tracks scroll in both directions', async ({ page }) => {
+test('the storm scene follows scroll once per page load', async ({ page }) => {
   await page.setViewportSize({ width: 820, height: 900 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
@@ -421,7 +421,7 @@ test('the name opens independently and the storm scene tracks scroll in both dir
   }
   const story = page.locator('.storm-story');
   const map = page.locator('.storm-map');
-  for (const [progress, opacity] of [[.15, 0], [.65, .49], [.98, 1], [.65, .49], [.15, 0]]) {
+  for (const [progress, opacity] of [[.15, 0], [.65, .49], [.15, 0], [.98, 1]]) {
     await story.evaluate((el, fraction) => {
       const scene = el.querySelector('.storm-scene');
       const top = parseFloat(getComputedStyle(scene).top);
@@ -429,6 +429,21 @@ test('the name opens independently and the storm scene tracks scroll in both dir
     }, progress);
     await expect.poll(() => map.evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(opacity, 1);
   }
+  await expect(story).not.toHaveClass(/is-scrolling/);
+  await expect(page.locator('.storm-scene')).toHaveCSS('position', 'relative');
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(map).toHaveCSS('opacity', '1');
+  await page.reload();
+  await expect(story).toHaveClass(/is-scrolling/);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(page.locator('.storm-landscape')).toBeVisible();
+  await expect(map).toHaveCSS('opacity', '0');
+  await story.evaluate(el => {
+    const scene = el.querySelector('.storm-scene');
+    scrollTo(0, scrollY + el.getBoundingClientRect().top - parseFloat(getComputedStyle(scene).top)
+      + .65 * (el.offsetHeight - scene.offsetHeight));
+  });
+  await expect.poll(() => map.evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(.49, 1);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(map).toHaveCSS('opacity', '1');
   await expect(page.locator('.family-name > span')).toHaveCSS('animation-name', 'none');

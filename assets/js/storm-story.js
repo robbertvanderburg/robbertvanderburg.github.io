@@ -19,13 +19,37 @@
   let frame = 0;
   let lineCount = 0;
   let lastProgress = -1;
+  let completed = false;
+  let entered = false;
   const clamp = value => Math.max(0, Math.min(1, value));
 
+  function finish() {
+    if (completed) return;
+    completed = true;
+    const pinned = story.classList.contains('is-scrolling');
+    const anchor = story.getBoundingClientRect().bottom <= 0 ? story.nextElementSibling : scene;
+    const before = anchor.getBoundingClientRect().top;
+    story.classList.remove('is-scrolling');
+    window.removeEventListener('scroll', schedule);
+    window.removeEventListener('resize', configure);
+    preference.removeEventListener('change', configure);
+    cancelAnimationFrame(frame);
+    // Removing the extra scroll distance should leave the current reading position intact.
+    if (pinned && before < window.innerHeight) {
+      window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
+    }
+  }
   function render() {
     frame = 0;
     const top = parseFloat(getComputedStyle(scene).top) || 0;
     const distance = story.offsetHeight - scene.offsetHeight;
-    const progress = clamp((top - story.getBoundingClientRect().top) / Math.max(1, distance));
+    const bounds = story.getBoundingClientRect();
+    const progress = clamp((top - bounds.top) / Math.max(1, distance));
+    if (progress < .93 && bounds.top < window.innerHeight && bounds.bottom > top) entered = true;
+    if (entered && progress >= .93) {
+      finish();
+      return;
+    }
     if (progress === lastProgress) return;
     lastProgress = progress;
     const model = clamp((progress - .38) / .55);
@@ -41,6 +65,7 @@
     if (!frame) frame = requestAnimationFrame(render);
   }
   function configure() {
+    if (completed) return;
     const enabled = preference.matches && scene.scrollHeight <= window.innerHeight;
     story.classList.toggle('is-scrolling', enabled);
     if (enabled) {

@@ -66,6 +66,7 @@
 .name-line > span { display: block; }
 .storm-scene { position: relative; isolation: isolate; overflow: hidden; background: #30242b; color: #fff9f3; }
 .storm-landscape {
+  display: none;
   position: absolute; z-index: -1; inset: 0;
   background: linear-gradient(90deg, rgba(35, 22, 30, .9), rgba(35, 22, 30, .52)),
               url('../images/utrecht-power-lines.webp') center / cover;
@@ -88,12 +89,14 @@
   .name-line { perspective: 9em; clip-path: inset(-.14em -.2em -.16em -.16em); }
   .name-line > span { transform-origin: left bottom; animation: given-name-settle .82s var(--motion-arrive) backwards; }
   .family-name > span { animation-name: surname-unfold; animation-delay: .13s; }
+  @media (min-height: 34em) {
+    .storm-scene { min-height: 72svh; display: grid; align-items: center; }
+  }
   .is-scrolling .storm-scene {
     position: sticky; top: var(--sticky-height, 0px);
-    min-height: 72svh; display: grid; align-items: center;
   }
   .storm-story.is-scrolling::after { content: ''; display: block; height: 75svh; }
-  .is-scrolling .storm-landscape { opacity: var(--landscape, 1); transform: scale(var(--zoom, 1)); }
+  .is-scrolling .storm-landscape { display: block; opacity: var(--landscape, 1); transform: scale(var(--zoom, 1)); }
   .is-scrolling .storm-map { opacity: var(--model, 0); }
   .is-scrolling #storm-question span > span { opacity: var(--line-ink, 1); }
 }
