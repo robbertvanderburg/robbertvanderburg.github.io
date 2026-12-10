@@ -143,10 +143,10 @@
 .academic-timeline .timeline-institution { margin: .25rem 0; color: var(--ink); font-weight: 550; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .profile-portrait img { animation: portrait-arrive 1.2s var(--motion-arrive); }
+  .profile-portrait img { animation: portrait-arrive .65s var(--motion-arrive); }
   .project-picker[role='tablist'] ~ .research-project:not([hidden]) .project-photo > img,
   .project-model[open] .model-drawing {
-    animation: project-reveal .38s var(--motion-arrive);
+    animation: project-reveal .24s var(--motion-arrive);
   }
   @supports (animation-timeline: view()) {
     .profile-cover { view-timeline-name: --profile; }
@@ -159,7 +159,7 @@
 }
 @keyframes portrait-arrive { from { transform: scale(1.045) translateY(.35rem); } }
 @keyframes cover-pan { to { transform: translateY(3%) scale(1.07); } }
-@keyframes project-reveal { from { clip-path: inset(0 3% 0 0); opacity: .8; } }
+@keyframes project-reveal { from { opacity: .68; } }
 
 @container page (max-width: 52rem) {
   .profile-intro { grid-template-columns: 1fr; gap: .35rem; align-items: start; }

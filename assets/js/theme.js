@@ -3,7 +3,10 @@
   const root = document.documentElement;
   const system = window.matchMedia('(prefers-color-scheme: dark)');
   let preference;
-  try { preference = localStorage.getItem('theme'); } catch {}
+  function syncPreference() {
+    try { preference = localStorage.getItem('theme'); } catch {}
+    applyTheme();
+  }
   function applyTheme() {
     const dark = preference === 'dark' || (preference !== 'light' && system.matches);
     root.dataset.theme = dark ? 'dark' : 'light';
@@ -13,7 +16,11 @@
       toggle.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
     }
   }
-  applyTheme();
+  syncPreference();
+  window.addEventListener('pageshow', syncPreference);
+  window.addEventListener('storage', event => {
+    if (event.key === 'theme' || event.key === null) syncPreference();
+  });
   system.addEventListener('change', applyTheme);
   document.addEventListener('DOMContentLoaded', () => {
     const printButton = document.querySelector('[data-print]');

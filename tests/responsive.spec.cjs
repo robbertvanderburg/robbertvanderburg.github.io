@@ -50,21 +50,34 @@ for (const [name, route] of Object.entries(routes)) {
   }
 }
 
-test('container-query transitions, split view and 200% default text', async ({ page }) => {
-  for (const route of Object.values(routes)) {
-    await page.goto(route);
-    for (const width of [287, 289, 295, 297, 319, 321, 351, 353, 367, 369, 383, 385, 399, 401, 511, 513, 600, 625, 627, 671, 673, 735, 737, 767, 769, 831, 832, 833, 834, 835, 863, 865, 895, 897, 973, 975, 1023, 1025]) {
-      await page.setViewportSize({ width, height: 800 });
-      await settle(page);
-      expect(await page.evaluate(layoutIssues), route + ' at ' + width).toEqual([]);
+for (const theme of ['light', 'dark']) {
+  test('container-query transitions, split view and 200% default text in ' + theme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    for (const route of Object.values(routes)) {
+      await page.goto(route);
+      for (const width of [287, 289, 295, 297, 319, 321, 335, 336, 337, 351, 353, 367, 369, 383, 385, 399, 401, 479, 480, 481, 511, 513, 600, 625, 627, 671, 673, 735, 737, 767, 769, 831, 832, 833, 834, 835, 863, 865, 895, 897, 973, 975, 1023, 1025]) {
+        await page.setViewportSize({ width, height: 800 });
+        await settle(page);
+        expect(await page.evaluate(layoutIssues), route + ' at ' + width).toEqual([]);
+      }
+      await page.addStyleTag({ content: 'html {font-size: 200% !important}' });
+      for (const width of [320, 640]) {
+        await page.setViewportSize({ width, height: 800 });
+        await settle(page);
+        expect(await page.evaluate(layoutIssues), route + ' with enlarged text at ' + width).toEqual([]);
+      }
     }
-    await page.addStyleTag({ content: 'html {font-size: 200% !important}' });
-    for (const width of [320, 640]) {
-      await page.setViewportSize({ width, height: 800 });
-      await settle(page);
-      expect(await page.evaluate(layoutIssues), route + ' with enlarged text at ' + width).toEqual([]);
-    }
-  }
+  });
+}
+
+test('theme changes reach another open page', async ({ page, context }) => {
+  await page.goto('/publications/');
+  const cv = await context.newPage();
+  await cv.goto('/cv/');
+  await cv.getByRole('button', { name: 'Dark theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Dark theme' }).click();
+  await expect(cv.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
 test('menu keyboard, dismissal, rotation and stored theme', async ({ page, browserName }) => {
