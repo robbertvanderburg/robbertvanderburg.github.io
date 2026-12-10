@@ -307,12 +307,12 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
   expect(await portrait.evaluate(img => img.width > 0 && img.getAttribute('loading') !== 'lazy')).toBe(true);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.reload();
-  await expect(portrait).toHaveCSS('animation-name', 'portrait-arrive');
+  await expect(portrait).toHaveCSS('animation-name', 'none');
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Robbert van der Burg');
-  await expect(page.locator('.family-name > span')).toHaveCSS('animation-name', 'name-unfold');
+  await expect(page.locator('.family-name')).toHaveCSS('animation-name', 'none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(portrait).toHaveCSS('animation-name', 'none');
-  for (const selector of ['.family-name > span', '.intro-copy em:first-child']) {
+  for (const selector of ['.family-name', '.intro-copy em:first-child']) {
     await expect(page.locator(selector)).toHaveCSS('animation-name', 'none');
   }
   await page.locator('.menu-toggle').click();

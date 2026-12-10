@@ -5,6 +5,15 @@
   color: #fff9f3;
   background: #37232b;
 }
+.profile-cover::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(95deg, rgba(43, 21, 32, .94), rgba(61, 30, 43, .76) 44%, rgba(58, 34, 41, .32)),
+    url('../images/utrecht-power-lines.webp') center 47% / cover no-repeat;
+}
 .profile-spread {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
@@ -19,8 +28,7 @@
   font: 450 clamp(3.35rem, 7.7vw, 6rem)/.98 var(--serif);
   letter-spacing: -.04em;
 }
-.name-line, .name-line > span { display: block; }
-.name-line { perspective: 9em; }
+.name-line { display: block; }
 .family-name { color: #f0cbd0; font-style: italic; }
 .role { margin-top: clamp(1.35rem, 3vw, 2.4rem); font-size: clamp(1.1rem, 1.7vw, 1.45rem); font-weight: 550; line-height: 1.25; }
 .institutional { margin-top: .35rem; color: #e4d3d5; }
@@ -142,34 +150,10 @@
 .academic-timeline .timeline-institution { margin: .25rem 0; color: var(--ink); font-weight: 550; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .name-line { clip-path: inset(-.14em -.2em -.16em -.16em); }
-  .name-line > span {
-    transform-origin: left bottom;
-    animation: name-unfold .82s cubic-bezier(.19, 1, .22, 1) backwards;
-  }
-  .name-line:first-child > span { animation-name: given-name-settle; }
-  .family-name > span { animation-delay: .13s; }
-  .profile-identity .role, .profile-identity .institutional {
-    animation: affiliation-arrive .55s var(--motion-arrive) .23s backwards;
-  }
-  .profile-identity .institutional { animation-delay: .31s; }
-  .profile-portrait img { animation: portrait-arrive .65s var(--motion-arrive); }
-  .project-picker[role='tablist'] ~ .research-project:not([hidden]) h3 {
-    animation: heading-resolve .52s var(--motion-arrive);
-  }
-  .project-picker[role='tablist'] ~ .research-project:not([hidden]) .project-photo > img {
-    animation: project-uncover .58s var(--motion-arrive);
-  }
   .project-model[open] .model-drawing {
     animation: project-reveal .24s var(--motion-arrive);
   }
   @supports (animation-timeline: view()) {
-    .profile-cover { view-timeline-name: --profile; }
-    .profile-identity {
-      animation: cover-type-depart linear both;
-      animation-timeline: --profile;
-      animation-range: exit 0% exit 100%;
-    }
     .profile-intro { view-timeline-name: --introduction; }
     .intro-copy em {
       animation: research-ink linear both;
@@ -179,25 +163,10 @@
     .intro-copy em + em { animation-range: entry 40% cover 58%; }
   }
 }
-@keyframes given-name-settle {
-  from { opacity: .8; transform: translateY(.12em) rotateX(-16deg); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes name-unfold {
-  from { opacity: .18; transform: translateY(85%) rotateX(-42deg) rotate(-2deg); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes affiliation-arrive { from { opacity: .25; transform: translateY(.6em); } }
 @keyframes research-ink {
   from { color: var(--muted); background-size: 0% .32em; }
   to { color: var(--wine); background-size: 100% .32em; }
 }
-@keyframes project-uncover {
-  from { clip-path: inset(0 12% 0 0); opacity: .7; }
-  to { clip-path: inset(0); opacity: 1; }
-}
-@keyframes portrait-arrive { from { transform: scale(1.045) translateY(.35rem); } }
-@keyframes cover-type-depart { to { transform: translateY(-12%); } }
 @keyframes project-reveal { from { opacity: .68; } }
 
 @container page (max-width: 52rem) {
@@ -235,7 +204,7 @@
 }
 @media print {
   .profile-cover { background: white; color: black; }
-  .profile-portrait, .project-picker { display: none; }
+  .profile-cover::before, .profile-portrait, .project-picker { display: none; }
   .family-name, .institutional { color: inherit; }
   .profile-spread, .profile-intro { display: block; min-height: 0; }
   .profile-identity { padding-block: 1rem; }

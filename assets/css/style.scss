@@ -260,7 +260,6 @@ button { cursor: pointer; }
   ::view-transition-new(root) { animation: page-in 180ms var(--motion-arrive) both; }
   ::view-transition-old(masthead) { animation: none; opacity: 0; }
   ::view-transition-new(masthead) { animation: none; }
-  .page-intro h1 { animation: heading-resolve .52s var(--motion-arrive) backwards; }
   .theme-toggle .sun, .theme-toggle .moon {
     display: inline;
     transform-origin: 12px 12px;
@@ -277,11 +276,7 @@ button { cursor: pointer; }
     animation: empty-results var(--motion-enter) var(--motion-arrive) both;
   }
 }
-@keyframes page-in { from { opacity: 0; transform: translateY(3px); } }
-@keyframes heading-resolve {
-  from { clip-path: inset(0 0 70% 0); transform: translateY(.14em); }
-  to { clip-path: inset(-.2em); transform: none; }
-}
+@keyframes page-in { from { opacity: 0; } }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes empty-results {
   from { opacity: .85; }

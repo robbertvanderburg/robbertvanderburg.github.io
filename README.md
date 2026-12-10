@@ -116,7 +116,7 @@ Publications update **automatically**. Every day at 04:17 UTC, the GitHub Action
 
 `assets/css/style.scss` defines the shared light and dark palettes. The homepage composition lives in `_sass/_portfolio.scss`. Each research project pairs a location photograph with a diagram. The first-hit path follows slide 4 of Robbert’s A&O seminar.
 
-The Utrecht project photograph and thumbnail are WebP versions of Omegium’s photograph, released under CC0. [Powerlines in fog in Utrecht](https://commons.wikimedia.org/wiki/File:Powerlines_in_fog_in_Utrecht.jpg)
+The Utrecht cover and project images are WebP versions of Omegium’s photograph, released under CC0. [Powerlines in fog in Utrecht](https://commons.wikimedia.org/wiki/File:Powerlines_in_fog_in_Utrecht.jpg)
 
 The Badhoevedorp photograph and thumbnail are cropped and resized WebP versions of Milliped’s aerial photograph. Both versions use the original CC BY-SA 4.0 license. [Original photograph](https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_KnooppuntBadhoevedorpNov2018.jpg) · [License](https://creativecommons.org/licenses/by-sa/4.0/)
 
