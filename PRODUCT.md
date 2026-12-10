@@ -16,7 +16,7 @@ A personal research website for a doctoral researcher working on probability, sp
 
 ## Capabilities and Constraints
 
-Keep the four existing Jekyll routes, GitHub Pages deployment, search-engine metadata, author exclusions and automated Semantic Scholar bibliography. The newest indexed preprint takes priority immediately after the homepage introduction. News is editorially maintained. Paper status, author order and identifiers follow the source record.
+Keep the four existing Jekyll routes, GitHub Pages deployment, search-engine metadata, author exclusions and automated Semantic Scholar bibliography. The homepage introduces both research projects and links to the full bibliography. News is editorially maintained. Paper status, author order and identifiers follow the source record.
 
 ## Brand Commitments
 

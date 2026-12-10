@@ -80,13 +80,13 @@ components:
 
 ## Overview
 
-A journal contributor’s profile sets the tone. The researcher’s name, studio portrait and newest preprint lead the homepage. The archive, bibliography and CV use the same typefaces, rules and margins to organize denser material.
+A journal contributor’s profile sets the tone. The researcher’s name, studio portrait and profile links lead the homepage. The archive, bibliography and CV use the same typefaces, rules and margins to organize denser material.
 
 The original site at commit `0592a04` paired Source Serif 4, DM Sans and JetBrains Mono with a wine-red accent on warm paper. It used a 960px column, a 2.4rem name, a rounded 240px portrait, pill-shaped profile links, bordered research cards and an animated footer canvas. The redesign carries forward the palette, type families and authentic photograph.
 
 ## Colors
 
-Warm paper fills the page. Thin rules divide records, while the preprint and research figure each have a lightly tinted surface. Wine identifies links, controls, dates and the portrait's network. The dark theme uses charcoal paper and rose accents. Field outlines use the stronger line token. The lighter line is for editorial separation.
+Warm paper fills the page. Thin rules divide records, while the research figure has a lightly tinted surface. Wine identifies links, controls, dates and the portrait's network. The dark theme uses charcoal paper and rose accents. Field outlines use the stronger line token. The lighter line is for editorial separation.
 
 ## Typography
 
@@ -94,13 +94,13 @@ DM Sans sets the profile name, headings, controls and body. Source Serif 4 sets 
 
 ## Layout
 
-A centered 80rem container, including its fluid gutters, anchors the masthead, main content and footer. Section spacing ranges from 2.8rem to 5rem. On wide screens the profile pairs the introduction with a portrait above a circular matte and a network drawing. Publications leads a short row of actions. The newest synchronized preprint follows.
+A centered 80rem container, including its fluid gutters, anchors the masthead, main content and footer. Section spacing ranges from 2.8rem to 5rem. On wide screens the profile pairs the introduction with a portrait above a circular matte and a network drawing. A short row links to the researcher’s academic and professional profiles.
 
 | Available space | Composition |
 | --- | --- |
 | Masthead up to 52rem | Full name, direct Publications and Academic CV links, and a menu for Research, News, Contact and theme. The CV label shortens on phones. At the narrowest widths the name takes precedence over its mark. Enlarged controls can wrap below the name. |
 | Page content up to 36rem | The introduction extends across the page below the identity and portrait. The smallest layout gives the affiliation its own row. Paper metadata, timeline and archive entries stack. Very narrow reading widths also stack the portrait. |
-| Page content up to 48rem | The research figure centers below the prose. Intermediate widths use a title column beside each project's description and resource. Latest preprint metadata sits above its paper title. |
+| Page content up to 48rem | The research figure centers below the prose. Intermediate widths use a title column beside each project's description and resource. |
 | Page content up to 56rem | The CV starts with an “On this page” disclosure. Wider layouts use a sticky contents rail. |
 | Wide page | The research diagram sits alongside the text. Publication metadata has a separate column. The capped page width keeps the profile and bibliography aligned on large displays. |
 

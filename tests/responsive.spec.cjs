@@ -101,15 +101,14 @@ test('menu keyboard, dismissal, rotation and stored theme', async ({ page, brows
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
   await menu.click();
-  await panel.getByRole('link', { name: 'Research', exact: true }).click();
-  await expect(page).toHaveURL(/#research$/);
+  await panel.getByRole('link', { name: 'News', exact: true }).click();
+  await expect(page).toHaveURL(/\/news\/$/);
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await page.evaluate(() => scrollTo(0, 0));
   await menu.focus();
   await page.setViewportSize({ width: 1180, height: 820 });
   await expect(menu).toBeHidden();
-  const research = panel.getByRole('link', { name: 'Research', exact: true });
-  await expect(research).toBeFocused();
+  await expect(panel.getByRole('link', { name: 'News', exact: true })).toBeFocused();
   await page.setViewportSize({ width: 375, height: 667 });
   await expect(panel).toBeHidden();
   await expect(menu).toBeFocused();
@@ -119,7 +118,7 @@ test('menu keyboard, dismissal, rotation and stored theme', async ({ page, brows
   await expect(panel).toBeHidden();
 });
 
-test('search, filtering, resetting and disclosure controls', async ({ page }) => {
+test('search, filtering and resetting', async ({ page }) => {
   await page.goto('/publications/');
   const search = page.locator('#pub-search');
   const records = page.locator('#pub-container .pub-item');
@@ -144,17 +143,6 @@ test('search, filtering, resetting and disclosure controls', async ({ page }) =>
     await page.locator('#pub-reset').click();
     await expect(search).toBeFocused();
     await expect(page.locator('.pub-item:visible')).toHaveCount(total);
-  }
-  await page.goto('/');
-  const abstract = page.locator('.preprint-preview');
-  if (await abstract.count()) {
-    const toggle = abstract.locator('summary');
-    await toggle.focus();
-    await page.keyboard.press('Enter');
-    await expect(abstract).toHaveAttribute('open', '');
-    await expect(abstract.locator('p')).toBeVisible();
-    await page.keyboard.press('Space');
-    await expect(abstract.locator('p')).toBeHidden();
   }
 });
 
@@ -285,12 +273,18 @@ test('citation disclosure, clipboard success and manual fallback', async ({ page
   await accessibility(page);
 });
 
-test('primary publication and email links, portraits and reduced motion', async ({ page }) => {
+test('profile links, portraits and reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/');
-  const actions = page.locator('.profile-spread');
-  await expect(actions.getByRole('link', { name: 'Publications', exact: true })).toHaveAttribute('href', '/publications/');
-  await expect(actions.locator('a[href^="mailto:"]')).toBeVisible();
+  const profile = page.locator('.profile-links');
+  for (const name of ['VU', 'Mosaic', 'LinkedIn', 'Google Scholar']) {
+    await expect(profile.getByRole('link', { name, exact: true })).toBeVisible();
+  }
+  await expect(page.locator('.masthead').getByRole('link', { name: 'Publications' })).toHaveAttribute('href', '/publications/');
+  await expect(page.locator('.footer-email')).toHaveAttribute('href', /^mailto:/);
+  await expect(page.locator('#research .research-project')).toHaveCount(2);
+  await expect(page.locator('#research a[href$="NetSci_Presentation_fin.pdf"]')).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Latest news' }).locator('.record').first()).toContainText('Bernd Heidergott');
   const portrait = page.locator('.profile-portrait img');
   expect(await portrait.evaluate(img => img.width > 0 && img.getAttribute('loading') !== 'lazy')).toBe(true);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -302,12 +296,13 @@ test('primary publication and email links, portraits and reduced motion', async 
   await page.locator('.menu-toggle').click();
   const panel = page.locator('#more-navigation');
   await expect(panel).toBeVisible();
+  await expect(panel.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', /^mailto:/);
   await expect(panel).toHaveCSS('animation-name', 'none');
   await expect(panel).toHaveCSS('transition-duration', '0s');
   await expect(page.locator('.menu-lines')).toHaveCSS('transition-duration', '0s');
 });
 
-test('phone and tablet touch input opens menus, toggles themes and expands abstracts', async ({ browser, baseURL }) => {
+test('phone and tablet touch input opens menus, toggles themes and follows navigation', async ({ browser, baseURL }) => {
   const touchPage = await browser.newPage({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 } });
   try {
     await touchPage.goto('/');
@@ -317,11 +312,6 @@ test('phone and tablet touch input opens menus, toggles themes and expands abstr
     await toggle.tap();
     await expect(toggle).toHaveAttribute('aria-pressed', originalTheme === 'true' ? 'false' : 'true');
     await touchPage.locator('.menu-toggle').tap();
-    const abstract = touchPage.locator('.preprint-preview');
-    if (await abstract.count()) {
-      await abstract.locator('summary').tap();
-      await expect(abstract.locator('p')).toBeVisible();
-    }
     await touchPage.setViewportSize({ width: 1024, height: 768 });
     await touchPage.locator('.masthead .nav-direct[href="/cv/"]').tap();
     await expect(touchPage).toHaveURL(/\/cv\/$/);

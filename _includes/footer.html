@@ -1,4 +1,4 @@
-<footer class="footer">
+<footer class="footer" id="contact">
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-identity">
@@ -9,11 +9,11 @@
       <nav aria-label="Footer navigation">
         <div role="group" aria-labelledby="footer-work">
           <p class="footer-heading" id="footer-work">Academic work</p>
-          {% include nav-links.html paths='/#research,/publications/,/cv/' labels='Research,Publications,Academic CV' %}
+          {% include nav-links.html paths='/publications/,/cv/' labels='Publications,Academic CV' %}
         </div>
         <div role="group" aria-labelledby="footer-profile">
           <p class="footer-heading" id="footer-profile">Profile</p>
-          {% include nav-links.html paths='/,/news/,/#contact' labels='Home,News &amp; talks,Contact' %}
+          {% include nav-links.html paths='/,/news/' labels='Home,News &amp; talks' %}
         </div>
       </nav>
     </div>

@@ -7,12 +7,12 @@ GitHub Pages publishes the root of the `main` branch through the Pages build and
 | Item | Reference |
 | --- | --- |
 | Legacy `origin/main` and last successful live deployment | `0592a04e5bae268e0f8cd3c14af75734b3619e3e` |
-| Archive branch | [archive/legacy-production-2026-11-26](https://github.com/robbertvanderburg/robbertvanderburg.github.io/tree/archive/legacy-production-2026-11-26) |
+| Archive branch | [archive](https://github.com/robbertvanderburg/robbertvanderburg.github.io/tree/archive) |
 | Annotated backup tag | [legacy-production-2026-11-26](https://github.com/robbertvanderburg/robbertvanderburg.github.io/tree/legacy-production-2026-11-26) |
 | Last successful legacy Pages run | [Pages build and deployment](https://github.com/robbertvanderburg/robbertvanderburg.github.io/actions/runs/44796918622) |
-| Source branch for the migration | [guidovibecoding](https://github.com/robbertvanderburg/robbertvanderburg.github.io/tree/guidovibecoding) at `c9652f49b6c07a5bee04e46bb96fbbc70fdc2942` |
+| Source revision for the migration | [`c9652f4`](https://github.com/robbertvanderburg/robbertvanderburg.github.io/commit/c9652f49b6c07a5bee04e46bb96fbbc70fdc2942) |
 
-The legacy branch, the peeled annotated tag and the successful Pages deployment all point to the same commit. Keep the archive branch, annotated tag and source branch on GitHub.
+The legacy branch, the peeled annotated tag and the successful Pages deployment all point to the same commit. Keep the archive branch and annotated tag as rollback references.
 
 ## Restore the original production website
 
@@ -26,7 +26,7 @@ git switch -c "rollback/legacy-production-$(date +%Y%m%d-%H%M%S)" origin/main
 
 legacy=0592a04e5bae268e0f8cd3c14af75734b3619e3e
 test "$(git rev-parse 'legacy-production-2026-11-26^{commit}')" = "$legacy" || exit 1
-test "$(git rev-parse origin/archive/legacy-production-2026-11-26)" = "$legacy" || exit 1
+test "$(git rev-parse origin/archive)" = "$legacy" || exit 1
 
 git restore --source="$legacy" --staged --worktree -- :/
 test "$(git write-tree)" = "$(git rev-parse "${legacy}^{tree}")" || exit 1

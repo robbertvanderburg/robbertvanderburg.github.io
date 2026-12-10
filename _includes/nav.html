@@ -13,9 +13,8 @@
       </svg>
     </button>
     <div class="nav-more" id="more-navigation">
-      <a href="{{ '/#research' | relative_url }}">Research</a>
       <a href="{{ '/news/' | relative_url }}"{% if page.url == '/news/' %} aria-current="page"{% endif %}>News</a>
-      <a class="header-contact" href="{{ '/#contact' | relative_url }}">Contact</a>
+      <a class="header-contact" href="mailto:{{ site.author.email }}">Contact</a>
       <button type="button" class="theme-toggle" aria-label="Dark theme" aria-pressed="false" hidden>
         <span class="theme-label">Dark theme</span>
         <span class="theme-switch" aria-hidden="true"></span>

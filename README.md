@@ -8,7 +8,7 @@ Personal academic website of Robbert van der Burg, PhD candidate in the Departme
 
 | Page         | Source              | Content                                                     |
 | ------------ | ------------------- | ----------------------------------------------------------- |
-| About        | `index.html`        | Academic profile, newest preprint, research and recent news   |
+| About        | `index.html`        | Academic profile, two research projects and recent news   |
 | News         | `news.html`         | Full list of news items from `_data/news.yml`               |
 | Publications | `publications.html` | Paper list rendered from `_data/publications.yml`           |
 | CV           | `cv.html`           | Education, research, teaching and talks              |
@@ -56,7 +56,15 @@ Personal academic website of Robbert van der Burg, PhD candidate in the Departme
 
 ## Updating content
 
-For larger changes, work on a separate branch. Every push to `main` goes live.
+The repository has three long-lived branches.
+
+| Branch | Purpose |
+| --- | --- |
+| `development` | Latest changes and the base branch for site development. |
+| `main` | Live site. Merge tested changes from `development` here to deploy. |
+| `archive` | Original production site before the 26 November 2026 migration. |
+
+Start changes from the current `development`. Before promoting a release, merge the latest `main` into `development` to include any Semantic Scholar updates that landed on production. Review the release diff in a pull request from `development` to `main`. See [production deployment and rollback](DEPLOYMENT.md).
 
 ### News
 
@@ -95,7 +103,7 @@ Publications update **automatically**. Every day at 04:17 UTC, the GitHub Action
 - The anonymous Semantic Scholar API is rate limited, so the script retries on errors. If runs keep failing, [request a free API key](https://www.semanticscholar.org/product/api#api-key-form) and add it as a repository secret named `S2_API_KEY` (**Settings → Secrets and variables → Actions**); the workflow picks it up automatically.
 - Don't edit `_data/publications.yml` by hand, because the next run overwrites it.
 - GitHub pauses scheduled actions in repositories with no activity for 60 days. If that happens, re-enable the workflow from the Actions tab.
-- Run `git pull` before you start editing, because the bot may have pushed a commit since your last pull.
+- Fetch the latest `main` before a release so the changes include the latest bibliography.
 
 ### Bio, research interests, CV
 
