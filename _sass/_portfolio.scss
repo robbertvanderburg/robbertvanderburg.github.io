@@ -37,7 +37,6 @@
 }
 .network-branches { opacity: .46; stroke-width: 1.25; }
 .network-nodes { fill: #563542; stroke-width: 1.6; }
-.network-signal { opacity: 0; stroke-width: 3; stroke-linecap: round; }
 .role { margin-top: clamp(1.35rem, 3vw, 2.4rem); font-size: clamp(1.1rem, 1.7vw, 1.45rem); font-weight: 550; line-height: 1.25; }
 .institutional { margin-top: .35rem; color: #e4d3d5; }
 .profile-portrait { position: relative; }
@@ -169,7 +168,6 @@
     animation: affiliation-arrive .55s var(--motion-arrive) .23s backwards;
   }
   .profile-identity .institutional { animation-delay: .31s; }
-  .network-signal { animation: network-transmit 1.4s cubic-bezier(.3, 0, .35, 1) .18s; }
   .profile-portrait img { animation: portrait-arrive .65s var(--motion-arrive); }
   .project-picker[role='tablist'] ~ .research-project:not([hidden]) h3 {
     animation: heading-resolve .52s var(--motion-arrive);
@@ -210,11 +208,6 @@
   to { opacity: 1; transform: none; }
 }
 @keyframes affiliation-arrive { from { opacity: .25; transform: translateY(.6em); } }
-@keyframes network-transmit {
-  0% { opacity: 0; stroke-dasharray: 11 110; stroke-dashoffset: 13; }
-  12%, 84% { opacity: 1; }
-  100% { opacity: 0; stroke-dasharray: 11 110; stroke-dashoffset: -100; }
-}
 @keyframes research-ink {
   from { color: var(--muted); background-size: 0% .32em; }
   to { color: var(--wine); background-size: 100% .32em; }
