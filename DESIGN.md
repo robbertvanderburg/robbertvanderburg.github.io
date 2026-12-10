@@ -10,9 +10,9 @@ colors:
   line: '#d6d2cd'
   strong-line: '#87817c'
   preprint-paper: '#f2ece8'
-  portrait-paper: '#ede5df'
-  diagram: '#9e5966'
-  diagram-line: '#cdb2b5'
+  cover: '#37232b'
+  cover-ink: '#fff9f3'
+  cover-accent: '#f0cbd0'
   dark-paper: '#19181a'
   dark-surface: '#242225'
   dark-ink: '#f5efea'
@@ -21,21 +21,18 @@ colors:
   dark-line: '#4a4446'
   dark-strong-line: '#9c9396'
   dark-preprint-paper: '#2c2228'
-  dark-portrait-paper: '#34292e'
-  dark-diagram: '#c88795'
-  dark-diagram-line: '#79505b'
 typography:
   display:
-    fontFamily: "DM Sans, Arial, sans-serif"
+    fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: "clamp(2.35rem, 4.8vw, 4.35rem)"
-    fontWeight: 700
+    fontWeight: 450
     lineHeight: 1.02
     letterSpacing: "-0.04em"
   profile-name:
-    fontFamily: "DM Sans, Arial, sans-serif"
-    fontSize: "clamp(2.3rem, 5.2cqi, 4.1rem)"
-    fontWeight: 700
-    lineHeight: 1.02
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "clamp(3.35rem, 7.7vw, 6rem)"
+    fontWeight: 450
+    lineHeight: 0.98
   headline:
     fontFamily: "DM Sans, Arial, sans-serif"
     fontSize: "clamp(2rem, 3.15vw, 2.9rem)"
@@ -86,30 +83,30 @@ The original site at commit `0592a04` paired Source Serif 4, DM Sans and JetBrai
 
 ## Colors
 
-Warm paper fills the page. Thin rules divide records, while the research figure has a lightly tinted surface. Wine identifies links, controls, dates and the portrait's network. The dark theme uses charcoal paper and rose accents. Field outlines use the stronger line token. The lighter line is for editorial separation.
+Warm paper fills the page. Thin rules divide records, while the research figure has a lightly tinted surface. Wine identifies links, controls and dates. The photographic cover uses warm white and pale rose lettering in both themes. The dark theme uses charcoal paper and rose accents. Field outlines use the stronger line token. The lighter line is for editorial separation.
 
 ## Typography
 
-DM Sans sets the profile name, headings, controls and body. Source Serif 4 sets the masthead wordmark and academic titles. JetBrains Mono sets dates, years and result counts. Long research paragraphs use a 65ch measure, with 66ch for news and CV descriptions. The name scales with its content container. Keeping the surname together preserves a natural two-line phone heading. All three families load locally with `font-display: swap`.
+Source Serif 4 sets the name, page titles, homepage introduction and academic titles. The italic surname gives the cover its two-line signature. DM Sans sets the body and controls. JetBrains Mono sets dates, years and result counts. Long research paragraphs use a 65ch measure, with 66ch for news and CV descriptions. The name scales down on phones and wraps to fit enlarged text. All three families load locally with `font-display: swap`.
 
 ## Layout
 
-A centered 80rem container, including its fluid gutters, anchors the masthead, main content and footer. Section spacing ranges from 2.8rem to 5rem. On wide screens the profile pairs the introduction with a portrait above a circular matte and a network drawing. A short row links to the researcher’s academic and professional profiles.
+A centered 80rem container, including its fluid gutters, anchors the masthead, main content and footer. Section spacing ranges from 2.8rem to 5rem. The photographic cover extends to the viewport edges. It pairs Robbert’s name, role and affiliation with his portrait against the Utrecht transmission lines. His introduction and professional profile links sit below the image.
 
 | Available space | Composition |
 | --- | --- |
-| Masthead up to 52rem | Full name, direct Publications and Academic CV links, and a menu for Research, News, Contact and theme. The CV label shortens on phones. At the narrowest widths the name takes precedence over its mark. Enlarged controls can wrap below the name. |
-| Page content up to 36rem | The introduction extends across the page below the identity and portrait. The smallest layout gives the affiliation its own row. Paper metadata, timeline and archive entries stack. Very narrow reading widths also stack the portrait. |
-| Page content up to 48rem | The research figure centers below the prose. Intermediate widths use a title column beside each project's description and resource. |
+| Masthead up to 52rem | Full name, direct Publications and Academic CV links, and a menu for News, Contact and theme. The CV label shortens on phones. At the narrowest widths the name takes precedence over its mark. Enlarged controls can wrap below the name. |
+| Page content up to 36rem | Paper metadata and archive entries stack. At very narrow reading widths the portrait also moves below the name. |
+| Homepage up to 42rem | The project photograph or model precedes its text. News dates and academic years stack above their entries. |
 | Page content up to 56rem | The CV starts with an “On this page” disclosure. Wider layouts use a sticky contents rail. |
-| Wide page | The research diagram sits alongside the text. Publication metadata has a separate column. The capped page width keeps the profile and bibliography aligned on large displays. |
+| Wide page | The project photograph and mathematical model share a figure area beside the text. Publication metadata has a separate column. The capped page width keeps the profile and bibliography aligned on large displays. |
 
 The masthead becomes sticky only when the full menu fits and the viewport has sufficient height. Its measured height provides clearance for reading anchored sections. Both footer groups follow the same outer margins.
 
 ## Components
 
-- **Profile and research figure.** Reserve space for the portrait before loading. Supply 160, 320, 512 and 760 pixel WebP sources. The hero loads with high priority. The separate storm-footprint SVG loads lazily and includes text describing the circled components.
+- **Profile and research figure.** Reserve space for the portrait before loading. Supply 160, 320, 512 and 760 pixel WebP sources. The hero loads with high priority. Each project can switch between its credited location photograph and an explanatory diagram. Direct fragment links select the relevant project.
 - **Bibliography.** Keep titles, author order, venue and available links tied to the source record. Emphasize the profile owner's complete name. Label preprint DOIs explicitly. A native citation disclosure contains selectable text and available export actions. Search announces the result count and offers a reset while filters are active.
 - **Navigation and controls.** Make the primary action a solid wine pill. Keep supporting actions underlined and important standalone controls at least 44 CSS px high. Mark the current destination with an underline. Use a two-pixel focus outline and preserve focus across changes in navigation layout.
-- **Motion and theme.** The optional network trace runs once. Menu and control feedback obey the reduced-motion preference. The theme follows the system until the reader chooses an override.
+- **Motion and theme.** The portrait settles on entry. A small scroll-linked movement of the background and a short reveal when switching projects follow the reduced-motion preference. Menu and control feedback obey the reduced-motion preference. The theme follows the system until the reader chooses an override.
 - **Academic CV.** Keep dates alongside their entries when space allows. Use the same content for the screen, the print stylesheet and the downloadable A4 PDF. The print version keeps academic entries together and suppresses navigation and controls.

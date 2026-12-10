@@ -1,5 +1,5 @@
-// Deliberate overlaps (portrait mask, network drawing and sticky header) are
-// excluded. Compare distinct content columns, actions and reading-order blocks.
+// Compare the bounds of content columns and controls. The cover's portrait
+// and the model switch intentionally share space with their backdrops.
 function layoutIssues() {
   const issues = [];
   const viewport = document.documentElement.clientWidth;
@@ -24,7 +24,7 @@ function layoutIssues() {
     }
   }
   for (const selector of [
-    '.profile-spread', '.profile-actions', '.preprint-note', '.research-intro', '.directions',
+    '.profile-spread', '.profile-intro', '.profile-links', '.research-intro', '.project-picker', '.research-project',
     '.academic-timeline li', '.pub-item', '.paper-links', '.filters', '.cv-section article',
     '.archive-year', '.record-meta',
   ]) {

@@ -40,9 +40,9 @@ for (const [name, route] of Object.entries(routes)) {
           expect(await page.evaluate(layoutIssues)).toEqual([]);
           if ([320, 820, 1440].includes(viewport.width)) await accessibility(page);
           if (name === 'home') {
-            const portrait = page.locator('.profile-matte');
+            const portrait = page.getByRole('img', { name: 'Robbert van der Burg', exact: true });
             await expect(portrait).toBeVisible();
-            expect(await portrait.evaluate(n => getComputedStyle(n).maskImage)).not.toEqual('none');
+            expect(await portrait.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
           }
         });
       }
@@ -195,6 +195,11 @@ test('without JavaScript all pages, research and papers remain accessible', asyn
       await page.goto(route);
       await expect(page.locator('main h1')).toBeVisible();
       await expect(page.locator('.masthead a[href="/news/"]')).toBeVisible();
+      if (route === '/') {
+        await expect(page.getByRole('navigation', { name: 'Research projects' })).toBeVisible();
+        await expect(page.locator('#infrastructure')).toBeVisible();
+        await expect(page.locator('#random-walks')).toBeVisible();
+      }
       if (route === '/publications/') {
         await expect(page.locator('.filters')).toBeHidden();
         for (const record of await page.locator('.pub-item').all()) await expect(record).toBeVisible();
@@ -289,10 +294,9 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
   expect(await portrait.evaluate(img => img.width > 0 && img.getAttribute('loading') !== 'lazy')).toBe(true);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.reload();
-  const network = page.locator('.network-route').first();
-  await expect(network).toHaveCSS('animation-name', 'trace-network');
+  await expect(portrait).toHaveCSS('animation-name', 'portrait-arrive');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(network).toHaveCSS('animation-name', 'none');
+  await expect(portrait).toHaveCSS('animation-name', 'none');
   await page.locator('.menu-toggle').click();
   const panel = page.locator('#more-navigation');
   await expect(panel).toBeVisible();
@@ -300,6 +304,39 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
   await expect(panel).toHaveCSS('animation-name', 'none');
   await expect(panel).toHaveCSS('transition-duration', '0s');
   await expect(page.locator('.menu-lines')).toHaveCSS('transition-duration', '0s');
+});
+
+test('research projects support the keyboard, photographs, models and direct links', async ({ page }) => {
+  await page.goto('/#research');
+  const gridTab = page.getByRole('tab', { name: 'Power grids' });
+  const walksTab = page.getByRole('tab', { name: 'Random walks' });
+  await expect(gridTab).toHaveAttribute('aria-selected', 'true');
+  await gridTab.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(walksTab).toBeFocused();
+  await expect(walksTab).toHaveAttribute('aria-selected', 'true');
+  await expect(page).toHaveURL(/#random-walks$/);
+
+  const panel = page.getByRole('tabpanel', { name: 'Random walks' });
+  const photograph = panel.locator('.project-photo img');
+  await expect(photograph).toBeVisible();
+  await photograph.evaluate(img => img.decode());
+  const model = panel.locator('.project-model summary');
+  await model.focus();
+  await page.keyboard.press('Enter');
+  await expect(panel.locator('.model-drawing img')).toBeVisible();
+  await expect(photograph).toBeHidden();
+  await expect(model).toHaveText(/Back to photograph/);
+  await accessibility(page);
+  await page.keyboard.press('Enter');
+  await expect(photograph).toBeVisible();
+
+  await gridTab.click();
+  await page.goBack();
+  await expect(walksTab).toHaveAttribute('aria-selected', 'true');
+  await page.goto('/#network-paths');
+  await page.reload();
+  await expect(panel.locator('#network-paths')).toBeInViewport();
 });
 
 test('phone and tablet touch input opens menus, toggles themes and follows navigation', async ({ browser, baseURL }) => {
@@ -312,6 +349,8 @@ test('phone and tablet touch input opens menus, toggles themes and follows navig
     await toggle.tap();
     await expect(toggle).toHaveAttribute('aria-pressed', originalTheme === 'true' ? 'false' : 'true');
     await touchPage.locator('.menu-toggle').tap();
+    await touchPage.getByRole('tab', { name: 'Random walks' }).tap();
+    await expect(touchPage.getByRole('tabpanel', { name: 'Random walks' })).toBeVisible();
     await touchPage.setViewportSize({ width: 1024, height: 768 });
     await touchPage.locator('.masthead .nav-direct[href="/cv/"]').tap();
     await expect(touchPage).toHaveURL(/\/cv\/$/);

@@ -2,6 +2,7 @@
   "name": "robbert-academic-site-qa",
   "private": true,
   "scripts": {
+    "dev": "bundle exec jekyll serve --livereload",
     "test": "playwright test",
     "audit:capture": "node tests/capture.cjs",
     "cv:pdf": "node scripts/export-cv.cjs",

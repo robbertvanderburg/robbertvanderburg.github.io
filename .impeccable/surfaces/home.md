@@ -2,4 +2,8 @@
 
 ## Direction contract
 
-The supplied visual reference sets the composition. On desktop the introduction sits on the left and the studio portrait sits on the right in a muted circular frame. On mobile the name and role sit alongside a smaller portrait. Show the academic profile links next to the introduction. Keep the research overview and both projects together, followed by the latest news and academic timeline. Use the shared academic palette in both themes.
+The profile opens like the cover of a research publication. Place Robbert’s name and academic role beside his studio portrait over the Utrecht power-line photograph. Set the surname in italic and keep Publications and CV accessible in the masthead.
+
+Follow the cover with his first-person introduction and profile links. Use a photographic project index to move between extreme weather and weighted random walks. Each location photograph switches to a readable mathematical figure on request. Keep the two projects addressable by URL and readable as consecutive sections without JavaScript.
+
+Use the dated news records and education entries to pace the rest of the page, with the university email address in the footer. The portrait moves once on entry. Scroll and project transitions follow the reader’s reduced-motion preference.

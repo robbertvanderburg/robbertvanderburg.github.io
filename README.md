@@ -114,7 +114,11 @@ Publications update **automatically**. Every day at 04:17 UTC, the GitHub Action
 
 ### Styling
 
-All colours are CSS custom properties at the top of `assets/css/style.scss`, with a light and a dark set. The homepage research overview uses the static illustration in `assets/images/network-study.svg`.
+`assets/css/style.scss` defines the shared light and dark palettes. The homepage composition lives in `_sass/_portfolio.scss`. Each research project pairs a location photograph with a diagram. The first-hit path follows slide 4 of Robbert’s A&O seminar.
+
+The Utrecht cover and project images are WebP versions of Omegium’s photograph, released under CC0. [Powerlines in fog in Utrecht](https://commons.wikimedia.org/wiki/File:Powerlines_in_fog_in_Utrecht.jpg)
+
+The Badhoevedorp photograph and thumbnail are cropped and resized WebP versions of Milliped’s aerial photograph. Both versions use the original CC BY-SA 4.0 license. [Original photograph](https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_KnooppuntBadhoevedorpNov2018.jpg) · [License](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ## Local development
 
@@ -122,10 +126,10 @@ Requires Ruby (3.x) and Bundler.
 
 ```bash
 bundle install
-bundle exec jekyll serve      # add --livereload to refresh on save
+npm run dev
 ```
 
-Then open <http://localhost:4000>. The built site goes to `_site/`, which git ignores.
+Open <http://localhost:4000>. The preview refreshes on save. You can also start it directly with `bundle exec jekyll serve --livereload`. The built site goes to `_site/`, which git ignores.
 
 Changes to `_config.yml` only take effect after you restart `jekyll serve`.
 

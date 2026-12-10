@@ -6,26 +6,23 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ site.url | jsonify }},"image":{{ '/assets/images/robbert-portrait.webp' | absolute_url | jsonify }},"email":{{ site.author.email | jsonify }},"jobTitle":"PhD candidate in Mathematics","affiliation":{"@type":"Organization","name":"Vrije Universiteit Amsterdam","department":{"@type":"Organization","name":"Department of Mathematics"}},"knowsAbout":["Probability theory","Network science","Applied statistics","Markov chains","Stochastic processes","Random walks","Infrastructure reliability","Complex networks","Kemeny constant"],"sameAs":[{{ site.author.university_profile | jsonify }},{{ site.author.mosaic_profile | jsonify }},"https://orcid.org/{{ site.author.orcid }}","https://github.com/{{ site.author.github }}","https://linkedin.com/in/{{ site.author.linkedin }}","https://scholar.google.com/citations?user={{ site.author.google_scholar }}"]}
 </script>
-<section class="profile-stage" aria-labelledby="name">
-  <div class="profile-spread">
-    <div class="profile-identity">
-      <h1 id="name">Robbert <span>van der Burg</span></h1>
-      <p class="role">PhD candidate in <span>Mathematics</span></p>
-      <p class="institutional">{{ site.author.affiliation }}</p>
-    </div>
-    <div class="profile-visual">
-      <div class="profile-art">
-        {% include profile-network.html %}
-        <div class="profile-portrait">
-          <div class="profile-matte">
-            <img class="profile-cutout" src="{{ '/assets/images/robbert-cutout-ai.webp' | relative_url }}"
-                 srcset="{{ '/assets/images/robbert-cutout-160.webp' | relative_url }} 160w, {{ '/assets/images/robbert-cutout-small.webp' | relative_url }} 320w, {{ '/assets/images/robbert-cutout-512.webp' | relative_url }} 512w, {{ '/assets/images/robbert-cutout-ai.webp' | relative_url }} 760w"
-                 sizes="(max-width: 39em) 21vw, (max-width: 72em) 22vw, 15.5rem"
-                 width="760" height="1035" alt="Robbert van der Burg" fetchpriority="high">
-          </div>
-        </div>
+<header class="profile-stage" aria-labelledby="name">
+  <div class="profile-cover">
+    <div class="wrap profile-spread">
+      <div class="profile-identity">
+        <h1 id="name">Robbert <span>van der Burg</span></h1>
+        <p class="role">PhD candidate in Mathematics</p>
+        <p class="institutional">{{ site.author.affiliation }}</p>
+      </div>
+      <div class="profile-portrait">
+        <img src="{{ '/assets/images/robbert-cutout-ai.webp' | relative_url }}"
+             srcset="{{ '/assets/images/robbert-cutout-160.webp' | relative_url }} 160w, {{ '/assets/images/robbert-cutout-small.webp' | relative_url }} 320w, {{ '/assets/images/robbert-cutout-512.webp' | relative_url }} 512w, {{ '/assets/images/robbert-cutout-ai.webp' | relative_url }} 760w"
+             sizes="(max-width: 32em) 50vw, (max-width: 75em) 42vw, 30rem"
+             width="760" height="1035" alt="Robbert van der Burg" fetchpriority="high">
       </div>
     </div>
+  </div>
+  <div class="wrap">
     <div class="profile-intro">
       <p class="intro-copy">I use applied probability to study the reliability of complex networks, from power grids hit by extreme weather to random walks on weighted graphs.</p>
       <div class="profile-links">
@@ -44,50 +41,86 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
       </div>
     </div>
   </div>
-</section>
-<section class="section" id="research" tabindex="-1" aria-labelledby="research-title">
-  <div class="split research-intro">
+</header>
+<section class="wrap research" id="research" tabindex="-1" aria-labelledby="research-title">
+  <div class="research-intro">
+    <h2 id="research-title">Applied probability on complex networks</h2>
     <div class="prose">
-      <h2 id="research-title">Applied probability on complex networks</h2>
       <p>My research sits at the intersection of applied probability and complex networks. I use stochastic models to understand how networks behave when their components are exposed to uncertainty.</p>
-      <p>Reliability connects my two main projects. For power grids, the question is how likely several components are to fail together when extreme weather hits a whole region. For weighted Markovian graphs, it is how uncertain travel costs, for example in a traffic network under disruption, change how quickly a random walk reaches its destination.</p>
-      <p>My supervisors are <a href="https://alessandrozocca.github.io/">Alessandro Zocca</a> and <a href="https://fmeulen.github.io/">Frank van der Meulen</a>.</p>
+      <details class="research-background">
+        <summary>Research background and supervisors</summary>
+        <p>Reliability connects my two main projects. For power grids, the question is how likely several components are to fail together when extreme weather hits a whole region. For weighted Markovian graphs, it is how uncertain travel costs, for example in a traffic network under disruption, change how quickly a random walk reaches its destination.</p>
+        <p>My supervisors are <a href="https://alessandrozocca.github.io/">Alessandro Zocca</a> and <a href="https://fmeulen.github.io/">Frank van der Meulen</a>.</p>
+      </details>
     </div>
-    <figure class="research-figure">
-      <img src="{{ '/assets/images/network-study.svg' | relative_url }}" width="400" height="216"
-           alt="Two ringed grid components lie inside the same storm footprint, several network links apart." loading="lazy">
-      <figcaption>Dashed contours trace a storm’s footprint. The two ringed components share weather exposure across several network links.</figcaption>
-    </figure>
   </div>
-  <article class="split research-project" id="infrastructure" aria-labelledby="power-grids-title">
-    <h3 id="power-grids-title">Extreme weather and power grids</h3>
+  <div class="project-picker" role="navigation" aria-label="Research projects">
+    <a id="grid-tab" href="#infrastructure"><img src="{{ '/assets/images/utrecht-power-lines-thumb.webp' | relative_url }}" width="160" height="107" alt="">Power grids</a>
+    <a id="walks-tab" href="#random-walks"><img src="{{ '/assets/images/badhoevedorp-interchange-thumb.webp' | relative_url }}" width="160" height="120" alt="">Random walks</a>
+  </div>
+  <section class="research-project" id="infrastructure" aria-labelledby="power-grids-title">
+    <div class="project-media">
+      <details class="project-model">
+        <summary><span>View the storm footprint</span><span>Back to photograph</span></summary>
+        <figure>
+          <div class="model-drawing">
+            <img src="{{ '/assets/images/network-study.svg' | relative_url }}" width="400" height="216" alt="Two ringed grid components lie inside the same storm footprint, several network links apart.">
+          </div>
+          <figcaption>Dashed contours trace a storm’s footprint. The two ringed components share weather exposure across several network links.</figcaption>
+        </figure>
+      </details>
+      <figure class="project-photo">
+        <img src="{{ '/assets/images/utrecht-power-lines.webp' | relative_url }}" width="1280" height="853"
+             alt="A row of high-voltage pylons disappearing into fog." loading="lazy">
+        <figcaption>Utrecht, Netherlands <a href="https://commons.wikimedia.org/wiki/File:Powerlines_in_fog_in_Utrecht.jpg">Photo by Omegium</a></figcaption>
+      </figure>
+    </div>
     <div class="prose">
+      <h3 id="power-grids-title">Extreme weather and power grids</h3>
       <p>How likely is it that several parts of a power grid fail during the same storm? Wind, floods and heatwaves affect whole regions, exposing nearby components to similar stresses.</p>
       <p>I compare Ising models, Bayesian hierarchical models, autologistic regression and independent failure models to see how assumptions about shared weather exposure change estimates of network reliability. Using covariate-dependent Ising models with spike-and-slab priors, I also distinguish dependence within the network from correlations driven by shared weather.</p>
       <p>This work is part of the Vidi project <a href="https://doi.org/10.61686/GOOEL09973">Power Network Optimization in the Age of Climate Extremes</a>.</p>
     </div>
-  </article>
-  <article class="split research-project" id="random-walks" aria-labelledby="random-walks-title">
-    <h3 id="random-walks-title">Random walks on weighted Markovian graphs</h3>
+  </section>
+  <section class="research-project" id="random-walks" aria-labelledby="random-walks-title">
+    <div class="project-media">
+      <details class="project-model">
+        <summary><span>View a first-hit path</span><span>Back to photograph</span></summary>
+        <figure>
+          <div class="model-drawing">
+            <img src="{{ '/assets/images/first-hit-path.svg' | relative_url }}" width="400" height="148" alt="A path goes from i through k to j. Its two edge costs are w(i,k) and w(k,j).">
+          </div>
+          <figcaption>The walk first reaches <i>j</i> on its final step. Each edge has its own traversal cost. See slide 4 of the <a href="{{ '/Slides_AOSem_0910.pdf' | relative_url }}">A&amp;O seminar</a>.</figcaption>
+        </figure>
+      </details>
+      <figure class="project-photo">
+        <img src="{{ '/assets/images/badhoevedorp-interchange.webp' | relative_url }}" width="1120" height="840"
+             alt="Branching and merging motorway lanes seen from above at Badhoevedorp." loading="lazy">
+        <figcaption>Badhoevedorp, Netherlands <span><a href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_KnooppuntBadhoevedorpNov2018.jpg">Photo by Milliped (crop)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption>
+      </figure>
+    </div>
     <div class="prose">
+      <h3 id="random-walks-title">Random walks on weighted Markovian graphs</h3>
       <p>In a standard random walk every step counts the same, but moving along an edge often takes time or carries a cost, which can itself be random. Weighted Markovian graphs separate the dynamics of the walk from these edge traversal costs.</p>
       <p>With Thao Le, Bernd Heidergott, Ines Lindner and Alessandro Zocca, I derived the mean and variance of weighted first passage times and Kemeny constants, with applications to surveillance patrol policies and traffic networks under disruption. A companion paper studies multiplicative instead of additive path weights, which give connectivity and ranking measures for signal dispersion, infection spread and financial networks.</p>
       <div class="paper-links"><a href="https://doi.org/10.48550/arXiv.2603.26414">Random walks with traversal costs</a><a id="network-paths" href="https://doi.org/10.48550/arXiv.2610.21474">Multiplicative path weights</a></div>
     </div>
-  </article>
+  </section>
 </section>
 {% assign latest_news = site.data.news | sort: 'date' | reverse %}
 {% if latest_news.size > 0 %}
-<section class="section" aria-labelledby="latest-news">
-  <div class="heading-row">
-    <h2 id="latest-news">Latest news</h2><a href="{{ '/news/' | relative_url }}">All updates</a>
+<section class="home-updates" aria-labelledby="latest-news">
+  <div class="wrap">
+    <div class="heading-row">
+      <h2 id="latest-news">Latest news</h2><a href="{{ '/news/' | relative_url }}">All updates</a>
+    </div>
+    {% for item in latest_news limit:3 %}{% include activity.html compact=true show_venue=true %}{% endfor %}
   </div>
-  {% for item in latest_news limit:3 %}{% include activity.html compact=true show_venue=true %}{% endfor %}
 </section>
 {% endif %}
-<section class="section">
+<section class="wrap home-timeline" aria-labelledby="timeline-title">
   <div class="heading-row">
-    <h2>Academic timeline</h2><a href="{{ '/cv/' | relative_url }}">View academic CV</a>
+    <h2 id="timeline-title">Academic timeline</h2><a href="{{ '/cv/' | relative_url }}">View academic CV</a>
   </div>
   <ol class="academic-timeline">
     {% for degree in site.data.education %}
