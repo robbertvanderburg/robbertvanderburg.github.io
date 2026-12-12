@@ -23,12 +23,6 @@
   });
   system.addEventListener('change', applyTheme);
   document.addEventListener('DOMContentLoaded', () => {
-    const printButton = document.querySelector('[data-print]');
-    if (printButton) {
-      printButton.hidden = false;
-      printButton.addEventListener('click', () => window.print());
-    }
-
     const button = document.querySelector('.theme-toggle');
     button.hidden = false;
     applyTheme();

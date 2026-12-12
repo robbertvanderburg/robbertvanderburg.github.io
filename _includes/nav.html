@@ -5,6 +5,7 @@
       {% include mark.html %}<span class="brand-full">{{ given_name | escape }} <span class="brand-family">{{ site.author.name | remove_first: given_name | strip | escape }}</span></span>
     </a>
     <a class="nav-direct" href="{{ '/publications/' | relative_url }}"{% if page.url == '/publications/' %} aria-current="page"{% endif %}>Publications</a>
+    <a class="nav-direct" href="{{ '/news/' | relative_url }}"{% if page.url == '/news/' %} aria-current="page"{% endif %}>News</a>
     <a class="nav-direct" href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}><span class="cv-prefix">Academic&nbsp;</span>CV</a>
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="more-navigation">
       <span class="menu-label">Menu</span>
@@ -13,7 +14,6 @@
       </svg>
     </button>
     <div class="nav-more" id="more-navigation">
-      <a href="{{ '/news/' | relative_url }}"{% if page.url == '/news/' %} aria-current="page"{% endif %}>News</a>
       <a class="header-contact" href="mailto:{{ site.author.email }}">Contact</a>
       <button type="button" class="theme-toggle" aria-label="Dark theme" aria-pressed="false" hidden>
         <span class="theme-label">Dark theme</span>

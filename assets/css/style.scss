@@ -180,8 +180,10 @@ button { cursor: pointer; }
   .page-intro h1 { font-family: var(--serif); font-weight: 450; }
 }
 .page-intro p { max-width: 59ch; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.125rem); }
-.cv-intro { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: 1rem 2rem; }
+.cv-intro { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 2rem; }
 .cv-author { color: var(--ink); font-weight: 700; }
+/* Name and contact details appear only in the printed and downloadable CV. */
+@media screen { .cv-identity { display: none; } }
 .bibliography-toolbar {
   display: flex; align-items: end; flex-wrap: wrap;
   gap: .75rem 1.5rem; padding-block: 1.25rem;
@@ -294,7 +296,7 @@ button { cursor: pointer; }
 .menu-toggle:active, .theme-toggle:active { background: var(--surface); }
 @container mast (max-width: 52rem) {
   .mast-inner {
-    display: grid; grid-template-columns: minmax(44px, 1fr) auto auto auto;
+    display: grid; grid-template-columns: minmax(44px, 1fr) auto auto auto auto;
     gap: 0 clamp(.4rem, 2vw, 1rem); min-height: 3.65rem; padding-block: .4rem;
   }
   .masthead .wordmark { min-width: 0; max-width: 100%; font-size: clamp(1.06rem, 3vw, 1.28rem); }
@@ -378,6 +380,13 @@ button { cursor: pointer; }
   .menu-label, .cv-prefix {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
+}
+/* Too narrow for the name and three direct links: the links move to a second row. */
+@container mast (max-width: 23rem) {
+  .mast-inner { grid-template-columns: auto auto auto minmax(0, 1fr) auto; column-gap: .9rem; }
+  .masthead .wordmark { grid-column: 1 / 5; grid-row: 1; }
+  .menu-toggle { grid-column: 5; grid-row: 1; }
+  .nav-direct { grid-row: 2; justify-content: start; }
 }
 @container mast (max-width: 18rem) {
   .mast-inner { display: flex; flex-wrap: wrap; gap: 0 .25rem; padding-inline: min(var(--gutter), 4vw); }

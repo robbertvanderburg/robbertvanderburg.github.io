@@ -114,14 +114,16 @@ test('menu keyboard, dismissal, rotation and stored theme', async ({ page, brows
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
   await menu.click();
-  await panel.getByRole('link', { name: 'News', exact: true }).click();
-  await expect(page).toHaveURL(/\/news\/$/);
+  // Contact opens the mail client; only check that following a menu link closes the menu.
+  const contact = panel.getByRole('link', { name: 'Contact', exact: true });
+  await contact.evaluate(link => link.addEventListener('click', event => event.preventDefault()));
+  await contact.click();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await page.evaluate(() => scrollTo(0, 0));
   await menu.focus();
   await page.setViewportSize({ width: 1180, height: 820 });
   await expect(menu).toBeHidden();
-  await expect(panel.getByRole('link', { name: 'News', exact: true })).toBeFocused();
+  await expect(contact).toBeFocused();
   await page.setViewportSize({ width: 375, height: 667 });
   await expect(panel).toBeHidden();
   await expect(menu).toBeFocused();
@@ -171,8 +173,8 @@ test('CV index, anchored sections and printer view', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 1024 });
   await expect(toc.getByRole('link', { name: 'Education' })).toBeVisible();
   await page.emulateMedia({ media: 'print' });
-  for (const selector of ['.masthead', '.footer', '.contents', '[data-print]']) await expect(page.locator(selector)).toBeHidden();
-  for (const heading of ['Education', 'Research', 'Teaching', 'Talks & presentations']) {
+  for (const selector of ['.masthead', '.footer', '.contents', '.cv-tools']) await expect(page.locator(selector)).toBeHidden();
+  for (const heading of ['Research', 'Talks & presentations', 'Teaching', 'Education']) {
     await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
   }
 });
