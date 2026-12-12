@@ -7,13 +7,14 @@
 .storm-profile .wrap { padding-block: clamp(3rem, 6cqw, 6rem); }
 .pitch-storm .storm-profile .wrap { padding-top: clamp(7rem, 11cqw, 10.5rem); }
 .storm-byline {
+  --name-size: clamp(2.15rem, 4.8cqw, 4.75rem);
   display: flex;
   align-items: flex-start;
   gap: clamp(.85rem, 1.6cqw, 1.65rem);
 }
 .storm-byline img {
   display: block;
-  width: clamp(3.75rem, 6.5cqw, 6rem);
+  width: calc(1.6 * var(--name-size));
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
@@ -22,7 +23,7 @@
   border: 1px solid #fff9;
 }
 .storm-byline h1 {
-  font: 450 clamp(2.15rem, 4.8cqw, 4.75rem)/1.04 var(--serif);
+  font: 450 var(--name-size)/1.04 var(--serif);
   letter-spacing: -.035em;
 }
 .storm-byline .family-name { display: inline-block; max-width: 100%; }
@@ -63,7 +64,7 @@
   }
   .storm-profile .wrap { padding-block: 34cqw 2rem; }
   .pitch-storm .storm-profile .wrap { padding-top: max(8rem, 50cqw); }
-  .storm-byline h1 { font-size: clamp(2rem, 8.5cqw, 2.75rem); }
+  .storm-byline { --name-size: clamp(2rem, 8.5cqw, 2.75rem); }
   .storm-affiliation span { display: block; }
   .storm-affiliation span::before { content: none; }
 }
@@ -84,11 +85,10 @@
   }
   .portfolio .storm-profile .wrap { padding-block: clamp(3.75rem, calc(5.8cqw + .9rem), 6.7rem); }
   .portfolio .storm-byline {
+    --name-size: clamp(2rem, 10cqw, 5.75rem);
     flex-direction: column; align-items: center; gap: 1.15rem; text-align: center;
   }
-  .portfolio .storm-byline img { width: clamp(3.9rem, 7cqw, 5rem); }
   .portfolio .profile-identity { width: 100%; }
-  .portfolio .storm-byline h1 { font-size: clamp(2rem, 10cqw, 5.75rem); }
   .portfolio .storm-affiliation {
     margin-top: .65rem; line-height: 1.55; color: #e8dadf;
   }
