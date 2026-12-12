@@ -1,111 +1,8 @@
-.profile-cover {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  color: #fff9f3;
-  background: #37232b;
-}
-.profile-cover::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    linear-gradient(95deg, rgba(43, 21, 32, .94), rgba(61, 30, 43, .76) 44%, rgba(58, 34, 41, .32)),
-    url('../images/utrecht-power-lines.webp') center 47% / cover no-repeat;
-}
-.profile-spread {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  min-height: clamp(25rem, 37vw, 33.5rem);
-}
-.profile-identity {
-  z-index: 1;
-  align-self: center;
-  padding-block: clamp(2.5rem, 5vw, 5rem);
-}
-.profile-identity h1 {
-  font: 450 clamp(3.35rem, 7.7vw, 6rem)/.98 var(--serif);
-  letter-spacing: -.04em;
-}
-.name-line { display: block; }
-.family-name { color: #f0cbd0; font-style: italic; }
-.role { margin-top: clamp(1.35rem, 3vw, 2.4rem); font-size: clamp(1.1rem, 1.7vw, 1.45rem); font-weight: 550; line-height: 1.25; }
-.institutional { margin-top: .35rem; color: #e4d3d5; }
-.profile-portrait { position: relative; }
-.profile-portrait img {
-  position: absolute;
-  bottom: 0; left: 50%;
-  width: auto; height: 100%;
-  translate: -50% 0;
-  mask-image: linear-gradient(90deg, black 80%, transparent);
-  filter: saturate(.68);
-  transform-origin: center bottom;
-}
-.profile-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 1rem clamp(2rem, 5vw, 4.5rem);
-  padding-block: clamp(1.7rem, 3.3vw, 2.8rem);
-  border-bottom: 1px solid var(--line);
-}
-.intro-copy { max-width: 43ch; font: 400 clamp(1.5rem, 3.2vw, 2.75rem)/1.22 var(--serif); letter-spacing: -.025em; }
-.intro-copy em {
-  color: var(--wine);
-  background: linear-gradient(color-mix(in srgb, var(--wine) 12%, transparent), color-mix(in srgb, var(--wine) 12%, transparent)) left 90% / 100% .32em no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-.profile-links { display: flex; flex-wrap: wrap; justify-content: end; gap: 0 clamp(.85rem, 1.5vw, 1.4rem); }
+.profile-links { display: flex; flex-wrap: wrap; gap: 0 clamp(.85rem, 1.5vw, 1.4rem); margin-block: .75rem; }
+.research-intro h2 em { color: var(--wine); }
 .profile-links a, .heading-row > a {
   display: inline-flex; align-items: center; min-height: 2.75rem;
   font-size: .96rem; font-weight: 550;
-}
-
-.name-line > span { display: block; }
-.storm-scene { position: relative; isolation: isolate; overflow: hidden; background: #30242b; color: #fff9f3; }
-.storm-landscape {
-  display: none;
-  position: absolute; z-index: -1; inset: 0;
-  background: linear-gradient(90deg, rgba(35, 22, 30, .9), rgba(35, 22, 30, .52)),
-              url('../images/utrecht-power-lines.webp') center / cover;
-}
-.storm-content {
-  display: grid; align-items: center; grid-template-columns: 1.15fr 1fr;
-  gap: clamp(1rem, 4vw, 4rem); padding-block: clamp(2.5rem, 8vh, 6rem);
-}
-.storm-content h2 > span { display: block; }
-.storm-map { display: block; width: 100%; height: auto; filter: brightness(0) invert(92%); }
-
-@media (max-width: 42rem) {
-  .storm-content { grid-template-columns: 1fr; }
-  .storm-content h2 { font-size: clamp(1.7rem, 6vw, 2.45rem); }
-  .storm-map { width: min(100%, 22rem); justify-self: center; }
-}
-@media screen and (prefers-reduced-motion: no-preference) {
-  html:has(.portfolio)::view-transition-old(root) { animation: none; opacity: 0; }
-  html:has(.portfolio)::view-transition-new(root) { animation: none; }
-  .name-line { perspective: 9em; clip-path: inset(-.14em -.2em -.16em -.16em); }
-  .name-line > span { transform-origin: left bottom; animation: given-name-settle .82s var(--motion-arrive) backwards; }
-  .family-name > span { animation-name: surname-unfold; animation-delay: .13s; }
-  @media (min-height: 34em) {
-    .storm-scene { min-height: 72svh; display: grid; align-items: center; }
-  }
-  .is-scrolling .storm-scene {
-    position: sticky; top: var(--sticky-height, 0px);
-  }
-  .storm-story.is-scrolling::after { content: ''; display: block; height: 75svh; }
-  .is-scrolling .storm-landscape { display: block; opacity: var(--landscape, 1); transform: scale(var(--zoom, 1)); }
-  .is-scrolling .storm-map { opacity: var(--model, 0); }
-  .is-scrolling #storm-question span > span { opacity: var(--line-ink, 1); }
-}
-@keyframes given-name-settle { from { transform: translateY(.12em) rotateX(-16deg); } }
-@keyframes surname-unfold { from { transform: translateY(95%) rotateX(-42deg) rotate(-2deg); } }
-@media print {
-  .storm-scene { background: white; color: black; }
-  .storm-landscape { display: none; }
-  .storm-map { filter: none; }
 }
 
 .research, .home-updates, .home-timeline { padding-block: var(--section-space); }
@@ -199,33 +96,13 @@
   .project-model[open] .model-drawing {
     animation: project-reveal .24s var(--motion-arrive);
   }
-  @supports (animation-timeline: view()) {
-    .profile-intro { view-timeline-name: --introduction; }
-    .intro-copy em {
-      animation: research-ink linear both;
-      animation-timeline: --introduction;
-      animation-range: entry 5% cover 40%;
-    }
-    .intro-copy em + em { animation-range: entry 40% cover 58%; }
-  }
-}
-@keyframes research-ink {
-  from { color: var(--muted); background-size: 0% .32em; }
-  to { color: var(--wine); background-size: 100% .32em; }
 }
 @keyframes project-reveal { from { opacity: .68; } }
 
 @container page (max-width: 52rem) {
-  .profile-intro { grid-template-columns: 1fr; gap: .35rem; align-items: start; }
-  .profile-links { justify-content: start; }
   .research-intro, .research-project { gap: 1.3rem clamp(1rem, 4vw, 2.25rem); }
 }
 @container page (max-width: 42rem) {
-  .profile-spread { min-height: clamp(17rem, 56vw, 24rem); grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .profile-identity { padding-block: 1.75rem; }
-  .profile-identity h1 { font-size: clamp(2.4rem, 8.3vw, 3.5rem); }
-  .role { margin-top: 1.2rem; }
-  .institutional { font-size: .95rem; }
   .research-intro, .research-project { grid-template-columns: 1fr; }
   .research-intro { gap: .9rem; }
   .project-picker a { gap: .5rem; }
@@ -236,23 +113,13 @@
   .home-updates .record-meta { flex-direction: row; }
 }
 @container page (max-width: 21rem) {
-  .profile-spread { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
   .project-picker img { display: none; }
 }
 @container page (max-width: 30rem) {
   .project-model summary { position: static; width: 100%; max-width: none; margin-bottom: .45rem; }
   .model-drawing { padding: 1rem; }
 }
-@container page (max-width: 17rem) {
-  .profile-spread { grid-template-columns: 1fr; }
-  .profile-identity { padding-bottom: .5rem; }
-  .profile-portrait { height: 8rem; }
-}
 @media print {
-  .profile-cover { background: white; color: black; }
-  .profile-cover::before, .profile-portrait, .project-picker { display: none; }
-  .family-name, .institutional { color: inherit; }
-  .profile-spread, .profile-intro { display: block; min-height: 0; }
-  .profile-identity { padding-block: 1rem; }
+  .project-picker { display: none; }
   .research-project[hidden] { display: grid !important; }
 }

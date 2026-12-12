@@ -10,6 +10,7 @@ sitemap: false
   <meta name="robots" content="noindex">
   <title>Vijf homepageontwerpen · Pitch voor Robbert</title>
   <link rel="stylesheet" href="{{ '/assets/css/pitch.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/storm-profile.css' | relative_url }}">
   <script defer src="{{ '/assets/js/pitch.js' | relative_url }}"></script>
 </head>
 <body>
@@ -63,8 +64,7 @@ sitemap: false
 </template>
 
 <template id="storm">
-<section class="hero" aria-label="Profile and research question"><div class="wrap"><p class="question">How likely is it that several parts of a power grid fail <em>during the same storm?</em></p>
-<div class="byline"><div class="portrait" role="img" aria-label="Robbert van der Burg"></div><div>{% include pitch/identity.html %}</div></div></div></section>
+{% include storm-profile.html %}
 <section class="study" aria-label="Research"><div class="wrap"><h2 class="display">Applied probability on <em>complex networks</em></h2>
 <div><p class="summary">A storm can expose several power lines to the same risks. I study how those risks affect the reliability of the grid. I also study random walks on networks where the time needed to cross each link is uncertain.</p>{% include pitch/links.html %}</div></div></section>
 </template>

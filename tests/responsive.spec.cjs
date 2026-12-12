@@ -312,7 +312,7 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
   await expect(page.locator('.family-name')).toHaveCSS('animation-name', 'none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(portrait).toHaveCSS('animation-name', 'none');
-  for (const selector of ['.family-name', '.intro-copy em:first-child']) {
+  for (const selector of ['.family-name', '#storm-question em']) {
     await expect(page.locator(selector)).toHaveCSS('animation-name', 'none');
   }
   await page.locator('.menu-toggle').click();
@@ -411,40 +411,17 @@ test('the homepage opens immediately and later entries fade on scroll', async ({
   expect(await starts(intro)).toBe(0);
 });
 
-test('the storm scene follows scroll once per page load', async ({ page }) => {
-  await page.setViewportSize({ width: 820, height: 900 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  await expect(page.locator('.family-name > span')).toHaveCSS('animation-name', 'surname-unfold');
-  for (const selector of ['.role', '.institutional', '.profile-intro', '.profile-portrait']) {
-    await expect(page.locator(selector)).toHaveCSS('opacity', '1');
+test('Storm gives the name a larger type size than the research question on the homepage and in the pitch', async ({ page }) => {
+  for (const [width, device] of [[390, 'mobiel'], [820, 'tablet'], [1440, 'desktop']]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ['/', '/pitch/#4-' + device]) {
+      await page.goto(route);
+      const name = page.getByRole('heading', { level: 1, name: 'Robbert van der Burg' });
+      const question = page.locator('#storm-question');
+      await expect(name).toBeVisible();
+      await expect(question).toContainText('during the same storm?');
+      const fontSize = el => parseFloat(getComputedStyle(el).fontSize);
+      expect(await name.evaluate(fontSize)).toBeGreaterThan(await question.evaluate(fontSize));
+    }
   }
-  const story = page.locator('.storm-story');
-  const map = page.locator('.storm-map');
-  for (const [progress, opacity] of [[.15, 0], [.65, .49], [.15, 0], [.98, 1]]) {
-    await story.evaluate((el, fraction) => {
-      const scene = el.querySelector('.storm-scene');
-      const top = parseFloat(getComputedStyle(scene).top);
-      scrollTo(0, scrollY + el.getBoundingClientRect().top - top + fraction * (el.offsetHeight - scene.offsetHeight));
-    }, progress);
-    await expect.poll(() => map.evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(opacity, 1);
-  }
-  await expect(story).not.toHaveClass(/is-scrolling/);
-  await expect(page.locator('.storm-scene')).toHaveCSS('position', 'relative');
-  await page.evaluate(() => scrollTo(0, 0));
-  await expect(map).toHaveCSS('opacity', '1');
-  await page.reload();
-  await expect(story).toHaveClass(/is-scrolling/);
-  await page.evaluate(() => scrollTo(0, 0));
-  await expect(page.locator('.storm-landscape')).toBeVisible();
-  await expect(map).toHaveCSS('opacity', '0');
-  await story.evaluate(el => {
-    const scene = el.querySelector('.storm-scene');
-    scrollTo(0, scrollY + el.getBoundingClientRect().top - parseFloat(getComputedStyle(scene).top)
-      + .65 * (el.offsetHeight - scene.offsetHeight));
-  });
-  await expect.poll(() => map.evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(.49, 1);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(map).toHaveCSS('opacity', '1');
-  await expect(page.locator('.family-name > span')).toHaveCSS('animation-name', 'none');
 });

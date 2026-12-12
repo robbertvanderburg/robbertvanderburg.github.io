@@ -6,27 +6,14 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ site.url | jsonify }},"image":{{ '/assets/images/robbert-portrait.webp' | absolute_url | jsonify }},"email":{{ site.author.email | jsonify }},"jobTitle":"PhD candidate in Mathematics","affiliation":{"@type":"Organization","name":"Vrije Universiteit Amsterdam","department":{"@type":"Organization","name":"Department of Mathematics"}},"knowsAbout":["Probability theory","Network science","Applied statistics","Markov chains","Stochastic processes","Random walks","Infrastructure reliability","Complex networks","Kemeny constant"],"sameAs":[{{ site.author.university_profile | jsonify }},{{ site.author.mosaic_profile | jsonify }},"https://orcid.org/{{ site.author.orcid }}","https://github.com/{{ site.author.github }}","https://linkedin.com/in/{{ site.author.linkedin }}","https://scholar.google.com/citations?user={{ site.author.google_scholar }}"]}
 </script>
-<header class="profile-stage" aria-labelledby="name">
-  <div class="profile-cover">
-    <div class="wrap profile-spread">
-      <div class="profile-identity">
-        <h1 id="name"><span class="name-line"><span>Robbert</span></span> <span class="name-line family-name"><span>van der Burg</span></span></h1>
-        <p class="role">PhD candidate in Mathematics</p>
-        <p class="institutional">{{ site.author.affiliation }}</p>
-      </div>
-      <div class="profile-portrait">
-        <img src="{{ '/assets/images/robbert-cutout-ai.webp' | relative_url }}"
-             srcset="{{ '/assets/images/robbert-cutout-160.webp' | relative_url }} 160w, {{ '/assets/images/robbert-cutout-small.webp' | relative_url }} 320w, {{ '/assets/images/robbert-cutout-512.webp' | relative_url }} 512w, {{ '/assets/images/robbert-cutout-ai.webp' | relative_url }} 760w"
-             sizes="(max-width: 32em) 50vw, (max-width: 75em) 42vw, 30rem"
-             width="760" height="1035" alt="Robbert van der Burg" fetchpriority="high">
-      </div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="profile-intro">
-      <p class="intro-copy">I use applied probability to study the reliability of complex networks, from <em>power grids hit by extreme weather</em> to <em>random walks on weighted graphs.</em></p>
+{% include storm-profile.html %}
+<section class="wrap research" id="research" tabindex="-1" aria-labelledby="research-title">
+  <div class="research-intro">
+    <h2 data-reveal id="research-title">Applied probability on <em>complex networks</em></h2>
+    <div class="prose" data-reveal>
+      <p>A storm can expose several power lines to the same risks. I study how those risks affect the reliability of the grid. I also study random walks on networks where the time needed to cross each link is uncertain.</p>
       <div class="profile-links">
-        <a href="{{ '/pitch/' | relative_url }}" lang="nl">Pitchmodus</a>
+        <a href="{{ '/pitch/' | relative_url }}#4-desktop" lang="nl">Pitchmodus</a>
         {% if site.author.university_profile and site.author.university_profile != '' %}
           <a href="{{ site.author.university_profile }}">VU</a>
         {% endif %}
@@ -40,23 +27,6 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
           <a href="https://scholar.google.com/citations?user={{ site.author.google_scholar }}">Google Scholar</a>
         {% endif %}
       </div>
-    </div>
-  </div>
-</header>
-<section class="storm-story" aria-labelledby="storm-question">
-  <div class="storm-scene">
-    <div class="storm-landscape" aria-hidden="true"></div>
-    <div class="wrap storm-content">
-      <h2 id="storm-question"><span>How likely is it that</span> <span>several parts of a power grid</span> <span>fail during the same storm?</span></h2>
-      <img class="storm-map" src="{{ '/assets/images/network-study.svg' | relative_url }}" width="400" height="216" alt="A storm footprint covers several connected parts of a power grid.">
-    </div>
-  </div>
-</section>
-<section class="wrap research" id="research" tabindex="-1" aria-labelledby="research-title">
-  <div class="research-intro">
-    <h2 data-reveal id="research-title">Applied probability on complex networks</h2>
-    <div class="prose" data-reveal>
-      <p>My research sits at the intersection of applied probability and complex networks. I use stochastic models to understand how networks behave when their components are exposed to uncertainty.</p>
       <details class="research-background">
         <summary>Research background and supervisors</summary>
         <p>Reliability connects my two main projects. For power grids, the question is how likely several components are to fail together when extreme weather hits a whole region. For weighted Markovian graphs, it is how uncertain travel costs, for example in a traffic network under disruption, change how quickly a random walk reaches its destination.</p>

@@ -249,17 +249,6 @@ em{font-style:italic;color:var(--accent)}
 .pitch-storm .summary { font-size: clamp(17px, 1.36cqw, 21px); line-height: 1.53; letter-spacing: -0.012em; color: var(--muted); text-wrap: pretty; }
 .pitch-storm .mast { position: absolute; inset: 0px 0px auto; background: none; color: var(--white); border-color: transparent; --accent: #f8c5c6; }
 .pitch-storm .mast .wrap { border-bottom: 1px solid rgba(254, 249, 244, 0.31); }
-.pitch-storm .hero { color: var(--white); --muted: #f6edef; background: rgb(36, 22, 34); }
-.pitch-storm .hero::before { content: ""; position: absolute; inset: 0px; z-index: -1; background: linear-gradient(180deg,#100d1994 0%,#140d1629 33%,#170d19a3 100%),linear-gradient(90deg,#2c101ff7 0%,#42162acc 32%,#351e30a3 51%,#22192713 73%),var(--towers) 135% 43%/83% auto no-repeat; filter: saturate(0.85); }
-.pitch-storm .hero .wrap { padding: 10.4cqw 0px 4.2cqw; }
-.pitch-storm .question { font-size: 5.1cqw; line-height: 1.085; max-width: 70%; letter-spacing: -0.039em; font-weight: 400; text-wrap: balance; }
-.pitch-storm .question em { color: var(--bright); }
-.pitch-storm .byline { margin-top: 3.3cqw; display: flex; align-items: center; gap: 1.5cqw; }
-.pitch-storm .portrait { width: 6.5cqw; height: 6.5cqw; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.6); }
-.pitch-storm .byline h1 { font-size: 2.3cqw; line-height: 1.2; letter-spacing: -0.024em; font-weight: 515; }
-.pitch-storm .role, .pitch-storm .school { display: inline; font-size: clamp(16px, 1.19cqw, 19px); font-weight: 440; color: rgb(245, 225, 227); letter-spacing: 0px; }
-.pitch-storm .role::after { content: " · "; white-space: pre; }
-.pitch-storm .details { margin-top: 5px; }
 .pitch-storm .study .wrap { display: grid; grid-template-columns: 36% 58%; justify-content: space-between; padding: 3.8cqw 0px; }
 .pitch-storm .display { font-size: 3.3cqw; line-height: 1.1; letter-spacing: -0.04em; }
 .pitch-storm .summary { font-size: clamp(18px, 1.55cqw, 24px); }
@@ -270,12 +259,6 @@ em{font-style:italic;color:var(--accent)}
   .pitch-storm .brand svg { width: 24px; }
   .pitch-storm .nav, .pitch-storm .navitems { gap: 2.1cqw; font-size: 15px; }
   .pitch-storm .profiles { margin-top: 2.3cqw; }
-  .pitch-storm .hero .wrap { padding: 15cqw 0px 5cqw; }
-  .pitch-storm .hero::before { background-size: cover, cover, 95% auto; background-position: center center, center center, 420% 40%; }
-  .pitch-storm .question { font-size: 5.95cqw; max-width: 76%; }
-  .pitch-storm .portrait { width: 9cqw; height: 9cqw; }
-  .pitch-storm .byline { margin-top: 5cqw; gap: 2cqw; }
-  .pitch-storm .byline h1 { font-size: 3.1cqw; }
   .pitch-storm .study .wrap { padding: 5cqw 0px; grid-template-columns: 38% 58%; }
   .pitch-storm .display { font-size: 3.9cqw; }
 }
@@ -295,18 +278,8 @@ em{font-style:italic;color:var(--accent)}
   .pitch-storm .mast button { min-width: 32px; }
   .pitch-storm .mast button svg { height: 19px; width: 19px; }
   .pitch-storm #menu { gap: 5px; }
-  .pitch-storm .role { font-size: 18px; }
-  .pitch-storm .school { font-size: 16px; margin-top: 4px; }
   .pitch-storm .profiles { justify-content: space-between; font-size: 15px; gap: 0px 3.4cqw; }
   .pitch-storm .profiles { margin-top: 18px; }
-  .pitch-storm .hero::before { background: linear-gradient(180deg,#1d1424b8,#39172512 28%,#34192aca 48%,#23101e 68%),var(--towers) 36% 0 / 128% auto no-repeat; }
-  .pitch-storm .hero .wrap { padding: 50cqw 0px 29px; }
-  .pitch-storm .question { font-size: clamp(31px, 8.5cqw, 46px); max-width: 100%; line-height: 1.1; text-wrap: pretty; }
-  .pitch-storm .byline { gap: 15px; margin-top: 24px; }
-  .pitch-storm .portrait { width: 68px; height: 68px; flex-shrink: 0; }
-  .pitch-storm .byline h1 { font-size: clamp(22px, 5.9cqw, 28px); }
-  .pitch-storm .role, .pitch-storm .school { display: block; font-size: 15px; margin: 2px 0px 0px; line-height: 1.3; }
-  .pitch-storm .role::after { content: none; }
   .pitch-storm .study .wrap { display: block; padding: 26px 0px 22px; }
   .pitch-storm .display { font-size: clamp(26px, 7cqw, 34px); max-width: 20ch; margin-bottom: 13px; }
   .pitch-storm .summary { font-size: 17px; line-height: 1.47; }
