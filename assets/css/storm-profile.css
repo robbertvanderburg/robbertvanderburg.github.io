@@ -30,8 +30,8 @@
   gap: .5rem; margin-block: .85rem .65rem;
 }
 .storm-profile .profile-links a {
-  position: relative; display: grid; place-items: center;
-  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 2.75rem; padding: .35rem .7rem; border-radius: 2rem;
   border: 1px solid #fff3; background: #21172166; text-decoration: none;
 }
 .storm-profile .profile-links svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
@@ -39,14 +39,8 @@
   border-color: currentColor; background: #30232e;
 }
 .storm-profile .profile-links span {
-  position: absolute; z-index: 1; bottom: calc(100% + .35rem);
-  padding: .2rem .55rem; border-radius: .25rem;
-  color: #fffaf4; background: #271d26; white-space: nowrap;
-  font: 500 .8rem/1.5 var(--body); pointer-events: none; opacity: 0;
-}
-.storm-profile .profile-links a:focus-visible span { opacity: 1; }
-@media (hover: hover) {
-  .storm-profile .profile-links a:hover span { opacity: 1; }
+  color: #fffaf4;
+  font: 500 .875rem/1.4 var(--body);
 }
 .profile-links .profile-vu { color: #83cbed; }
 .profile-links .profile-mosaic { color: #ffb68f; }
@@ -120,6 +114,7 @@
 }
 @media print {
   .storm-profile, .storm-affiliation, .storm-profile .profile-links a { color: black; background: none; }
+  .storm-profile .profile-links span { color: inherit; }
   .storm-profile .wrap { padding-block: 1rem; }
 }
 @media screen {
