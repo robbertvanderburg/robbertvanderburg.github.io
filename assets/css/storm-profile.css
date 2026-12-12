@@ -49,6 +49,23 @@
   .storm-affiliation span { display: block; }
   .storm-affiliation span::before { content: none; }
 }
+@media screen and (max-width: 75rem) {
+  body:has(> .portfolio) { --gutter: clamp(1rem, 5vw, 3.5rem); }
+}
+@container page (max-width: 75rem) {
+  .storm-profile {
+    background: linear-gradient(180deg, #281b2b66, #331a2dcd 66%, #281622f5),
+                url('../images/utrecht-power-lines.webp') center 43% / cover no-repeat, #281622;
+  }
+  .storm-profile .wrap { padding-block: clamp(2rem, 4.5cqw, 3.25rem); }
+  .storm-byline { flex-direction: column; align-items: center; gap: .85rem; text-align: center; }
+  .storm-byline img { width: clamp(3rem, 7cqw, 4.25rem); }
+  .profile-identity { width: 100%; }
+  .storm-byline h1 { font-size: clamp(2rem, 10cqw, 4.1rem); }
+  .storm-profile .profile-links { justify-content: center; column-gap: clamp(.375rem, 1.6cqw, 1rem); margin-top: .25rem; }
+  .storm-profile .profile-links a { justify-content: center; min-width: 2.75rem; }
+  .storm-affiliation { margin-top: .35rem; }
+}
 @media print {
   .storm-profile, .storm-affiliation, .storm-profile .profile-links a { color: black; background: none; }
   .storm-profile .wrap { padding-block: 1rem; }

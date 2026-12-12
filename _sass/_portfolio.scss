@@ -105,20 +105,35 @@
 }
 @keyframes project-reveal { from { opacity: .68; } }
 
+@container page (max-width: 56rem) {
+  .research, .home-updates > .wrap, .home-timeline { max-width: 46rem; }
+  .research { padding-top: clamp(2rem, 5cqw, 3rem); }
+  .research-intro, .research-project { grid-template-columns: minmax(0, 1fr); }
+  .research-intro { grid-template-areas: "title" "summary" "projects"; gap: 1rem; }
+  .research-intro h2 { max-width: 23ch; font-size: clamp(2.15rem, 6cqw, 3rem); }
+  .research-intro > .prose, .research-project > .prose { max-width: none; }
+  .research-project { row-gap: 1.5rem; }
+  .project-photo > img, .model-drawing { aspect-ratio: 2 / 1; }
+  .model-drawing img { height: 100%; min-height: 0; object-fit: contain; }
+  .project-photo figcaption { padding-block: .5rem 0; }
+  .home-updates .record-compact:last-child, .academic-timeline li:last-child { padding-bottom: 0; }
+}
 @container page (max-width: 42rem) {
-  .research-intro, .research-project { grid-template-columns: 1fr; }
-  .research-intro { grid-template-areas: "title" "summary" "projects"; gap: .9rem; }
-  .project-picker a { gap: .5rem; }
+  .project-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .project-picker a { justify-content: center; gap: .5rem; }
   .project-picker img { width: 2.5rem; height: 1.9rem; }
   .project-photo > img, .model-drawing { aspect-ratio: 16 / 10; }
   .home-updates .record-compact, .academic-timeline li { grid-template-columns: 1fr; }
   .home-updates .record-compact > :not(.record-meta) { grid-column: 1; }
   .home-updates .record-meta { flex-direction: row; }
+  .home-updates .record-compact { row-gap: .45rem; }
+  .academic-timeline .meta { padding-top: 0; }
+}
+@container page (max-width: 28rem) {
+  .heading-row { display: grid; justify-items: start; gap: 0; margin-bottom: .75rem; }
 }
 @container page (max-width: 21rem) {
   .project-picker img { display: none; }
-}
-@container page (max-width: 30rem) {
   .project-model summary { position: static; width: 100%; max-width: none; margin-bottom: .45rem; }
   .model-drawing { padding: 1rem; }
 }
