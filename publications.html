@@ -28,7 +28,7 @@ description: Papers and preprints by Robbert van der Burg on networks, random wa
       </label>
     </div>
     <div class="filter-status">
-      <p class="meta" id="pub-count" role="status">{{ pubs.size }} paper{% if pubs.size != 1 %}s{% endif %}</p>
+      <p class="meta" id="pub-count" role="status" aria-live="polite" aria-atomic="true">{{ pubs.size }} paper{% if pubs.size != 1 %}s{% endif %}</p>
       <button class="text-action" type="button" id="pub-reset" hidden>Clear search and filters</button>
     </div>
   </div>

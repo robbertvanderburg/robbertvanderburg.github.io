@@ -10,6 +10,7 @@
   const papers = Array.from(list.children);
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
   let previousCount = papers.length;
+  let countTimer;
   let countFeedback;
   motion.addEventListener('change', () => countFeedback?.cancel());
 
@@ -24,17 +25,20 @@
     });
     empty.hidden = matches > 0;
     reset.hidden = !search.value && !year.value;
-    if (matches !== previousCount) {
-      previousCount = matches;
-      count.textContent = matches + (matches === 1 ? ' paper' : ' papers');
-      countFeedback?.cancel();
-      if (motion.matches && count.animate) {
-        const style = getComputedStyle(count);
-        countFeedback = count.animate(
-          [{ color: style.getPropertyValue('--wine') }, { color: style.color }],
-          { duration: 420, easing: 'ease-out' }
-        );
-      }
+    // Keep the list immediate and announce the count once typing or focus changes settle.
+    clearTimeout(countTimer);
+    if (matches !== previousCount) countTimer = setTimeout(() => updateCount(matches), 400);
+  }
+  function updateCount(matches) {
+    previousCount = matches;
+    count.textContent = matches + (matches === 1 ? ' paper' : ' papers');
+    countFeedback?.cancel();
+    if (motion.matches && count.animate) {
+      const style = getComputedStyle(count);
+      countFeedback = count.animate(
+        [{ color: style.getPropertyValue('--wine') }, { color: style.color }],
+        { duration: 420, easing: 'ease-out' }
+      );
     }
   }
   search.addEventListener('input', filter);

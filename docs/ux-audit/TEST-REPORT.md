@@ -83,3 +83,19 @@ To repeat Lighthouse, use version 13.6.0 on each local route. Pass `--only-categ
 ## Limits and recommended checks
 
 No physical iPhone, iPad, mobile Safari app or human screen-reader session was exercised. WebKit rendering, native page zoom and emulated touch provide distinct evidence for those paths. A short physical Safari/VoiceOver pass should cover rotation, menu focus, the diagram description and the PDF download. Real-user performance could be assessed after an approved release if sufficient traffic is available.
+
+## Accessibility verification on 12 December 2026
+
+Firefox ESR 153.9.0 and Orca 48.1 on Debian exercised the production build over HTTP. The observations below come from Orca’s speech output.
+
+| Interaction | Observed result |
+| --- | --- |
+| Focus the Power grids tab, press Right, then Tab | Orca announced “Power grids page tab,” “Random walks page tab,” and “Random walks scroll pane” as focus entered the selected panel. |
+| Search publications for “Rollout,” enter an unmatched query, then clear the filter | Orca announced “1 PAPER,” “0 PAPERS,” and “3 PAPERS.” Results update immediately. The count updates after a 400 ms pause so keyboard echo can finish. |
+| Open and close a citation, then copy it | Orca announced the disclosure state and “Citation copied.” A local fixture that denied the clipboard write produced “Select the citation above to copy it manually.” |
+
+The 72 Playwright tests passed across Chromium, Firefox, and WebKit. Axe, Pa11y, QualWeb, and the Nu HTML Checker were rerun on Publications and CV after their changes. The runs reported zero violations, failed rules, or markup errors.
+
+Both slide decks declare English and have a tagged section for each of their 34 pages. The PDF structure includes headings, lists, table headers, spoken equations, figure descriptions, and named links. Each tagged content reference and link annotation was checked against its parent in the structure tree. Raster comparisons of all 34 pages at the same scale found no changed pixels.
+
+The CV’s tagged reading order was checked with Poppler against its printed text. An initial check skipped the author name. After correcting the template and regenerating the PDF, every printed word occurred in sequence, from the title and author through Education, Research, Teaching, and Talks & presentations. Its 12 link annotations and the export receipt were also verified.

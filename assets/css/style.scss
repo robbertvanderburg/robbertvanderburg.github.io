@@ -184,8 +184,8 @@ button { cursor: pointer; }
   .page-intro h1 { font-family: var(--serif); font-weight: 450; }
 }
 .page-intro p { max-width: 59ch; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.125rem); }
-.page-intro p strong { color: var(--ink); }
 .cv-intro { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: 1rem 2rem; }
+.cv-author { color: var(--ink); font-weight: 700; }
 .bibliography-toolbar {
   display: flex; align-items: end; flex-wrap: wrap;
   gap: .75rem 1.5rem; padding-block: 1.25rem;
