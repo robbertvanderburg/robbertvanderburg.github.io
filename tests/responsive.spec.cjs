@@ -306,13 +306,31 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
   const portrait = page.locator('.profile-portrait img');
   expect(await portrait.evaluate(img => img.width > 0 && img.getAttribute('loading') !== 'lazy')).toBe(true);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => {
+    window.platformArrivals = [];
+    document.addEventListener('animationstart', event => {
+      if (event.animationName === 'platform-arrival') {
+        window.platformArrivals.push(event.target.textContent.trim());
+      }
+    });
+  });
   await page.reload();
   const name = page.getByRole('heading', { level: 1, name: 'Robbert van der Burg' });
   await expect(portrait).toHaveCSS('animation-name', 'portrait-arrival');
-  await expect(name).toHaveCSS('animation-name', 'name-arrival');
+  await expect(name).toBeVisible();
+  await expect.poll(() => page.evaluate(() => {
+    const ranges = Array.from(CSS.highlights.get('profile-unwritten') || []);
+    const heading = ranges.find(range => range.startContainer.parentElement.closest('h1'));
+    const subtitle = ranges.filter(range => range.startContainer.parentElement.closest('.storm-affiliation'));
+    return heading?.startOffset > 0 && subtitle.length > 0 && subtitle.every(range => range.startOffset === 0);
+  })).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.platformArrivals))
+    .toEqual(['VU', 'Mosaic', 'LinkedIn', 'Google Scholar']);
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
   await expect(portrait).toHaveCSS('animation-name', 'none');
-  await expect(name).toHaveCSS('animation-name', 'none');
+  expect(await page.evaluate(() => CSS.highlights.has('profile-unwritten'))).toBe(false);
+  await expect(profile.getByRole('link').first()).toHaveCSS('opacity', '1');
   await page.locator('.menu-toggle').click();
   const panel = page.locator('#more-navigation');
   await expect(panel).toBeVisible();
