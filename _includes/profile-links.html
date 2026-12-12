@@ -1,26 +1,25 @@
-{% capture target %}{% if page.url == '/pitch/' %} target="_blank" rel="noopener"{% endif %}{% endcapture %}
-<nav class="{{ include.class | default: 'profiles' }}" aria-label="Academic and professional profiles">
+<nav class="profile-links" aria-label="Academic and professional profiles">
   {% if site.author.university_profile and site.author.university_profile != '' %}
-    <a class="profile-vu"{{ target }} href="{{ site.author.university_profile }}">
-      {% if include.class == 'profile-links' %}<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 6 4.5 12L11 6m2 0v7.5a4.5 4.5 0 0 0 9 0V6" fill="none" stroke="currentColor" stroke-width="2.1"/></svg>{% endif %}
+    <a class="profile-vu" href="{{ site.author.university_profile }}">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 6 4.5 12L11 6m2 0v7.5a4.5 4.5 0 0 0 9 0V6" fill="none" stroke="currentColor" stroke-width="2.1"/></svg>
       <span>VU</span>
     </a>
   {% endif %}
   {% if site.author.mosaic_profile and site.author.mosaic_profile != '' %}
-    <a class="profile-mosaic"{{ target }} href="{{ site.author.mosaic_profile }}">
-      {% if include.class == 'profile-links' %}<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 3h4l6 8 6-8h4v18h-5V11l-5 7-5-7v10H2z"/></svg>{% endif %}
+    <a class="profile-mosaic" href="{{ site.author.mosaic_profile }}">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 3h4l6 8 6-8h4v18h-5V11l-5 7-5-7v10H2z"/></svg>
       <span>Mosaic</span>
     </a>
   {% endif %}
   {% if site.author.linkedin and site.author.linkedin != '' %}
-    <a class="profile-linkedin"{{ target }} href="https://www.linkedin.com/in/{{ site.author.linkedin }}">
-      {% if include.class == 'profile-links' %}<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="4.3" cy="4.3" r="2"/><path d="M2.6 8h3.5v13H2.6zm6 0H12v1.8c1-1.6 2.4-2.2 4.1-2.2 3.5 0 5.2 2 5.2 6V21h-3.6v-6.9c0-2.1-.6-3.2-2.5-3.2-1.9 0-3 1.3-3 3.4V21H8.6z"/></svg>{% endif %}
+    <a class="profile-linkedin" href="https://www.linkedin.com/in/{{ site.author.linkedin }}">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="4.3" cy="4.3" r="2"/><path d="M2.6 8h3.5v13H2.6zm6 0H12v1.8c1-1.6 2.4-2.2 4.1-2.2 3.5 0 5.2 2 5.2 6V21h-3.6v-6.9c0-2.1-.6-3.2-2.5-3.2-1.9 0-3 1.3-3 3.4V21H8.6z"/></svg>
       <span>LinkedIn</span>
     </a>
   {% endif %}
   {% if site.author.google_scholar and site.author.google_scholar != '' %}
-    <a class="profile-google-scholar"{{ target }} href="https://scholar.google.com/citations?user={{ site.author.google_scholar }}">
-      {% if include.class == 'profile-links' %}<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M0 9.5 12 0l12 9.5-5.2 4.2a8 8 0 0 0-13.6 0z"/><circle cx="12" cy="17" r="7"/></svg>{% endif %}
+    <a class="profile-google-scholar" href="https://scholar.google.com/citations?user={{ site.author.google_scholar }}">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M0 9.5 12 0l12 9.5-5.2 4.2a8 8 0 0 0-13.6 0z"/><circle cx="12" cy="17" r="7"/></svg>
       <span>Google Scholar</span>
     </a>
   {% endif %}
