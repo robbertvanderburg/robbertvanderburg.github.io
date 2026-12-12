@@ -4,17 +4,9 @@
       <div class="footer-identity">
         <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
         <p>{{ site.author.department }}<br>{{ site.author.affiliation }}</p>
-        <a class="footer-email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
       </div>
       <nav aria-label="Footer navigation">
-        <div role="group" aria-labelledby="footer-work">
-          <p class="footer-heading" id="footer-work">Academic work</p>
-          {% include nav-links.html paths='/publications/,/cv/' labels='Publications,Academic CV' %}
-        </div>
-        <div role="group" aria-labelledby="footer-profile">
-          <p class="footer-heading" id="footer-profile">Profile</p>
-          {% include nav-links.html paths='/,/news/' labels='Home,News &amp; talks' %}
-        </div>
+        {% include nav-links.html paths='/,/publications/,/cv/,/news/' labels='Home,Publications,Academic CV,News &amp; talks' %}
       </nav>
     </div>
     <p class="fineprint">© {{ 'now' | date: '%Y' }} {{ site.author.name }}</p>

@@ -97,15 +97,15 @@ A centered 80rem container, including its fluid gutters, anchors the masthead, m
 | --- | --- |
 | Masthead up to 52rem | Full name, direct Publications and Academic CV links, and a menu for News, Contact and theme. The CV label shortens on phones. At the narrowest widths the name takes precedence over its mark. Enlarged controls can wrap below the name. |
 | Page content up to 36rem | Paper metadata and archive entries stack. At very narrow reading widths the portrait also moves below the name. |
-| Homepage up to 42rem | The project photograph or model precedes its text. News dates and academic years stack above their entries. |
+| Homepage up to 42rem | The project photograph precedes its text. News dates and academic years stack above their entries. |
 | Page content up to 56rem | The CV starts with an “On this page” disclosure. Wider layouts use a sticky contents rail. |
-| Wide page | The project photograph and mathematical model share a figure area beside the text. Publication metadata has a separate column. The capped page width keeps the profile and bibliography aligned on large displays. |
+| Wide page | The project photograph sits beside its text. Publication metadata has a separate column. The capped page width keeps the profile and bibliography aligned on large displays. |
 
 The masthead becomes sticky only when the full menu fits and the viewport has sufficient height. Its measured height provides clearance for reading anchored sections. Both footer groups follow the same outer margins.
 
 ## Components
 
-- **Profile and research figure.** Reserve space for the portrait before loading. Supply 160, 320, 512 and 760 pixel WebP sources. The hero loads with high priority. Each project can switch between its credited location photograph and an explanatory diagram. Direct fragment links select the relevant project.
+- **Profile and research figure.** Reserve space for the portrait before loading. Supply 160, 320, 512 and 760 pixel WebP sources. The hero loads with high priority. Each project shows its credited location photograph. Direct fragment links select the relevant project.
 - **Bibliography.** Keep titles, author order, venue and available links tied to the source record. Emphasize the profile owner's complete name. Label preprint DOIs explicitly. A native citation disclosure contains selectable text and available export actions. Search announces the result count and offers a reset while filters are active.
 - **Navigation and controls.** Make the primary action a solid wine pill. Keep supporting actions underlined and important standalone controls at least 44 CSS px high. Mark the current destination with an underline. Use a two-pixel focus outline and preserve focus across changes in navigation layout.
 - **Motion and theme.** The homepage opens with a two-beat name animation. The portrait and introduction appear immediately. Scrolling through the storm question brings the grid model into view in proportion to scroll distance. Once the model is fully revealed, the section releases and keeps its final state until the page reloads; reduced motion shows the complete question and model together. Scrolling adds an ink accent to the research introduction when motion is enabled. Menu and control feedback obey the reduced-motion preference. The theme follows the system until the reader chooses an override.

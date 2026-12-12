@@ -4,7 +4,7 @@
   font-size: .96rem; font-weight: 550;
 }
 
-.research, .home-updates, .home-timeline { padding-block: var(--section-space); }
+.research, .home-updates { padding-block: var(--section-space); }
 .research { padding-top: clamp(1.75rem, 3.5vw, 3rem); }
 .research-intro, .research-project {
   display: grid;
@@ -25,12 +25,6 @@
 .research-intro > .prose { grid-area: summary; }
 .prose { max-width: 65ch; color: var(--muted); font-size: 1.04rem; }
 .prose p + p { margin-top: .85rem; }
-.research-background { margin-top: .35rem; }
-.research-background summary, .project-model summary {
-  width: fit-content; max-width: 100%; padding-block: .6rem;
-  color: var(--wine); font-size: .95rem; font-weight: 550; cursor: pointer;
-}
-.research-background[open] summary, .project-model[open] summary { margin-bottom: .35rem; }
 .project-picker {
   display: flex; flex-wrap: wrap; gap: .25rem clamp(1rem, 2vw, 1.75rem);
   grid-area: projects; align-self: end;
@@ -53,27 +47,22 @@
 .research-project > .prose { --reveal-delay: 90ms; }
 .research-project .paper-links { margin-top: .6rem; }
 .project-media { position: relative; }
-.project-photo, .project-model figure { margin: 0; }
+.project-photo { margin: 0; }
 .project-photo > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface); }
 .project-photo figcaption {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .7rem;
-  padding-block: .65rem; color: var(--muted); font-size: .82rem;
+  position: relative; padding-block: .65rem; color: var(--muted); font-size: .82rem;
 }
-.project-photo figcaption a { color: inherit; }
-.project-model summary {
-  position: absolute; z-index: 1; inset: .7rem .7rem auto auto;
-  max-width: calc(100% - 1.4rem); min-height: 2.75rem; padding: .6rem .9rem;
-  border: 1px solid var(--line); background: var(--paper);
+/* The photographer and licence sit over the photograph's corner and appear on
+   hover or keyboard focus. Without hover, as on touch screens, they stay visible. */
+.photo-credit {
+  position: absolute; right: .6rem; bottom: calc(100% + .6rem); max-width: calc(100% - 1.2rem);
+  padding: .3rem .6rem; border-radius: .3rem; background: #1b1418d9; color: #fff7f2;
+  font-size: .78rem; opacity: 0; transition: opacity .2s;
 }
-.project-model summary span:last-child, .project-model[open] summary span:first-child,
-.project-model[open] + .project-photo { display: none; }
-.project-model[open] summary span:last-child { display: inline; }
-.model-drawing {
-  display: grid; align-items: center; aspect-ratio: 4 / 3;
-  padding: 3.9rem clamp(.8rem, 3vw, 2.5rem) 1rem; background: var(--surface);
-}
-.project-model img { display: block; width: 100%; height: auto; filter: var(--diagram-filter, none); }
-.project-model figcaption { margin-top: .65rem; font-size: .94rem; color: var(--muted); }
+.photo-credit a { color: inherit; }
+.project-photo:is(:hover, :focus-within) .photo-credit { opacity: 1; }
+@media (hover: none) { .photo-credit { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .photo-credit { transition: none; } }
 
 .heading-row {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
@@ -88,54 +77,34 @@
 .home-updates .record-compact > :not(.record-meta) { grid-column: 2; }
 .home-updates .record h3 { font-size: clamp(1.45rem, 2.4vw, 2.15rem); }
 .home-updates .record h3 + p { margin-top: 0; }
-.academic-timeline { list-style: none; margin: 0; padding: 0; }
-.academic-timeline li {
-  display: grid; grid-template-columns: minmax(8rem, .45fr) minmax(0, 1.55fr);
-  gap: .4rem clamp(2rem, 5vw, 4rem);
-  padding-block: clamp(1.1rem, 2.4vw, 1.8rem); border-top: 1px solid var(--line);
-}
-.academic-timeline .meta { padding-top: .25rem; }
-.academic-timeline p { max-width: 66ch; color: var(--muted); }
-.academic-timeline .timeline-institution { margin: .25rem 0; color: var(--ink); font-weight: 550; }
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .project-model[open] .model-drawing {
-    animation: project-reveal .24s var(--motion-arrive);
-  }
-}
-@keyframes project-reveal { from { opacity: .68; } }
 
 @container page (max-width: 56rem) {
-  .research, .home-updates > .wrap, .home-timeline { max-width: 46rem; }
+  .research, .home-updates > .wrap { max-width: 46rem; }
   .research { padding-top: clamp(2rem, 5cqw, 3rem); }
   .research-intro, .research-project { grid-template-columns: minmax(0, 1fr); }
   .research-intro { grid-template-areas: "title" "summary" "projects"; gap: 1rem; }
   .research-intro h2 { max-width: 23ch; font-size: clamp(2.15rem, 6cqw, 3rem); }
   .research-intro > .prose, .research-project > .prose { max-width: none; }
   .research-project { row-gap: 1.5rem; }
-  .project-photo > img, .model-drawing { aspect-ratio: 2 / 1; }
-  .model-drawing img { height: 100%; min-height: 0; object-fit: contain; }
+  .project-photo > img { aspect-ratio: 2 / 1; }
   .project-photo figcaption { padding-block: .5rem 0; }
-  .home-updates .record-compact:last-child, .academic-timeline li:last-child { padding-bottom: 0; }
+  .home-updates .record-compact:last-child { padding-bottom: 0; }
 }
 @container page (max-width: 42rem) {
   .project-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
   .project-picker a { justify-content: center; gap: .5rem; }
   .project-picker img { width: 2.5rem; height: 1.9rem; }
-  .project-photo > img, .model-drawing { aspect-ratio: 16 / 10; }
-  .home-updates .record-compact, .academic-timeline li { grid-template-columns: 1fr; }
+  .project-photo > img { aspect-ratio: 16 / 10; }
+  .home-updates .record-compact { grid-template-columns: 1fr; }
   .home-updates .record-compact > :not(.record-meta) { grid-column: 1; }
   .home-updates .record-meta { flex-direction: row; }
   .home-updates .record-compact { row-gap: .45rem; }
-  .academic-timeline .meta { padding-top: 0; }
 }
 @container page (max-width: 28rem) {
   .heading-row { display: grid; justify-items: start; gap: 0; margin-bottom: .75rem; }
 }
 @container page (max-width: 21rem) {
   .project-picker img { display: none; }
-  .project-model summary { position: static; width: 100%; max-width: none; margin-bottom: .45rem; }
-  .model-drawing { padding: 1rem; }
 }
 @media print {
   .project-picker { display: none; }

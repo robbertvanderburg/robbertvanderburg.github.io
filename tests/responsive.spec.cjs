@@ -301,7 +301,7 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
     await expect(profile.getByRole('link', { name, exact: true })).toBeVisible();
   }
   await expect(page.locator('.masthead').getByRole('link', { name: 'Publications' })).toHaveAttribute('href', '/publications/');
-  await expect(page.locator('.footer-email')).toHaveAttribute('href', /^mailto:/);
+  await expect(page.locator('.header-contact')).toHaveAttribute('href', /^mailto:/);
   await expect(page.locator('#research .research-project')).toHaveCount(2);
   await expect(page.locator('#research a[href$="NetSci_Presentation_fin.pdf"]')).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Latest news' }).locator('.record').first()).toContainText('Bernd Heidergott');
@@ -379,7 +379,7 @@ test('the first name stays painted while the surname is being typed', async ({ p
   expect(ink[0] / ink[1]).toBeCloseTo(1, 1);
 });
 
-test('research projects support the keyboard, photographs, models and direct links', async ({ page }) => {
+test('research projects support the keyboard, photographs and direct links', async ({ page }) => {
   await page.goto('/#research');
   const gridTab = page.getByRole('tab', { name: 'Power grids' });
   const walksTab = page.getByRole('tab', { name: 'Random walks' });
@@ -394,15 +394,7 @@ test('research projects support the keyboard, photographs, models and direct lin
   const photograph = panel.locator('.project-photo img');
   await expect(photograph).toBeVisible();
   await photograph.evaluate(img => img.decode());
-  const model = panel.locator('.project-model summary');
-  await model.focus();
-  await page.keyboard.press('Enter');
-  await expect(panel.locator('.model-drawing img')).toBeVisible();
-  await expect(photograph).toBeHidden();
-  await expect(model).toHaveText(/Back to photograph/);
   await accessibility(page);
-  await page.keyboard.press('Enter');
-  await expect(photograph).toBeVisible();
 
   await gridTab.click();
   await page.goBack();
@@ -443,7 +435,7 @@ test('the homepage opens immediately and later entries fade on scroll', async ({
   });
   await page.goto('/');
   const intro = page.locator('.profile-identity');
-  const last = page.locator('.academic-timeline li').last();
+  const last = page.locator('.home-updates .record').last();
   const starts = element => element.evaluate(el => window.fadeStarts.filter(target => target === el).length);
   await expect(intro).toHaveCSS('opacity', '1');
   expect(await starts(intro)).toBe(0);

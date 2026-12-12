@@ -26,7 +26,7 @@ Personal academic website of Robbert van der Burg, PhD candidate in the Departme
 │
 ├── _includes/
 │   ├── nav.html                 # Top navigation bar with dark/light mode toggle
-│   └── footer.html              # Academic footer and secondary navigation
+│   └── footer.html              # Footer with secondary navigation
 │
 ├── _data/
 │   ├── news.yml                 # News items, newest first (shown on About and News)
@@ -114,7 +114,7 @@ Publications update **automatically**. Every day at 04:17 UTC, the GitHub Action
 
 ### Styling
 
-`assets/css/style.scss` defines the shared light and dark palettes. The homepage composition lives in `_sass/_portfolio.scss`. Each research project pairs a location photograph with a diagram. The first-hit path follows slide 4 of Robbert’s A&O seminar.
+`assets/css/style.scss` defines the shared light and dark palettes. The homepage composition lives in `_sass/_portfolio.scss`. Each research project shows a credited location photograph.
 
 The Utrecht cover and project images are WebP versions of Omegium’s photograph, released under CC0. [Powerlines in fog in Utrecht](https://commons.wikimedia.org/wiki/File:Powerlines_in_fog_in_Utrecht.jpg)
 

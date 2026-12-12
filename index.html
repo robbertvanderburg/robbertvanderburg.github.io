@@ -11,12 +11,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
   <div class="research-intro">
     <h2 data-reveal id="research-title">Applied probability on <em>complex networks</em></h2>
     <div class="prose" data-reveal>
-      <p>I use probability to study two kinds of uncertainty on networks. In power grids, one storm can cause several lines to fail together. In random walks, the time to reach a destination depends on the route and how long each link takes to cross.</p>
-      <details class="research-background">
-        <summary>Research background and supervisors</summary>
-        <p>Reliability connects my two main projects. For power grids, the question is how likely several components are to fail together when extreme weather hits a whole region. For weighted Markovian graphs, it is how uncertain travel costs, for example in a traffic network under disruption, change how quickly a random walk reaches its destination.</p>
-        <p>My supervisors are <a href="https://alessandrozocca.github.io/">Alessandro Zocca</a> and <a href="https://fmeulen.github.io/">Frank van der Meulen</a>.</p>
-      </details>
+      <p>I use probability to study two kinds of uncertainty on networks, supervised by <a href="https://fmeulen.github.io/">Frank van der Meulen</a> and <a href="https://alessandrozocca.github.io/">Alessandro Zocca</a>. In power grids, one storm can cause several lines to fail together. In random walks, the time to reach a destination depends on the route and how long each link takes to cross.</p>
     </div>
     <div class="project-picker" role="navigation" aria-label="Research projects">
       <a id="grid-tab" href="#infrastructure"><img src="{{ '/assets/images/utrecht-power-lines-thumb.webp' | relative_url }}" width="160" height="107" alt="">Power grids</a>
@@ -25,19 +20,10 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
   </div>
   <section class="research-project" id="infrastructure" aria-labelledby="power-grids-title">
     <div class="project-media" data-reveal>
-      <details class="project-model">
-        <summary><span>View the storm footprint</span><span>Back to photograph</span></summary>
-        <figure>
-          <div class="model-drawing">
-            <img src="{{ '/assets/images/network-study.svg' | relative_url }}" width="400" height="216" alt="Two ringed grid components lie inside the same storm footprint, several network links apart.">
-          </div>
-          <figcaption>Dashed contours trace a storm’s footprint. The two ringed components share weather exposure across several network links.</figcaption>
-        </figure>
-      </details>
       <figure class="project-photo">
         <img src="{{ '/assets/images/utrecht-power-lines.webp' | relative_url }}" width="1280" height="853"
              alt="A row of high-voltage pylons disappearing into fog." loading="lazy">
-        <figcaption>Utrecht, Netherlands <a href="https://commons.wikimedia.org/wiki/File:Powerlines_in_fog_in_Utrecht.jpg">Photo by Omegium</a></figcaption>
+        <figcaption>Utrecht, Netherlands <span class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Powerlines_in_fog_in_Utrecht.jpg">Photo by Omegium</a></span></figcaption>
       </figure>
     </div>
     <div class="prose" data-reveal>
@@ -49,19 +35,10 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
   </section>
   <section class="research-project" id="random-walks" aria-labelledby="random-walks-title">
     <div class="project-media" data-reveal>
-      <details class="project-model">
-        <summary><span>View a first-hit path</span><span>Back to photograph</span></summary>
-        <figure>
-          <div class="model-drawing">
-            <img src="{{ '/assets/images/first-hit-path.svg' | relative_url }}" width="400" height="148" alt="A path goes from i through k to j. Its two edge costs are w(i,k) and w(k,j).">
-          </div>
-          <figcaption>The walk first reaches <i>j</i> on its final step. Each edge has its own traversal cost. See slide 4 of the <a href="{{ '/Slides_AOSem_0910.pdf' | relative_url }}">A&amp;O seminar</a>.</figcaption>
-        </figure>
-      </details>
       <figure class="project-photo">
         <img src="{{ '/assets/images/badhoevedorp-interchange.webp' | relative_url }}" width="1120" height="840"
              alt="Branching and merging motorway lanes seen from above at Badhoevedorp." loading="lazy">
-        <figcaption>Badhoevedorp, Netherlands <span><a href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_KnooppuntBadhoevedorpNov2018.jpg">Photo by Milliped (crop)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption>
+        <figcaption>Badhoevedorp, Netherlands <span class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_KnooppuntBadhoevedorpNov2018.jpg">Photo by Milliped (crop)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption>
       </figure>
     </div>
     <div class="prose" data-reveal>
@@ -83,20 +60,3 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
   </div>
 </section>
 {% endif %}
-<section class="wrap home-timeline" aria-labelledby="timeline-title">
-  <div class="heading-row" data-reveal>
-    <h2 id="timeline-title">Academic timeline</h2><a href="{{ '/cv/' | relative_url }}">View academic CV</a>
-  </div>
-  <ol class="academic-timeline">
-    {% for degree in site.data.education %}
-      <li data-reveal>
-        <span class="meta">{{ degree.period | escape }}</span>
-        <div>
-          <h3>{{ degree.title | escape }}</h3>
-          <p class="timeline-institution">{{ degree.institution | escape }}</p>
-          <p>{{ degree.focus | escape }}</p>
-        </div>
-      </li>
-    {% endfor %}
-  </ol>
-</section>

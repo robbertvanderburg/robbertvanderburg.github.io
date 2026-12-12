@@ -10,7 +10,7 @@ async function settle(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
     for (const img of document.images) {
-      // Closed models and inactive project panels load when the reader opens them.
+      // Images in inactive project panels load when the reader opens them.
       if (!img.getClientRects().length) continue;
       if (img.loading === 'lazy') img.scrollIntoView();
       if (!img.complete) {
