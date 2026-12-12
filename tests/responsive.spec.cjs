@@ -306,15 +306,31 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
   const portrait = page.locator('.profile-portrait img');
   expect(await portrait.evaluate(img => img.width > 0 && img.getAttribute('loading') !== 'lazy')).toBe(true);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => {
+    window.platformArrivals = [];
+    document.addEventListener('animationstart', event => {
+      if (event.animationName === 'platform-arrival') {
+        window.platformArrivals.push(event.target.textContent.trim());
+      }
+    });
+  });
+  await page.reload();
+  const name = page.getByRole('heading', { level: 1, name: 'Robbert van der Burg' });
+  await expect(portrait).toHaveCSS('animation-name', 'portrait-arrival');
+  await expect(name).toBeVisible();
+  await expect.poll(() => page.evaluate(() => {
+    const ranges = Array.from(CSS.highlights.get('profile-unwritten') || []);
+    const heading = ranges.find(range => range.startContainer.parentElement.closest('h1'));
+    const subtitle = ranges.filter(range => range.startContainer.parentElement.closest('.storm-affiliation'));
+    return heading?.startOffset > 0 && subtitle.length > 0 && subtitle.every(range => range.startOffset === 0);
+  })).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.platformArrivals))
+    .toEqual(['VU', 'Mosaic', 'LinkedIn', 'Google Scholar']);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
   await expect(portrait).toHaveCSS('animation-name', 'none');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Robbert van der Burg');
-  await expect(page.locator('.family-name')).toHaveCSS('animation-name', 'none');
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(portrait).toHaveCSS('animation-name', 'none');
-  for (const selector of ['.family-name', '.intro-copy em:first-child']) {
-    await expect(page.locator(selector)).toHaveCSS('animation-name', 'none');
-  }
+  expect(await page.evaluate(() => CSS.highlights.has('profile-unwritten'))).toBe(false);
+  await expect(profile.getByRole('link').first()).toHaveCSS('opacity', '1');
   await page.locator('.menu-toggle').click();
   const panel = page.locator('#more-navigation');
   await expect(panel).toBeVisible();
@@ -411,40 +427,18 @@ test('the homepage opens immediately and later entries fade on scroll', async ({
   expect(await starts(intro)).toBe(0);
 });
 
-test('the storm scene follows scroll once per page load', async ({ page }) => {
-  await page.setViewportSize({ width: 820, height: 900 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  await expect(page.locator('.family-name > span')).toHaveCSS('animation-name', 'surname-unfold');
-  for (const selector of ['.role', '.institutional', '.profile-intro', '.profile-portrait']) {
-    await expect(page.locator(selector)).toHaveCSS('opacity', '1');
+test('Storm places the profile links beneath the name on the homepage and in the pitch', async ({ page }) => {
+  for (const [width, device] of [[390, 'mobiel'], [820, 'tablet'], [1440, 'desktop']]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ['/', '/pitch/#4-' + device]) {
+      await page.goto(route);
+      const name = page.getByRole('heading', { level: 1, name: 'Robbert van der Burg' });
+      const links = page.locator('.storm-profile .profile-links');
+      await expect(name).toBeVisible();
+      await expect(page.locator('#storm-question')).toHaveCount(0);
+      await expect(links.getByRole('link')).toHaveCount(4);
+      const heading = await name.boundingBox();
+      expect((await links.boundingBox()).y).toBeGreaterThanOrEqual(heading.y + heading.height);
+    }
   }
-  const story = page.locator('.storm-story');
-  const map = page.locator('.storm-map');
-  for (const [progress, opacity] of [[.15, 0], [.65, .49], [.15, 0], [.98, 1]]) {
-    await story.evaluate((el, fraction) => {
-      const scene = el.querySelector('.storm-scene');
-      const top = parseFloat(getComputedStyle(scene).top);
-      scrollTo(0, scrollY + el.getBoundingClientRect().top - top + fraction * (el.offsetHeight - scene.offsetHeight));
-    }, progress);
-    await expect.poll(() => map.evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(opacity, 1);
-  }
-  await expect(story).not.toHaveClass(/is-scrolling/);
-  await expect(page.locator('.storm-scene')).toHaveCSS('position', 'relative');
-  await page.evaluate(() => scrollTo(0, 0));
-  await expect(map).toHaveCSS('opacity', '1');
-  await page.reload();
-  await expect(story).toHaveClass(/is-scrolling/);
-  await page.evaluate(() => scrollTo(0, 0));
-  await expect(page.locator('.storm-landscape')).toBeVisible();
-  await expect(map).toHaveCSS('opacity', '0');
-  await story.evaluate(el => {
-    const scene = el.querySelector('.storm-scene');
-    scrollTo(0, scrollY + el.getBoundingClientRect().top - parseFloat(getComputedStyle(scene).top)
-      + .65 * (el.offsetHeight - scene.offsetHeight));
-  });
-  await expect.poll(() => map.evaluate(el => Number(getComputedStyle(el).opacity))).toBeCloseTo(.49, 1);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(map).toHaveCSS('opacity', '1');
-  await expect(page.locator('.family-name > span')).toHaveCSS('animation-name', 'none');
 });

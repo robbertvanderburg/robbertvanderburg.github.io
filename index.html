@@ -6,91 +6,22 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ site.url | jsonify }},"image":{{ '/assets/images/robbert-portrait.webp' | absolute_url | jsonify }},"email":{{ site.author.email | jsonify }},"jobTitle":"PhD candidate in Mathematics","affiliation":{"@type":"Organization","name":"Vrije Universiteit Amsterdam","department":{"@type":"Organization","name":"Department of Mathematics"}},"knowsAbout":["Probability theory","Network science","Applied statistics","Markov chains","Stochastic processes","Random walks","Infrastructure reliability","Complex networks","Kemeny constant"],"sameAs":[{{ site.author.university_profile | jsonify }},{{ site.author.mosaic_profile | jsonify }},"https://orcid.org/{{ site.author.orcid }}","https://github.com/{{ site.author.github }}","https://linkedin.com/in/{{ site.author.linkedin }}","https://scholar.google.com/citations?user={{ site.author.google_scholar }}"]}
 </script>
-<header class="profile-stage" aria-labelledby="name">
-  <div class="profile-cover">
-    <div class="wrap profile-identity">
-      <h1 id="name" aria-label="Robbert van der Burg">
-        <span class="name-line"><span>Robbert</span></span>
-        <span class="profile-portrait">
-          <svg class="lava-mask" width="0" height="0" aria-hidden="true" focusable="false">
-            <defs>
-              <clipPath id="portrait-lava" clipPathUnits="objectBoundingBox">
-                <path class="lava-body" d="M .48 .08 C .65 .08 .69 .22 .78 .33 C .86 .43 .96 .54 .89 .74 C .83 .92 .61 .95 .43 .93 C .23 .91 .06 .81 .08 .59 C .10 .37 .24 .08 .48 .08 Z"/>
-                <ellipse class="lava-drop" cx=".84" cy=".17" rx=".055" ry=".067"/>
-              </clipPath>
-            </defs>
-          </svg>
-          <span class="lava-fill">
-            <img src="{{ '/assets/images/robbert-cutout-ai.webp' | relative_url }}"
-                 srcset="{{ '/assets/images/robbert-cutout-160.webp' | relative_url }} 160w, {{ '/assets/images/robbert-cutout-small.webp' | relative_url }} 320w, {{ '/assets/images/robbert-cutout-512.webp' | relative_url }} 512w, {{ '/assets/images/robbert-cutout-ai.webp' | relative_url }} 760w"
-                 sizes="clamp(4.8rem, 11vw, 7.4rem)"
-                 width="760" height="1035" alt="Robbert van der Burg" fetchpriority="high">
-          </span>
-        </span>
-        <span class="name-line family-name"><span>van der Burg</span></span>
-      </h1>
-      <p class="role">PhD candidate in Mathematics</p>
-      <p class="institutional">{{ site.author.affiliation }}</p>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="profile-intro">
-      <div class="profile-summary">
-        <p class="intro-copy">I use applied probability to study the reliability of complex networks, from <em>power grids hit by extreme weather</em> to <em>random walks on weighted graphs.</em></p>
-      </div>
-      <nav class="profile-links" aria-label="Profile links">
-        {% if site.author.university_profile and site.author.university_profile != '' %}
-          <a class="profile-vu" href="{{ site.author.university_profile }}">
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 6 4.5 12L11 6m2 0v7.5a4.5 4.5 0 0 0 9 0V6" fill="none" stroke="currentColor" stroke-width="2.1"/></svg>
-            <span>VU</span>
-          </a>
-        {% endif %}
-        {% if site.author.mosaic_profile and site.author.mosaic_profile != '' %}
-          <a class="profile-mosaic" href="{{ site.author.mosaic_profile }}">
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 1 4.6 4.6-4.6 4.6-4.6-4.6ZM5.6 7.4l4.6 4.6-4.6 4.6L1 12Zm12.8 0L23 12l-4.6 4.6-4.6-4.6ZM12 13.8l4.6 4.6L12 23l-4.6-4.6Z"/></svg>
-            <span>Mosaic</span>
-          </a>
-        {% endif %}
-        {% if site.author.linkedin and site.author.linkedin != '' %}
-          <a class="profile-linkedin" href="https://www.linkedin.com/in/{{ site.author.linkedin }}">
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="4.3" cy="4.3" r="2"/><path d="M2.6 8h3.5v13H2.6zm6 0H12v1.8c1-1.6 2.4-2.2 4.1-2.2 3.5 0 5.2 2 5.2 6V21h-3.6v-6.9c0-2.1-.6-3.2-2.5-3.2-1.9 0-3 1.3-3 3.4V21H8.6z"/></svg>
-            <span>LinkedIn</span>
-          </a>
-        {% endif %}
-        {% if site.author.google_scholar and site.author.google_scholar != '' %}
-          <a class="profile-google-scholar" href="https://scholar.google.com/citations?user={{ site.author.google_scholar }}">
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M.8 9 12 3.3 23.2 9 12 14.7Zm4.3 4 6.9 3.5 6.9-3.5v4.3c-3.8 3.7-10 3.7-13.8 0z"/><path d="M22 10v7" stroke="currentColor" stroke-width="1.5"/></svg>
-            <span>Google Scholar</span>
-          </a>
-        {% endif %}
-      </nav>
-    </div>
-  </div>
-</header>
-<section class="storm-story" aria-labelledby="storm-question">
-  <div class="storm-scene">
-    <div class="storm-landscape" aria-hidden="true"></div>
-    <div class="wrap storm-content">
-      <h2 id="storm-question"><span>How likely is it that</span> <span>several parts of a power grid</span> <span>fail during the same storm?</span></h2>
-      <img class="storm-map" src="{{ '/assets/images/network-study.svg' | relative_url }}" width="400" height="216" alt="A storm footprint covers several connected parts of a power grid.">
-    </div>
-  </div>
-</section>
+{% include storm-profile.html %}
 <section class="wrap research" id="research" tabindex="-1" aria-labelledby="research-title">
   <div class="research-intro">
-    <h2 data-reveal id="research-title">Applied probability on complex networks</h2>
+    <h2 data-reveal id="research-title">Applied probability on <em>complex networks</em></h2>
     <div class="prose" data-reveal>
-      <p>My research sits at the intersection of applied probability and complex networks. I use stochastic models to understand how networks behave when their components are exposed to uncertainty.</p>
+      <p>I use probability to study two kinds of uncertainty on networks. In power grids, one storm can cause several lines to fail together. In random walks, the time to reach a destination depends on the route and how long each link takes to cross.</p>
       <details class="research-background">
         <summary>Research background and supervisors</summary>
         <p>Reliability connects my two main projects. For power grids, the question is how likely several components are to fail together when extreme weather hits a whole region. For weighted Markovian graphs, it is how uncertain travel costs, for example in a traffic network under disruption, change how quickly a random walk reaches its destination.</p>
         <p>My supervisors are <a href="https://alessandrozocca.github.io/">Alessandro Zocca</a> and <a href="https://fmeulen.github.io/">Frank van der Meulen</a>.</p>
       </details>
     </div>
-  </div>
-  <div class="project-picker" role="navigation" aria-label="Research projects">
-    <a id="grid-tab" href="#infrastructure"><img src="{{ '/assets/images/utrecht-power-lines-thumb.webp' | relative_url }}" width="160" height="107" alt="">Power grids</a>
-    <a id="walks-tab" href="#random-walks"><img src="{{ '/assets/images/badhoevedorp-interchange-thumb.webp' | relative_url }}" width="160" height="120" alt="">Random walks</a>
+    <div class="project-picker" role="navigation" aria-label="Research projects">
+      <a id="grid-tab" href="#infrastructure"><img src="{{ '/assets/images/utrecht-power-lines-thumb.webp' | relative_url }}" width="160" height="107" alt="">Power grids</a>
+      <a id="walks-tab" href="#random-walks"><img src="{{ '/assets/images/badhoevedorp-interchange-thumb.webp' | relative_url }}" width="160" height="120" alt="">Random walks</a>
+    </div>
   </div>
   <section class="research-project" id="infrastructure" aria-labelledby="power-grids-title">
     <div class="project-media" data-reveal>
