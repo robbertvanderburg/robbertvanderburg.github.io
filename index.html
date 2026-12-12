@@ -10,33 +10,13 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
 <section class="wrap research" id="research" tabindex="-1" aria-labelledby="research-title">
   <div class="research-intro">
     <h2 data-reveal id="research-title">Applied probability on <em>complex networks</em></h2>
-    <div class="prose" data-reveal>
-      <p>A storm can expose several power lines to the same risks. I study how those risks affect the reliability of the grid. I also study random walks on networks where the time needed to cross each link is uncertain.</p>
-      <div class="profile-links">
-        <a href="{{ '/pitch/' | relative_url }}#4-desktop" lang="nl">Pitchmodus</a>
-        {% if site.author.university_profile and site.author.university_profile != '' %}
-          <a href="{{ site.author.university_profile }}">VU</a>
-        {% endif %}
-        {% if site.author.mosaic_profile and site.author.mosaic_profile != '' %}
-          <a href="{{ site.author.mosaic_profile }}">Mosaic</a>
-        {% endif %}
-        {% if site.author.linkedin and site.author.linkedin != '' %}
-          <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
-        {% endif %}
-        {% if site.author.google_scholar and site.author.google_scholar != '' %}
-          <a href="https://scholar.google.com/citations?user={{ site.author.google_scholar }}">Google Scholar</a>
-        {% endif %}
+    <div class="prose">
+      <p data-reveal>I study how uncertainty at individual links affects a whole network. In power grids, I ask how a storm changes the chance that several lines fail together. For a random walk, I ask how long it takes to reach a destination when the time to cross each link is uncertain.</p>
+      <div class="project-picker" role="navigation" aria-label="Research projects">
+        <a id="grid-tab" href="#infrastructure"><img src="{{ '/assets/images/utrecht-power-lines-thumb.webp' | relative_url }}" width="160" height="107" alt="">Power grids</a>
+        <a id="walks-tab" href="#random-walks"><img src="{{ '/assets/images/badhoevedorp-interchange-thumb.webp' | relative_url }}" width="160" height="120" alt="">Random walks</a>
       </div>
-      <details class="research-background">
-        <summary>Research background and supervisors</summary>
-        <p>Reliability connects my two main projects. For power grids, the question is how likely several components are to fail together when extreme weather hits a whole region. For weighted Markovian graphs, it is how uncertain travel costs, for example in a traffic network under disruption, change how quickly a random walk reaches its destination.</p>
-        <p>My supervisors are <a href="https://alessandrozocca.github.io/">Alessandro Zocca</a> and <a href="https://fmeulen.github.io/">Frank van der Meulen</a>.</p>
-      </details>
     </div>
-  </div>
-  <div class="project-picker" role="navigation" aria-label="Research projects">
-    <a id="grid-tab" href="#infrastructure"><img src="{{ '/assets/images/utrecht-power-lines-thumb.webp' | relative_url }}" width="160" height="107" alt="">Power grids</a>
-    <a id="walks-tab" href="#random-walks"><img src="{{ '/assets/images/badhoevedorp-interchange-thumb.webp' | relative_url }}" width="160" height="120" alt="">Random walks</a>
   </div>
   <section class="research-project" id="infrastructure" aria-labelledby="power-grids-title">
     <div class="project-media" data-reveal>
@@ -57,7 +37,7 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
     </div>
     <div class="prose" data-reveal>
       <h3 id="power-grids-title">Extreme weather and power grids</h3>
-      <p>Wind, floods and heatwaves affect whole regions, exposing nearby components to similar stresses.</p>
+      <p>Two lines can be far apart along the grid and still lie in the path of the same storm. Their shared exposure matters when estimating the chance that both fail.</p>
       <p>I compare Ising models, Bayesian hierarchical models, autologistic regression and independent failure models to see how assumptions about shared weather exposure change estimates of network reliability. Using covariate-dependent Ising models with spike-and-slab priors, I also distinguish dependence within the network from correlations driven by shared weather.</p>
       <p>This work is part of the Vidi project <a href="https://doi.org/10.61686/GOOEL09973">Power Network Optimization in the Age of Climate Extremes</a>.</p>
     </div>
@@ -86,6 +66,28 @@ description: Robbert van der Burg, PhD candidate in Mathematics at Vrije Univers
       <div class="paper-links"><a href="https://doi.org/10.48550/arXiv.2603.26414">Random walks with traversal costs</a><a id="network-paths" href="https://doi.org/10.48550/arXiv.2610.21474">Multiplicative path weights</a></div>
     </div>
   </section>
+  <div class="research-notes">
+    <div class="profile-links">
+      <a href="{{ '/pitch/' | relative_url }}#4-desktop" lang="nl">Pitchmodus</a>
+      {% if site.author.university_profile and site.author.university_profile != '' %}
+        <a href="{{ site.author.university_profile }}">VU</a>
+      {% endif %}
+      {% if site.author.mosaic_profile and site.author.mosaic_profile != '' %}
+        <a href="{{ site.author.mosaic_profile }}">Mosaic</a>
+      {% endif %}
+      {% if site.author.linkedin and site.author.linkedin != '' %}
+        <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+      {% endif %}
+      {% if site.author.google_scholar and site.author.google_scholar != '' %}
+        <a href="https://scholar.google.com/citations?user={{ site.author.google_scholar }}">Google Scholar</a>
+      {% endif %}
+    </div>
+    <details class="research-background">
+      <summary>Research background and supervisors</summary>
+      <p>Reliability connects my two main projects. For power grids, the question is how likely several components are to fail together when extreme weather hits a whole region. For weighted Markovian graphs, it is how uncertain travel costs, for example in a traffic network under disruption, change how quickly a random walk reaches its destination.</p>
+      <p>My supervisors are <a href="https://alessandrozocca.github.io/">Alessandro Zocca</a> and <a href="https://fmeulen.github.io/">Frank van der Meulen</a>.</p>
+    </details>
+  </div>
 </section>
 {% assign latest_news = site.data.news | sort: 'date' | reverse %}
 {% if latest_news.size > 0 %}
