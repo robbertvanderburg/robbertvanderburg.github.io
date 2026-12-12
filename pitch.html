@@ -1,0 +1,79 @@
+---
+permalink: /pitch/
+sitemap: false
+---
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Vijf homepageontwerpen · Pitch voor Robbert</title>
+  <link rel="stylesheet" href="{{ '/assets/css/pitch.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/pitch.js' | relative_url }}"></script>
+</head>
+<body>
+<header class="bar" aria-label="Ontwerpvergelijker">
+<div class="toolbar-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" rx="2" width="18" height="16"/><path d="M3 9h18M10 9v11"/></svg><span id="label">Pitchmodus</span><span id="current" aria-live="polite"></span></div>
+<div role="group" id="choices" aria-label="Ontwerp"></div>
+<div class="tools"><a class="exit-pitch" href="{{ '/' | relative_url }}" aria-label="Pitch sluiten" title="Pitch sluiten">×</a>
+<div role="group" id="sizes" aria-label="Schermformaat">
+<button data-device="mobiel" title="Mobiel · 390 px" aria-label="Mobiel, 390 pixels"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 19h4"/></svg><span>Mobiel</span></button>
+<button data-device="tablet" title="Tablet · 820 px" aria-label="Tablet, 820 pixels"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M10 19h4"/></svg><span>Tablet</span></button>
+<button data-device="desktop" title="Desktop · 1440 px" aria-label="Desktop, 1440 pixels"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><span>Desktop</span></button>
+</div><button id="zoom" hidden>1:1</button></div></header>
+<div id="viewport"><div id="frame"><div id="page" lang="en">
+<header class="mast"><div class="wrap"><div class="brand"><svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true" fill="currentColor"><path d="m5 24 7-17 15 5 1 15-16-5 0-15m-7 17 7-2 15-10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="24" r="3"/><circle cx="12" cy="7" r="3.3"/><circle cx="27" cy="12" r="2.8"/><circle cx="28" cy="27" r="2.7"/><circle cx="12" cy="22" r="3"/></svg>
+
+<span>Robbert van der Burg</span></div>
+<div class="nav"><nav id="nav" class="navitems" aria-label="Main navigation">
+<a href="{{ '/publications/' | relative_url }}" target="_blank" rel="noopener">Publications</a><a href="{{ '/cv/' | relative_url }}" target="_blank" rel="noopener">Academic CV</a><a href="{{ '/news/' | relative_url }}" target="_blank" rel="noopener">News</a><a href="mailto:r.vander.burg@vu.nl">Contact</a>
+</nav>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu<svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+<button id="theme" title="Change theme" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" class="moon"><path d="M20.5 14a8.7 8.7 0 0 1-10.6-10.6A9 9 0 1 0 20.5 14Z"/></svg><svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div></div></header>
+<main id="content"></main>
+</div></div></div>
+
+<noscript>Schakel JavaScript in om de vijf ontwerpen te bekijken.</noscript>
+
+<template id="torus">
+<section class="hero wine" aria-label="Profile">
+<div class="wrap"><div class="identity">{% include pitch/identity.html %}</div>{% include pitch/torus.svg %}</div>
+</section>
+<section class="study" aria-label="Research"><div class="wrap"><h2 class="eyebrow">Research</h2>
+<div><p class="intro">I work in <em>applied probability.</em> I study how long random walks take to reach a destination and how networks behave when failures are related.</p>
+{% include pitch/links.html %}</div></div></section>
+</template>
+
+<template id="wandeling">
+<section class="hero" aria-label="A random walk"><div class="wrap">
+<div><p class="eyebrow">Random walks</p><p class="question">How many steps will it take to get <em>from A to B?</em></p><p class="instruction">At each step, the walk picks one of the neighbouring vertices with equal probability.</p></div>
+<div class="experiment">
+<svg viewBox="0 0 490 230" id="graph" role="img" aria-label="A graph with six vertices. Start at A and stop at the first visit to B."></svg>
+<div class="actions"><button id="step">Take a step</button><button id="reset">Reset</button><output id="count" aria-live="polite"></output></div>
+</div></div></section>
+<section class="study" aria-label="Profile and research"><div class="wrap"><div class="identity">{% include pitch/identity.html %}</div>
+<div><p class="intro">The number of steps until the first visit to B is a <em>hitting time.</em> I study what changes when each step has a cost that can itself be random.</p>{% include pitch/links.html %}</div></div></section>
+</template>
+
+<template id="route">
+<section class="hero" aria-label="Profile"><div class="wrap">{% include pitch/identity.html %}</div>{% include pitch/route.svg %}</section>
+<section class="study" aria-label="Research"><div class="wrap">
+<p class="intro">I study <em>random walks on weighted graphs.</em> How does the structure of a graph affect the time it takes a walk to reach a given vertex?</p>{% include pitch/links.html %}</div></section>
+</template>
+
+<template id="storm">
+<section class="hero" aria-label="Profile and research question"><div class="wrap"><p class="question">How likely is it that several parts of a power grid fail <em>during the same storm?</em></p>
+<div class="byline"><div class="portrait" role="img" aria-label="Robbert van der Burg"></div><div>{% include pitch/identity.html %}</div></div></div></section>
+<section class="study" aria-label="Research"><div class="wrap"><h2 class="display">Applied probability on <em>complex networks</em></h2>
+<div><p class="summary">A storm can expose several power lines to the same risks. I study how those risks affect the reliability of the grid. I also study random walks on networks where the time needed to cross each link is uncertain.</p>{% include pitch/links.html %}</div></div></section>
+</template>
+
+<template id="projecten">
+<section class="hero wine" aria-label="Profile">{% include pitch/netwerk.svg %}<div class="wrap"><div class="portrait" role="img" aria-label="Robbert van der Burg"></div><div class="identity">{% include pitch/identity.html %}</div>{% include pitch/links.html %}</div></section>
+<section class="study" aria-label="Research projects"><div class="wrap"><h2 class="intro">I use applied probability to study the <em>reliability of complex networks.</em></h2>
+<div class="projects"><article><div class="scene" role="img" aria-label="High-voltage pylons in fog near Utrecht. Photograph by Omegium."></div><h3>Extreme weather and power grids</h3><p>How likely is it that different parts of a power grid fail during the same storm?</p></article>
+<article><div class="scene road" role="img" aria-label="Aerial view of the Badhoevedorp interchange. Photograph by Milliped, CC BY-SA 4.0, cropped."></div><h3>Random walks on weighted graphs</h3><p>If each road takes an unpredictable amount of time to travel, how long will a random walk take?</p></article></div><details class="attribution"><summary>Photo credits</summary><p><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Powerlines_in_fog_in_Utrecht.jpg">Power lines in Utrecht</a> by Omegium. <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_KnooppuntBadhoevedorpNov2018.jpg">Badhoevedorp interchange</a> by Milliped, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (cropped, reduced saturation).</p></details></div></section>
+</template>
+</body>
+</html>
