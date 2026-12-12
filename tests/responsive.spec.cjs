@@ -197,14 +197,7 @@ test('internal links, downloads and anchored destinations', async ({ page, reque
     if (hashes.size) {
       await page.goto(pathname);
       for (const id of hashes) {
-        if (pathname === '/pitch/') {
-          const [design, device] = id.split('-');
-          await page.goto(pathname + '#' + id);
-          await expect(page.locator('#choices button[aria-pressed="true"] span')).toHaveText(design);
-          await expect(page.locator('#sizes button[aria-pressed="true"]')).toHaveAttribute('data-device', device);
-        } else {
-          expect(await page.evaluate(id => !!document.getElementById(id), id), pathname + '#' + id).toBe(true);
-        }
+        expect(await page.evaluate(id => !!document.getElementById(id), id), pathname + '#' + id).toBe(true);
       }
     }
   }
@@ -473,18 +466,15 @@ test('the homepage opens immediately and later entries fade on scroll', async ({
   expect(await starts(intro)).toBe(0);
 });
 
-test('Storm places the profile links beneath the name on the homepage and in the pitch', async ({ page }) => {
-  for (const [width, device] of [[390, 'mobiel'], [820, 'tablet'], [1440, 'desktop']]) {
+test('homepage profile links appear beneath the name', async ({ page }) => {
+  for (const width of [390, 820, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ['/', '/pitch/#4-' + device]) {
-      await page.goto(route);
-      const name = page.getByRole('heading', { level: 1, name: 'Robbert van der Burg' });
-      const links = page.locator('.storm-profile .profile-links');
-      await expect(name).toBeVisible();
-      await expect(page.locator('#storm-question')).toHaveCount(0);
-      await expect(links.getByRole('link')).toHaveCount(4);
-      const heading = await name.boundingBox();
-      expect((await links.boundingBox()).y).toBeGreaterThanOrEqual(heading.y + heading.height);
-    }
+    await page.goto('/');
+    const name = page.getByRole('heading', { level: 1, name: 'Robbert van der Burg' });
+    const links = page.locator('.storm-profile .profile-links');
+    await expect(name).toBeVisible();
+    await expect(links.getByRole('link')).toHaveCount(4);
+    const heading = await name.boundingBox();
+    expect((await links.boundingBox()).y).toBeGreaterThanOrEqual(heading.y + heading.height);
   }
 });

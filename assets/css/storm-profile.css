@@ -1,11 +1,9 @@
-/* The pitch canvas and the homepage are both inline-size containers. */
 .storm-profile {
   color: #fffaf4;
   background: linear-gradient(90deg, #2c101ff7, #42162ae0 34%, #351e30b8 61%, #22192726),
               url('../images/utrecht-power-lines.webp') center 43% / cover no-repeat, #241622;
 }
 .storm-profile .wrap { padding-block: clamp(3rem, 6cqw, 6rem); }
-.pitch-storm .storm-profile .wrap { padding-top: clamp(7rem, 11cqw, 10.5rem); }
 .storm-byline {
   --name-size: clamp(2.15rem, 4.8cqw, 4.75rem);
   display: flex;
@@ -62,7 +60,6 @@
                 url('../images/utrecht-power-lines.webp') 36% 0 / 128% auto no-repeat, #23101e;
   }
   .storm-profile .wrap { padding-block: 34cqw 2rem; }
-  .pitch-storm .storm-profile .wrap { padding-top: max(8rem, 50cqw); }
   .storm-byline { --name-size: clamp(2rem, 8.5cqw, 2.75rem); }
   .storm-affiliation .university { display: block; }
   .storm-affiliation .affiliation-separator { display: none; }
