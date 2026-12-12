@@ -307,12 +307,12 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
   expect(await portrait.evaluate(img => img.width > 0 && img.getAttribute('loading') !== 'lazy')).toBe(true);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.reload();
-  await expect(portrait).toHaveCSS('animation-name', 'none');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Robbert van der Burg');
-  await expect(page.locator('.family-name')).toHaveCSS('animation-name', 'none');
+  const name = page.getByRole('heading', { level: 1, name: 'Robbert van der Burg' });
+  await expect(portrait).toHaveCSS('animation-name', 'portrait-arrival');
+  await expect(name).toHaveCSS('animation-name', 'name-arrival');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(portrait).toHaveCSS('animation-name', 'none');
-  await expect(page.locator('.family-name')).toHaveCSS('animation-name', 'none');
+  await expect(name).toHaveCSS('animation-name', 'none');
   await page.locator('.menu-toggle').click();
   const panel = page.locator('#more-navigation');
   await expect(panel).toBeVisible();

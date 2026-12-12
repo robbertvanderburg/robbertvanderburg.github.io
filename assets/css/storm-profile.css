@@ -82,7 +82,7 @@
     opacity: .63; mask-image: linear-gradient(90deg, transparent, #0003 28%, #000 78%);
     pointer-events: none;
   }
-  .portfolio .storm-profile .wrap { padding-block: clamp(2.75rem, 5.25cqw, 5.25rem); }
+  .portfolio .storm-profile .wrap { padding-block: clamp(3.75rem, calc(5.8cqw + .9rem), 6.7rem); }
   .portfolio .storm-byline {
     flex-direction: column; align-items: center; gap: 1.15rem; text-align: center;
   }
@@ -93,6 +93,22 @@
     margin-top: .65rem; line-height: 1.55; color: #e8dadf;
   }
   .portfolio .profile-links { justify-content: center; gap: .45rem; margin-block: 1rem 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .portfolio .storm-byline img {
+    animation: portrait-arrival 640ms var(--motion-arrive) backwards;
+  }
+  .portfolio .storm-byline h1 {
+    animation: name-arrival 680ms var(--motion-arrive) 90ms backwards;
+  }
+}
+@keyframes portrait-arrival {
+  from { opacity: .55; transform: translateY(.35rem) scale(.91); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes name-arrival {
+  from { opacity: .55; transform: translateY(.18em); }
+  to { opacity: 1; transform: none; }
 }
 @container page (max-width: 39rem) {
   .portfolio .storm-profile::before {
