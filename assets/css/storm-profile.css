@@ -28,12 +28,26 @@
 .storm-byline .family-name { display: inline-block; max-width: 100%; }
 .storm-profile .profile-links {
   display: flex; flex-wrap: wrap; align-items: center;
-  column-gap: clamp(.85rem, 1.5cqw, 1.4rem); margin-top: .5rem;
+  gap: .5rem; margin-block: .85rem .65rem;
 }
 .storm-profile .profile-links a {
-  display: inline-flex; align-items: center; min-height: 2.75rem;
-  font-size: .96rem; font-weight: 550;
-  text-decoration-line: underline; text-underline-offset: .24em;
+  position: relative; display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  border: 1px solid #fff3; background: #21172166; text-decoration: none;
+}
+.storm-profile .profile-links svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.storm-profile .profile-links a:is(:hover, :focus-visible) {
+  border-color: currentColor; background: #30232e;
+}
+.storm-profile .profile-links span {
+  position: absolute; z-index: 1; bottom: calc(100% + .35rem);
+  padding: .2rem .55rem; border-radius: .25rem;
+  color: #fffaf4; background: #271d26; white-space: nowrap;
+  font: 500 .8rem/1.5 var(--body); pointer-events: none; opacity: 0;
+}
+.storm-profile .profile-links a:focus-visible span { opacity: 1; }
+@media (hover: hover) {
+  .storm-profile .profile-links a:hover span { opacity: 1; }
 }
 .profile-links .profile-vu { color: #83cbed; }
 .profile-links .profile-mosaic { color: #ffb68f; }
@@ -56,27 +70,35 @@
 @media screen and (max-width: 75rem) {
   body:has(> .portfolio) { --gutter: clamp(1rem, 5vw, 3.5rem); }
 }
-@container page (width > 75rem) {
-  .storm-profile .wrap { padding-block: calc(min(7.8cqw, 7.8rem) + .75rem); }
-  .storm-byline img { width: min(8.45cqw, 7.8rem); }
-  .storm-byline h1 { font-size: min(6.24cqw, 6.175rem); }
-}
-@container page (max-width: 75rem) {
-  .storm-profile {
-    background: linear-gradient(180deg, #281b2b66, #331a2dcd 66%, #281622f5),
-                url('../images/utrecht-power-lines.webp') center 43% / cover no-repeat, #281622;
+/* Keep the power lines in the landscape at the edge of the profile. */
+@media screen {
+  .portfolio .storm-profile {
+    position: relative; isolation: isolate;
+    background: linear-gradient(110deg, #281822, #3e2535 54%, #302632);
   }
-  .storm-profile .wrap { padding-block: clamp(3.9rem, 7.1cqw, 5rem); }
-  .storm-byline { flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
-  .storm-byline img { width: clamp(3.9rem, 9.1cqw, 5.525rem); }
-  .profile-identity { width: 100%; }
-  .storm-byline h1 { font-size: clamp(2rem, 10cqw, 5.33rem); }
-  .storm-profile .profile-links { justify-content: center; column-gap: clamp(.375rem, 1.6cqw, 1rem); margin-top: .25rem; }
-  .storm-profile .profile-links a { justify-content: center; min-width: 2.75rem; }
-  .storm-affiliation { margin-top: .35rem; }
+  .portfolio .storm-profile::before {
+    content: ""; position: absolute; z-index: -1; inset: 0 0 0 38%;
+    background: url('../images/utrecht-power-lines.webp') center 46% / cover no-repeat;
+    opacity: .63; mask-image: linear-gradient(90deg, transparent, #0003 28%, #000 78%);
+    pointer-events: none;
+  }
+  .portfolio .storm-profile .wrap { padding-block: clamp(2.75rem, 5.25cqw, 5.25rem); }
+  .portfolio .storm-byline {
+    flex-direction: column; align-items: center; gap: 1.15rem; text-align: center;
+  }
+  .portfolio .storm-byline img { width: clamp(3.9rem, 7cqw, 5rem); }
+  .portfolio .profile-identity { width: 100%; }
+  .portfolio .storm-byline h1 { font-size: clamp(2rem, 10cqw, 5.75rem); }
+  .portfolio .storm-affiliation {
+    margin-top: .65rem; line-height: 1.55; color: #e8dadf;
+  }
+  .portfolio .profile-links { justify-content: center; gap: .45rem; margin-block: 1rem 0; }
 }
 @container page (max-width: 39rem) {
-  .storm-profile .wrap { padding-block: calc(3.6rem + 1.55cqw); }
+  .portfolio .storm-profile::before {
+    inset-inline-start: 22%; background-position: left center; opacity: .43;
+    mask-image: linear-gradient(105deg, transparent 10%, #0002 50%, #000 100%);
+  }
 }
 @media print {
   .storm-profile, .storm-affiliation, .storm-profile .profile-links a { color: black; background: none; }
