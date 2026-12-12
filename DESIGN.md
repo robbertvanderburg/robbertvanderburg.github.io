@@ -91,7 +91,7 @@ Source Serif 4 sets the name, page titles, homepage introduction and academic ti
 
 ## Layout
 
-A centered 80rem container, including its fluid gutters, anchors the masthead, main content and footer. Section spacing ranges from 2.8rem to 5rem. The photographic cover extends to the viewport edges. It pairs Robbert’s name, role and affiliation with his portrait against the Utrecht transmission lines. His introduction and professional profile links sit below the image.
+A centered 80rem container, including its fluid gutters, anchors the masthead, main content and footer. Section spacing ranges from 2.8rem to 5rem. The photographic cover extends to the viewport edges and reads from application to theory. A mirrored photograph of the Utrecht transmission lines spans most of the banner. A random network with a highlighted random walk fades out from the top left corner, drawn by `scripts/generate_research_network.py`. Faint serif formulas from the research sit around the name: asymptotic normality, the Kemeny constant, the Ising distribution and mean first-passage times. They are decorative, hidden from assistive technology, and appear only when the page is wider than 64rem. A soft shadow behind the name keeps it legible. Robbert’s cut-out portrait stands on the bottom right edge, with its cropped shoulder against the viewport edge. His name, role, affiliation and professional profile links stay centred, and move left only when they would otherwise reach the face. On phones the portrait moves below the links and stays in the bottom right corner.
 
 | Available space | Composition |
 | --- | --- |
