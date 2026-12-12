@@ -52,19 +52,27 @@
 @media screen and (max-width: 75rem) {
   body:has(> .portfolio) { --gutter: clamp(1rem, 5vw, 3.5rem); }
 }
+@container page (width > 75rem) {
+  .storm-profile .wrap { padding-block: calc(min(7.8cqw, 7.8rem) + .75rem); }
+  .storm-byline img { width: min(8.45cqw, 7.8rem); }
+  .storm-byline h1 { font-size: min(6.24cqw, 6.175rem); }
+}
 @container page (max-width: 75rem) {
   .storm-profile {
     background: linear-gradient(180deg, #281b2b66, #331a2dcd 66%, #281622f5),
                 url('../images/utrecht-power-lines.webp') center 43% / cover no-repeat, #281622;
   }
-  .storm-profile .wrap { padding-block: clamp(2rem, 4.5cqw, 3.25rem); }
-  .storm-byline { flex-direction: column; align-items: center; gap: .85rem; text-align: center; }
-  .storm-byline img { width: clamp(3rem, 7cqw, 4.25rem); }
+  .storm-profile .wrap { padding-block: clamp(3.9rem, 7.1cqw, 5rem); }
+  .storm-byline { flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+  .storm-byline img { width: clamp(3.9rem, 9.1cqw, 5.525rem); }
   .profile-identity { width: 100%; }
-  .storm-byline h1 { font-size: clamp(2rem, 10cqw, 4.1rem); }
+  .storm-byline h1 { font-size: clamp(2rem, 10cqw, 5.33rem); }
   .storm-profile .profile-links { justify-content: center; column-gap: clamp(.375rem, 1.6cqw, 1rem); margin-top: .25rem; }
   .storm-profile .profile-links a { justify-content: center; min-width: 2.75rem; }
   .storm-affiliation { margin-top: .35rem; }
+}
+@container page (max-width: 39rem) {
+  .storm-profile .wrap { padding-block: calc(3.6rem + 1.55cqw); }
 }
 @media print {
   .storm-profile, .storm-affiliation, .storm-profile .profile-links a { color: black; background: none; }
