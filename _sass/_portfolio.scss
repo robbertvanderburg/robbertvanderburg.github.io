@@ -5,23 +5,24 @@
 }
 
 .research, .home-updates, .home-timeline { padding-block: var(--section-space); }
+.research { padding-top: clamp(1.75rem, 3.5vw, 3rem); }
 .research-intro, .research-project {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.5rem clamp(2rem, 5.5vw, 5rem);
+  gap: 1.25rem clamp(1.5rem, 3.5vw, 3rem);
 }
 .portfolio h2 {
   font: 450 clamp(2.25rem, 4.3vw, 3.75rem)/1.04 var(--serif);
   letter-spacing: -.035em;
 }
 .research-intro {
-  grid-template-areas: "title summary" "projects summary";
-  row-gap: .85rem;
+  grid-template-areas: "title summary" "projects projects";
+  row-gap: 1rem;
   align-items: start;
   border-bottom: 1px solid var(--line);
 }
 .research-intro h2 { grid-area: title; max-width: 18ch; }
-.research-intro > .prose { grid-area: summary; padding-bottom: .75rem; }
+.research-intro > .prose { grid-area: summary; }
 .prose { max-width: 65ch; color: var(--muted); font-size: 1.04rem; }
 .prose p + p { margin-top: .85rem; }
 .research-background { margin-top: .35rem; }
@@ -31,7 +32,7 @@
 }
 .research-background[open] summary, .project-model[open] summary { margin-bottom: .35rem; }
 .project-picker {
-  display: flex; flex-wrap: wrap; gap: .25rem clamp(1rem, 3vw, 2.5rem);
+  display: flex; flex-wrap: wrap; gap: .25rem clamp(1rem, 2vw, 1.75rem);
   grid-area: projects; align-self: end;
 }
 .project-picker a {
@@ -43,7 +44,7 @@
 .project-picker a:hover, .project-picker a:focus-visible { color: var(--wine); text-decoration: underline; }
 .project-picker a[aria-selected='true'] { border-color: var(--wine); color: var(--ink); }
 .research-project {
-  align-items: start; padding-top: clamp(1.3rem, 3vw, 2.4rem);
+  align-items: start; padding-top: clamp(1rem, 1.5vw, 1.5rem);
   scroll-margin-top: 1rem;
 }
 .research-project + .research-project { margin-top: 1.5rem; border-top: 1px solid var(--line); }
@@ -104,13 +105,9 @@
 }
 @keyframes project-reveal { from { opacity: .68; } }
 
-@container page (max-width: 52rem) {
-  .research-intro, .research-project { gap: 1.3rem clamp(1rem, 4vw, 2.25rem); }
-}
 @container page (max-width: 42rem) {
   .research-intro, .research-project { grid-template-columns: 1fr; }
   .research-intro { grid-template-areas: "title" "summary" "projects"; gap: .9rem; }
-  .research-intro > .prose { padding-bottom: 0; }
   .project-picker a { gap: .5rem; }
   .project-picker img { width: 2.5rem; height: 1.9rem; }
   .project-photo > img, .model-drawing { aspect-ratio: 16 / 10; }
