@@ -196,7 +196,16 @@ test('internal links, downloads and anchored destinations', async ({ page, reque
     if (pathname.endsWith('.pdf')) expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
     if (hashes.size) {
       await page.goto(pathname);
-      for (const id of hashes) expect(await page.evaluate(id => !!document.getElementById(id), id), pathname + '#' + id).toBe(true);
+      for (const id of hashes) {
+        if (pathname === '/pitch/') {
+          const [design, device] = id.split('-');
+          await page.goto(pathname + '#' + id);
+          await expect(page.locator('#choices button[aria-pressed="true"] span')).toHaveText(design);
+          await expect(page.locator('#sizes button[aria-pressed="true"]')).toHaveAttribute('data-device', device);
+        } else {
+          expect(await page.evaluate(id => !!document.getElementById(id), id), pathname + '#' + id).toBe(true);
+        }
+      }
     }
   }
 });
@@ -338,6 +347,43 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
   await expect(panel).toHaveCSS('animation-name', 'none');
   await expect(panel).toHaveCSS('transition-duration', '0s');
   await expect(page.locator('.menu-lines')).toHaveCSS('transition-duration', '0s');
+});
+
+test('the first name stays painted while the surname is being typed', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const cover = page.locator('.storm-profile');
+  const clip = await cover.evaluate(cover => {
+    const word = document.createRange();
+    word.selectNodeContents(cover.querySelector('h1').firstChild);
+    const { x, y, width, height } = word.getBoundingClientRect();
+    const origin = cover.getBoundingClientRect();
+    return { x: x - origin.x, y: y - origin.y, width, height };
+  });
+  await page.waitForFunction(() => Array.from(CSS.highlights.get('profile-unwritten') || [])
+    .some(range => range.startContainer.parentElement.matches('.family-name') && range.startOffset > 0));
+  const duringTyping = await cover.screenshot();
+  await page.waitForFunction(() => !CSS.highlights.has('profile-unwritten'));
+  const finished = await cover.screenshot();
+  // Compare the light lettering independently of the photograph behind it.
+  const ink = await page.evaluate(async ({ frames, clip }) => Promise.all(frames.map(async frame => {
+    const image = new Image();
+    image.src = 'data:image/png;base64,' + frame;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    const pixels = ctx.getImageData(clip.x, clip.y, clip.width, clip.height).data;
+    let count = 0;
+    for (let i = 0; i < pixels.length; i += 4) if (pixels[i] > 170) count++;
+    return count;
+  })), { frames: [duringTyping, finished].map(frame => frame.toString('base64')), clip });
+  expect(ink[1]).toBeGreaterThan(0);
+  expect(ink[0] / ink[1]).toBeCloseTo(1, 1);
 });
 
 test('research projects support the keyboard, photographs, models and direct links', async ({ page }) => {

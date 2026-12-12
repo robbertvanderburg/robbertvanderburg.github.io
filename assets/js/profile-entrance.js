@@ -42,8 +42,13 @@
     function write(now) {
       const elapsed = now - start;
       for (const run of runs) {
+        if (!unwritten.has(run.range)) continue;
         const offset = Math.min(run.node.length, Math.max(0, Math.floor((elapsed - run.start) / run.interval)));
-        if (offset !== run.range.startOffset) run.range.setStart(run.node, offset);
+        if (offset === run.node.length) {
+          unwritten.delete(run.range);
+        } else if (offset !== run.range.startOffset) {
+          run.range.setStart(run.node, offset);
+        }
       }
       if (elapsed < duration) {
         frame = requestAnimationFrame(write);
