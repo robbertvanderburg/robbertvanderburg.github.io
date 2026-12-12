@@ -32,9 +32,13 @@
 }
 .storm-profile .profile-links a {
   display: inline-flex; align-items: center; min-height: 2.75rem;
-  color: #fff3f0; font-size: .96rem; font-weight: 550;
-  text-underline-offset: .24em; text-decoration-color: #dbb2b9;
+  font-size: .96rem; font-weight: 550;
+  text-decoration-line: underline; text-underline-offset: .24em;
 }
+.profile-links .profile-vu { color: #83cbed; }
+.profile-links .profile-mosaic { color: #ffb68f; }
+.profile-links .profile-linkedin { color: #70b5f9; }
+.profile-links .profile-google-scholar { color: #a0c3ff; }
 .storm-profile .profile-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .storm-affiliation { margin-top: .1rem; font-size: 1rem; line-height: 1.45; color: #f5e1e3; }
 .storm-affiliation span::before { content: ' · '; }
