@@ -1,0 +1,15 @@
+{% capture target %}{% if page.url == '/pitch/' %} target="_blank" rel="noopener"{% endif %}{% endcapture %}
+<nav class="{{ include.class | default: 'profiles' }}" aria-label="Academic and professional profiles">
+  {% if site.author.university_profile and site.author.university_profile != '' %}
+    <a{{ target }} href="{{ site.author.university_profile }}">VU</a>
+  {% endif %}
+  {% if site.author.mosaic_profile and site.author.mosaic_profile != '' %}
+    <a{{ target }} href="{{ site.author.mosaic_profile }}">Mosaic</a>
+  {% endif %}
+  {% if site.author.linkedin and site.author.linkedin != '' %}
+    <a{{ target }} href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+  {% endif %}
+  {% if site.author.google_scholar and site.author.google_scholar != '' %}
+    <a{{ target }} href="https://scholar.google.com/citations?user={{ site.author.google_scholar }}">Google Scholar</a>
+  {% endif %}
+</nav>

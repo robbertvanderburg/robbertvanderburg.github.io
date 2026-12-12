@@ -312,9 +312,7 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
   await expect(page.locator('.family-name')).toHaveCSS('animation-name', 'none');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(portrait).toHaveCSS('animation-name', 'none');
-  for (const selector of ['.family-name', '#storm-question em']) {
-    await expect(page.locator(selector)).toHaveCSS('animation-name', 'none');
-  }
+  await expect(page.locator('.family-name')).toHaveCSS('animation-name', 'none');
   await page.locator('.menu-toggle').click();
   const panel = page.locator('#more-navigation');
   await expect(panel).toBeVisible();
@@ -411,17 +409,18 @@ test('the homepage opens immediately and later entries fade on scroll', async ({
   expect(await starts(intro)).toBe(0);
 });
 
-test('Storm gives the name a larger type size than the research question on the homepage and in the pitch', async ({ page }) => {
+test('Storm places the profile links beneath the name on the homepage and in the pitch', async ({ page }) => {
   for (const [width, device] of [[390, 'mobiel'], [820, 'tablet'], [1440, 'desktop']]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ['/', '/pitch/#4-' + device]) {
       await page.goto(route);
       const name = page.getByRole('heading', { level: 1, name: 'Robbert van der Burg' });
-      const question = page.locator('#storm-question');
+      const links = page.locator('.storm-profile .profile-links');
       await expect(name).toBeVisible();
-      await expect(question).toContainText('during the same storm?');
-      const fontSize = el => parseFloat(getComputedStyle(el).fontSize);
-      expect(await name.evaluate(fontSize)).toBeGreaterThan(await question.evaluate(fontSize));
+      await expect(page.locator('#storm-question')).toHaveCount(0);
+      await expect(links.getByRole('link')).toHaveCount(4);
+      const heading = await name.boundingBox();
+      expect((await links.boundingBox()).y).toBeGreaterThanOrEqual(heading.y + heading.height);
     }
   }
 });
