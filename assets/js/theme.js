@@ -92,7 +92,6 @@
       }
       const height = header.offsetHeight;
       root.style.setProperty('--mast-height', height + 'px');
-      root.classList.toggle('sticky-header', height <= window.innerHeight / 4);
     }
     measureHeader();
     window.addEventListener('resize', measureHeader);

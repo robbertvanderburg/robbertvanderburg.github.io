@@ -68,8 +68,8 @@ button { cursor: pointer; }
   min-width: 0;
 }
 @media screen {
-  html.sticky-header { --sticky-height: var(--mast-height); }
-  .sticky-header .masthead { position: sticky; top: 0; }
+  html { --sticky-height: var(--mast-height, 0px); }
+  .masthead { position: sticky; top: 0; }
 }
 .wordmark { display: flex; align-items: center; }
 .wordmark { gap: .65rem; min-height: 2.75rem; font: 650 1.17rem/1.18 var(--body); letter-spacing: -.035em; color: var(--ink); text-decoration: none; }
