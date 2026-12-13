@@ -123,7 +123,7 @@ test('menu keyboard, dismissal, rotation and stored theme', async ({ page, brows
   await menu.focus();
   await page.setViewportSize({ width: 1180, height: 820 });
   await expect(menu).toBeHidden();
-  await expect(contact).toBeFocused();
+  await expect(panel.getByRole('link', { name: 'Publications', exact: true })).toBeFocused();
   await page.setViewportSize({ width: 375, height: 667 });
   await expect(panel).toBeHidden();
   await expect(menu).toBeFocused();
@@ -302,11 +302,16 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
   for (const name of ['VU', 'Mosaic', 'LinkedIn', 'Google Scholar']) {
     await expect(profile.getByRole('link', { name, exact: true })).toBeVisible();
   }
-  await expect(page.locator('.masthead').getByRole('link', { name: 'Publications' })).toHaveAttribute('href', '/publications/');
+  // On phones the closed menu holds the page links, so look them up by address.
+  await expect(page.locator('.masthead a[href="/publications/"]')).toHaveText('Publications');
   await expect(page.locator('.header-contact')).toHaveAttribute('href', /^mailto:/);
   await expect(page.locator('#research .research-project')).toHaveCount(2);
   await expect(page.locator('#research a[href$="NetSci_Presentation_fin.pdf"]')).toHaveCount(0);
-  await expect(page.getByRole('region', { name: 'Latest news' }).locator('.record').first()).toContainText('Bernd Heidergott');
+  // Latest news lists the newest items first, whatever they are.
+  const newsDates = await page.getByRole('region', { name: 'Latest news' }).locator('.record time')
+    .evaluateAll(times => times.map(time => time.getAttribute('datetime')));
+  expect(newsDates.length).toBeGreaterThan(0);
+  expect(newsDates).toEqual([...newsDates].sort().reverse());
   const portrait = page.locator('.profile-portrait img');
   expect(await portrait.evaluate(img => img.width > 0 && img.getAttribute('loading') !== 'lazy')).toBe(true);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -419,7 +424,7 @@ test('phone and tablet touch input opens menus, toggles themes and follows navig
     await touchPage.getByRole('tab', { name: 'Random walks' }).tap();
     await expect(touchPage.getByRole('tabpanel', { name: 'Random walks' })).toBeVisible();
     await touchPage.setViewportSize({ width: 1024, height: 768 });
-    await touchPage.locator('.masthead .nav-direct[href="/cv/"]').tap();
+    await touchPage.locator('.masthead a[href="/cv/"]').tap();
     await expect(touchPage).toHaveURL(/\/cv\/$/);
   } finally {
     await touchPage.close();

@@ -163,14 +163,9 @@
 }
 @container page (max-width: 39rem) {
   .portfolio .storm-profile { display: block; min-height: 0; }
-  .portfolio .storm-profile::before {
-    inset: 0 0 28% 0; opacity: .55;
-    mask-image: linear-gradient(90deg, transparent, #0008 35%, #000 80%),
-                linear-gradient(180deg, #000 50%, transparent);
-    mask-composite: intersect;
-  }
-  .collage-network { inset: 0 0 45% 0; opacity: .5; }
-  .collage-formulas, .portfolio .profile-identity::before { display: none; }
+  /* Phones show only the name and portrait; the collage would sit behind the text. */
+  .portfolio .storm-profile::before, .research-collage,
+  .portfolio .profile-identity::before { display: none; }
   .portfolio .storm-profile .wrap { padding-bottom: 0; }
   .portfolio .storm-byline { display: flex; flex-direction: column; gap: 1.25rem; }
   .portfolio .profile-portrait {

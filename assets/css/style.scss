@@ -87,7 +87,7 @@ button { cursor: pointer; }
 .menu-toggle, .theme-label, .theme-switch { display: none; }
 .menu-cross, .menu-toggle[aria-expanded='true'] .menu-lines { opacity: 0; }
 .menu-toggle[aria-expanded='true'] .menu-cross { opacity: 1; }
-.nav-direct, .nav-more a {
+.nav-more a {
   display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
   font: 550 .97rem/1.3 var(--body); color: var(--ink); text-decoration: none;
 }
@@ -296,7 +296,7 @@ button { cursor: pointer; }
 .menu-toggle:active, .theme-toggle:active { background: var(--surface); }
 @container mast (max-width: 52rem) {
   .mast-inner {
-    display: grid; grid-template-columns: minmax(44px, 1fr) auto auto auto auto;
+    display: grid; grid-template-columns: minmax(44px, 1fr) auto;
     gap: 0 clamp(.4rem, 2vw, 1rem); min-height: 3.65rem; padding-block: .4rem;
   }
   .masthead .wordmark { min-width: 0; max-width: 100%; font-size: clamp(1.06rem, 3vw, 1.28rem); }
@@ -376,17 +376,9 @@ button { cursor: pointer; }
   .mast-inner { gap: .2rem; }
   .masthead .wordmark { gap: .35rem; }
   .masthead .wordmark svg { width: 1.2rem; height: 1.2rem; }
-  .nav-direct { font-size: .92rem; }
-  .menu-label, .cv-prefix {
+  .menu-label {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
-}
-/* Too narrow for the name and three direct links: the links move to a second row. */
-@container mast (max-width: 23rem) {
-  .mast-inner { grid-template-columns: auto auto auto minmax(0, 1fr) auto; column-gap: .9rem; }
-  .masthead .wordmark { grid-column: 1 / 5; grid-row: 1; }
-  .menu-toggle { grid-column: 5; grid-row: 1; }
-  .nav-direct { grid-row: 2; justify-content: start; }
 }
 @container mast (max-width: 18rem) {
   .mast-inner { display: flex; flex-wrap: wrap; gap: 0 .25rem; padding-inline: min(var(--gutter), 4vw); }
