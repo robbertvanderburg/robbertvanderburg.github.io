@@ -179,6 +179,25 @@ test('CV index, anchored sections and printer view', async ({ page }) => {
   }
 });
 
+test('links to other websites open in a new tab, links within the site do not', async ({ page }) => {
+  for (const route of Object.values(routes)) {
+    await page.goto(route);
+    const links = await page.locator('a[href]').evaluateAll(nodes => nodes.map(link => ({
+      href: link.href, external: /^https?:$/.test(link.protocol) && link.origin !== location.origin,
+      target: link.target, rel: link.rel, described: link.getAttribute('aria-describedby') || '',
+    })));
+    for (const link of links) {
+      if (link.external) {
+        expect(link.target, link.href).toBe('_blank');
+        expect(link.rel, link.href).toContain('noopener');
+        expect(link.described, link.href).toContain('new-tab-note');
+      } else {
+        expect(link.target, link.href).toBe('');
+      }
+    }
+  }
+});
+
 test('internal links, downloads and anchored destinations', async ({ page, request, baseURL }) => {
   const links = new Map();
   for (const route of Object.values(routes)) {
@@ -300,7 +319,11 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
   await page.goto('/');
   const profile = page.locator('.profile-links');
   for (const name of ['VU', 'Mosaic', 'LinkedIn', 'Google Scholar']) {
-    await expect(profile.getByRole('link', { name, exact: true })).toBeVisible();
+    const link = profile.getByRole('link', { name, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', /noopener/);
+    await expect(link).toHaveAccessibleDescription('Opens in a new tab');
   }
   // On phones the closed menu holds the page links, so look them up by address.
   await expect(page.locator('.masthead a[href="/publications/"]')).toHaveText('Publications');
@@ -319,7 +342,7 @@ test('profile links, portraits and reduced motion', async ({ page }) => {
     window.platformArrivals = [];
     document.addEventListener('animationstart', event => {
       if (event.animationName === 'platform-arrival') {
-        window.platformArrivals.push(event.target.textContent.trim());
+        window.platformArrivals.push(event.target.querySelector('span').textContent.trim());
       }
     });
   });
