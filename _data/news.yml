@@ -1,4 +1,11 @@
 # Editorial archive, newest first. Each entry can link to papers or a local slide deck.
+- date: 2026-11-16
+  category: Preprint
+  title: "A Rollout-Based Approach to Real-Time Topology and Dispatch Control in the AI4RealNet L2RPN Benchmark"
+  text: "David Krame Kadurha, Alessandro Zocca, Sandjai Bhulai and I developed a rollout-based approach to real-time topology and dispatch control in the AI4RealNet L2RPN benchmark. Our method combines a model predictive control framework with a rollout policy to optimize power grid operations under uncertainty."
+  links:
+    - {label: Read the preprint, url: "https://doi.org/10.48550/arXiv.2611.20985"}
+
 - date: 2026-10-16
   category: Preprint
   title: Multiplicative path weights in networks
