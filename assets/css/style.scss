@@ -67,7 +67,7 @@ button { cursor: pointer; }
   position: relative; z-index: 5; background: var(--paper);
   min-width: 0;
 }
-@media screen and (min-width: 54rem) and (min-height: 33rem) {
+@media screen {
   html.sticky-header { --sticky-height: var(--mast-height); }
   .sticky-header .masthead { position: sticky; top: 0; }
 }
