@@ -6,7 +6,7 @@
   const root = document.documentElement;
   root.classList.add('profile-pending', 'profile-writing');
   document.addEventListener('DOMContentLoaded', () => {
-    const identity = document.querySelector('.portfolio .profile-identity');
+    const byline = document.querySelector('.portfolio .storm-byline');
     const unwritten = new Highlight();
     const runs = [];
     let duration = 0;
@@ -17,12 +17,12 @@
       CSS.highlights.delete('profile-unwritten');
       root.classList.remove('profile-pending', 'profile-writing', 'profile-links-arriving');
       motion.removeEventListener('change', finish);
-      identity?.removeEventListener('focusin', finish);
+      byline?.removeEventListener('focusin', finish);
     }
-    if (!identity || !motion.matches) return finish();
+    if (!byline || !motion.matches) return finish();
 
     for (const [selector, interval] of [['h1', 42], ['.storm-affiliation', 21]]) {
-      const walker = document.createTreeWalker(identity.querySelector(selector), NodeFilter.SHOW_TEXT);
+      const walker = document.createTreeWalker(byline.querySelector(selector), NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const node = walker.currentNode;
         const range = document.createRange();
@@ -36,7 +36,7 @@
 
     CSS.highlights.set('profile-unwritten', unwritten);
     root.classList.remove('profile-pending');
-    identity.addEventListener('focusin', finish);
+    byline.addEventListener('focusin', finish);
     motion.addEventListener('change', finish);
     const start = performance.now();
     function write(now) {

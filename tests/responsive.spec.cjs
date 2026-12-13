@@ -488,15 +488,31 @@ test('the homepage opens immediately and later entries fade on scroll', async ({
   expect(await starts(intro)).toBe(0);
 });
 
-test('homepage profile links appear beneath the name', async ({ page }) => {
-  for (const width of [390, 820, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    const name = page.getByRole('heading', { level: 1, name: 'Robbert van der Burg' });
-    const links = page.locator('.storm-profile .profile-links');
-    await expect(name).toBeVisible();
-    await expect(links.getByRole('link')).toHaveCount(4);
-    const heading = await name.boundingBox();
-    expect((await links.boundingBox()).y).toBeGreaterThanOrEqual(heading.y + heading.height);
+test('homepage profile reflows around the portrait', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const identity = page.locator('.profile-identity');
+  const links = page.locator('.storm-profile .profile-links');
+  const portrait = page.locator('.profile-portrait img');
+  await expect(links.getByRole('link')).toHaveCount(4);
+
+  for (const width of [320, 390, 528, 529, 704, 705, 768, 820, 1024, 1088, 1089, 1440]) {
+    await test.step(width + ' px', async () => {
+      await page.setViewportSize({ width, height: 900 });
+      const bio = await identity.boundingBox();
+      const photo = await portrait.boundingBox();
+      const nav = await links.boundingBox();
+      expect(nav.y).toBeGreaterThanOrEqual(bio.y + bio.height - 1);
+      if (width <= 1088) expect(bio.x + bio.width).toBeLessThanOrEqual(photo.x);
+      if (width <= 704) expect(nav.y).toBeGreaterThanOrEqual(photo.y + photo.height - 1);
+
+      const rows = new Set();
+      for (const link of await links.getByRole('link').all()) {
+        const box = await link.boundingBox();
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        rows.add(Math.round(box.y));
+      }
+      expect(rows.size).toBe(width <= 528 ? 2 : 1);
+    });
   }
 });
