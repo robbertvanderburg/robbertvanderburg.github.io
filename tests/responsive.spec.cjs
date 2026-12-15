@@ -434,6 +434,56 @@ test('research projects support the keyboard, photographs and direct links', asy
   await expect(panel.locator('#network-paths')).toBeInViewport();
 });
 
+test('single-column layouts collapse the projects and shorten the news', async ({ page }) => {
+  const grid = page.locator('#infrastructure');
+  const walks = page.locator('#random-walks');
+  const newsText = page.locator('.home-updates .record > p');
+  for (const viewport of [{ width: 390, height: 844 }, { width: 820, height: 1180 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    const gridButton = page.getByRole('button', { name: 'Power grids' });
+    const walksButton = page.getByRole('button', { name: 'Random walks' });
+    await expect(gridButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(grid).toBeHidden();
+    await expect(walks).toBeHidden();
+    for (const text of await newsText.all()) await expect(text).toBeHidden();
+
+    await gridButton.click();
+    await expect(gridButton).toHaveAttribute('aria-expanded', 'true');
+    await expect(grid).toBeVisible();
+    await walksButton.focus();
+    await page.keyboard.press('Space');
+    await expect(walks).toBeVisible();
+    await expect(grid).toBeHidden();
+    await expect(page).toHaveURL(/#random-walks$/);
+    await accessibility(page);
+    await page.keyboard.press('Enter');
+    await expect(walks).toBeHidden();
+    await expect(page).toHaveURL(/\/$/);
+
+    await page.goto('/#network-paths');
+    await expect(page.locator('#network-paths')).toBeInViewport();
+    await page.goto('/news/');
+    for (const text of await page.locator('.record > p').all()) await expect(text).toBeVisible();
+  }
+
+  // Rotating to a wide layout restores the tabs, the open project and the news text.
+  await page.goto('/');
+  await page.setViewportSize({ width: 1180, height: 820 });
+  await expect(page.getByRole('tab', { name: 'Power grids' })).toHaveAttribute('aria-selected', 'true');
+  await expect(grid).toBeVisible();
+  await expect(newsText.first()).toBeVisible();
+  await page.getByRole('tab', { name: 'Random walks' }).click();
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await expect(page.getByRole('button', { name: 'Random walks' })).toHaveAttribute('aria-expanded', 'true');
+
+  // Paper keeps everything, whatever its width.
+  await page.emulateMedia({ media: 'print' });
+  await expect(grid).toBeVisible();
+  await expect(walks).toBeVisible();
+  await expect(newsText.first()).toBeVisible();
+});
+
 test('phone and tablet touch input opens menus, toggles themes and follows navigation', async ({ browser, baseURL }) => {
   const touchPage = await browser.newPage({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 } });
   try {
@@ -444,8 +494,8 @@ test('phone and tablet touch input opens menus, toggles themes and follows navig
     await toggle.tap();
     await expect(toggle).toHaveAttribute('aria-pressed', originalTheme === 'true' ? 'false' : 'true');
     await touchPage.locator('.menu-toggle').tap();
-    await touchPage.getByRole('tab', { name: 'Random walks' }).tap();
-    await expect(touchPage.getByRole('tabpanel', { name: 'Random walks' })).toBeVisible();
+    await touchPage.getByRole('button', { name: 'Random walks' }).tap();
+    await expect(touchPage.locator('#random-walks')).toBeVisible();
     await touchPage.setViewportSize({ width: 1024, height: 768 });
     await touchPage.locator('.masthead a[href="/cv/"]').tap();
     await expect(touchPage).toHaveURL(/\/cv\/$/);

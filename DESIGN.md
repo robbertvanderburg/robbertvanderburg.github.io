@@ -98,6 +98,7 @@ A centered 80rem container, including its fluid gutters, anchors the masthead, m
 | Masthead up to 52rem | Full name and a menu holding Publications, News, Academic CV, Contact and the theme switch, so new pages add no clutter. Wide layouts show the same links inline in that order. At the narrowest widths the name takes precedence over its mark. |
 | Page content up to 36rem | Paper metadata and archive entries stack. At very narrow reading widths the portrait also moves below the name. |
 | Homepage up to 42rem | The project photograph precedes its text. News dates and academic years stack above their entries. |
+| Homepage up to 56rem | Both projects start collapsed behind buttons with arrows. Opening one closes the other, and a direct link opens its project. Latest news shows dates, titles and links; the text stays on the News page. |
 | Page content up to 56rem | The CV starts with an “On this page” disclosure. Wider layouts use a sticky contents rail. |
 | Wide page | The project photograph sits beside its text. Publication metadata has a separate column. The capped page width keeps the profile and bibliography aligned on large displays. |
 
