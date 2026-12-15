@@ -1,4 +1,11 @@
 # Editorial archive, newest first. Each entry can link to papers or a local slide deck.
+- date: 2026-12-15
+  category: Updated preprint
+  title: "Update: Random Walks with Traversal Costs"
+  text: "We updated our preprint on random walks with traversal costs: we refined the theoretical foundations around Markov renewal theory and prove that the deterministic traffic variance constraint is convex, guaranteeing globally optimal solutions. Rather than relying on SPSA, this new version feeds the full set of exact analytical gradients directly into SLSQP. Finally, the applications have been upgraded, featuring a richer urban patrol model and the real-world Sioux Falls traffic network to explicitly isolate and demonstrate the added value of incorporating the variance constraint."
+  links:
+    - {label: Read the updated preprint, url: "https://doi.org/10.48550/arXiv.2603.26414"}
+
 - date: 2026-11-16
   category: Preprint
   title: "A Rollout-Based Approach to Real-Time Topology and Dispatch Control in the AI4RealNet L2RPN Benchmark"
@@ -8,7 +15,7 @@
 
 - date: 2026-10-16
   category: Preprint
-  title: Multiplicative path weights in networks
+  title: "Multiplicative Path Weights in Networks: From Katz Connectivity to Mean First-Passage Times"
   text: "Bernd Heidergott, Thao Le, Alessandro Zocca and I finished a paper on connectivity and ranking measures based on multiplicative path weights. We study their use in signal dispersion, infection spread and financial networks."
   links:
     - {label: Read the preprint, url: "https://doi.org/10.48550/arXiv.2610.21474"}
@@ -32,7 +39,7 @@
 
 - date: 2026-03-30
   category: Preprint
-  title: Random walks with traversal costs
+  title: "Random Walks with Traversal Costs: Variance-Aware Performance Analysis and Network Optimization"
   text: "Thao Le, Bernd Heidergott, Ines Lindner, Alessandro Zocca and I introduced weighted Markovian graphs to separate random walk dynamics from potentially stochastic edge traversal costs. We derived the mean and variance of weighted first passage times and Kemeny constants, with applications to surveillance patrol policies and traffic networks under disruption."
   links:
     - {label: Read the preprint, url: "https://doi.org/10.48550/arXiv.2603.26414"}
